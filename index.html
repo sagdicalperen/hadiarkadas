@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadi sosyal beceri sitesi</title>
+<meta name="claude:search" content="Otizmli ve Aspergerli çocuklar ve gençler için online sosyal beceri ve arkadaşlık gruplarını tanıtan Türkçe web sitesi. Marka hikâyesi, yaş sınırı olmayan gruplar, ilgi alanı kulüpleri, yöntemler, aileler için rehber yazılar, etkileşimli aile araçları (sohbet kartları, görsel program, duygu termometresi), araştırma özetleri ve sık sorulan soruları içerir. Mercan, yeşil ve sarı renklerde, konuşma balonu illüstrasyonlu sıcak bir site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141C2B);--ink:light-dark(#1F2D46,#F3EDE3);--soft:light-dark(#5A6478,#B5BDCB);--card:light-dark(#FFFFFF,#1D2840);--line:light-dark(#EADFCC,#2C3956);--alt:light-dark(#F3E9DA,#1A2338);--coral:#E8664F;--coralt:light-dark(#C14A36,#F08A76);--teal:light-dark(#1F7A72,#4FB3A9);--sun:#F2B84B;--navy:#1F2D46}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900}h2{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.5px}h3{font-size:22px}
+p{margin:0}a{color:var(--teal)}svg{max-width:100%}
+.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--soft);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px;border:0;cursor:pointer;font-family:inherit}.btn.p{background:var(--coral);color:#1F2D46}.btn.s{border:2px solid currentColor;color:var(--ink);background:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.dark{background:var(--navy);color:#F3EDE3}.dark .lede{color:#C7CEDA}.alt{background:var(--alt)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:32px;letter-spacing:-1px}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;align-items:center}nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:10px 11px;border-radius:12px;font-size:16px}nav a:hover{background:var(--card)}
+@media(max-width:980px){nav a:not(.btn){display:none}}
+</style>
+<header><div class="in">
+<a class="logo" href="#top" aria-label="Hadi ana sayfa"><svg width="46" height="37" viewBox="230 300 630 510" aria-hidden="true"><defs><clipPath id="lg"><circle cx="420" cy="570" r="190"/><polygon points="387,757 264,679 258,798"/></clipPath></defs><circle cx="420" cy="570" r="190" fill="#E8664F"/><polygon points="387,757 264,679 258,798" fill="#E8664F"/><circle cx="670" cy="500" r="170" fill="#1F7A72"/><polygon points="809,597 814,704 700,667" fill="#1F7A72"/><g clip-path="url(#lg)"><circle cx="670" cy="500" r="170" fill="#F2B84B"/><polygon points="809,597 814,704 700,667" fill="#F2B84B"/></g></svg>hadi</a>
+<nav aria-label="Ana menü"><a href="#hikaye">Hikâyemiz</a><a href="#gruplar">Gruplar</a><a href="#yontem">Yöntem</a><a href="#aileler">Aileler için</a><a href="#araclar">Araçlar</a><a href="#blog">Araştırmalar</a><a href="#sss">SSS</a><a class="btn p" href="#iletisim">Ön görüşme</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .old{display:flex;flex-direction:column;gap:2px;margin-bottom:18px}
+.hero .old span{font-size:clamp(22px,2.6vw,30px);font-weight:900;color:var(--soft);opacity:.7;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--coral)}
+.hero h1{font-size:clamp(52px,7.4vw,92px);letter-spacing:-2px;color:var(--coralt)}
+.hero .lede{margin:22px 0 28px}.cta{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:840px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="top"><div class="wrap hero">
+<div>
+<div class="old" aria-label="Çocukların her gün duyduğu hadiler"><span>hadi kalk.</span><span>hadi giyin.</span><span>hadi, geç kalıyoruz.</span></div>
+<h1>hadi, tanışalım.</h1>
+<p class="lede">Otizmli ve Aspergerli çocuklar ve gençler için online sosyal beceri ve arkadaşlık grupları. Acele ettiren hadi'yi değil, kapıyı açan hadi'yi söylüyoruz.</p>
+<div class="cta"><a class="btn p" href="#iletisim">Ön görüşme isteyin</a><a class="btn s" href="#hikaye">Hikâyemiz</a></div>
+</div>
+<svg viewBox="0 0 560 470" role="img" aria-label="Dizüstü bilgisayar ekranında görüntülü görüşmede buluşan dört çocuk; yanlarında soluk "acele et" balonları ve parlak bir 'Hadi, bizimle oyna!' konuşma balonu">
+<ellipse cx="290" cy="440" rx="235" ry="18" fill="var(--line)"/>
+<circle cx="485" cy="70" r="34" fill="#F2B84B"/><path d="M448 78q38-22 78-8" stroke="#E8664F" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="250" cy="40" r="5" fill="#4FB3A9"/>
+<g opacity=".55"><rect x="8" y="36" width="132" height="40" rx="16" fill="var(--line)"/><text x="74" y="62" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="var(--soft)">hadi kalk.</text>
+<rect x="20" y="84" width="146" height="40" rx="16" fill="var(--line)"/><text x="93" y="110" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="var(--soft)">hadi, acele et.</text></g>
+<rect x="76" y="132" width="420" height="262" rx="22" fill="#1F2D46"/><rect x="92" y="148" width="388" height="230" rx="12" fill="#F3E9DA"/>
+<path d="M46 394h484l-26 30H72z" fill="#2E3E5C"/><rect x="246" y="398" width="80" height="8" rx="4" fill="#4A5A7A"/>
+<rect x="104" y="160" width="178" height="100" rx="10" fill="#FFE2D9"/><circle cx="193" cy="202" r="23" fill="#E8664F"/><rect x="158" y="228" width="70" height="32" rx="16" fill="#E8664F"/><circle cx="185" cy="198" r="3" fill="#1F2D46"/><circle cx="201" cy="198" r="3" fill="#1F2D46"/><path d="M185 209q8 7 16 0" stroke="#1F2D46" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="290" y="160" width="178" height="100" rx="10" fill="#D6EEEA"/><circle cx="379" cy="202" r="23" fill="#1F7A72"/><rect x="344" y="228" width="70" height="32" rx="16" fill="#1F7A72"/><circle cx="371" cy="198" r="3" fill="#FBF6EE"/><circle cx="387" cy="198" r="3" fill="#FBF6EE"/><path d="M371 209q8 7 16 0" stroke="#FBF6EE" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="104" y="268" width="178" height="100" rx="10" fill="#FCEBC4"/><circle cx="193" cy="310" r="23" fill="#F2B84B"/><rect x="158" y="336" width="70" height="32" rx="16" fill="#F2B84B"/><circle cx="185" cy="306" r="3" fill="#1F2D46"/><circle cx="201" cy="306" r="3" fill="#1F2D46"/><path d="M185 318q8 6 16 0" stroke="#1F2D46" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="290" y="268" width="178" height="100" rx="10" fill="#DCE3F0"/><circle cx="379" cy="310" r="23" fill="#4A5A7A"/><rect x="344" y="336" width="70" height="32" rx="16" fill="#4A5A7A"/><circle cx="371" cy="306" r="3" fill="#FBF6EE"/><circle cx="387" cy="306" r="3" fill="#FBF6EE"/><path d="M371 318q8 6 16 0" stroke="#FBF6EE" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g><rect x="300" y="40" width="246" height="58" rx="24" fill="#E8664F"/><path d="M332 96l-6 24 26-24" fill="#E8664F"/><text x="423" y="77" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#1F2D46">Hadi, bizimle oyna!</text></g>
+<g transform="translate(468 318)"><circle cx="34" cy="34" r="24" fill="#E8664F"/><ellipse cx="34" cy="34" rx="42" ry="10" fill="none" stroke="#F2B84B" stroke-width="6" transform="rotate(-18 34 34)"/></g>
+<g transform="translate(4 330)"><path d="M10 66q-4-24 18-30l12-20q10-14 22-4l-8 16q20 0 30 18l18 4-18 8q-6 10-20 10H24z" fill="#1F7A72"/><circle cx="50" cy="30" r="3" fill="#FBF6EE"/></g>
+</svg>
+</div></section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.lines p{font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.3;color:#C7CEDA}
+.lines .on{color:#F2B84B}
+.story .txt p{font-size:19px;line-height:1.7;color:#E3E7EE;margin-bottom:16px}
+.story .txt b{color:#fff}
+.big{font-size:clamp(30px,4vw,44px);font-weight:900;color:#fff;line-height:1.1;margin-top:26px}
+@media(max-width:820px){.story{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="hikaye"><div class="wrap story">
+<div>
+<h2>Kimse onlara bu hadi'yi söylemedi.</h2>
+<div class="lines" style="margin-top:28px">
+<p>Teneffüste kimse <span class="on">“Hadi, bizimle oyna”</span> demedi.</p>
+<p>Kantinde kimse <span class="on">“Hadi, gel yanımıza otur”</span> demedi.</p>
+<p>Doğum gününde kimse <span class="on">“Hadi, sen de gel”</span> demedi.</p>
+</div>
+</div>
+<div class="txt">
+<p>Bir çocuğun günü hadilerle dolu. Hadi kalk, hadi giyin, hadi kahvaltını bitir, hadi geç kalıyoruz, hadi ödevini yap, hadi yat artık. Hepsi acele ettirir, hepsi bir yere yetiştirir.</p>
+<p>Otizmli ve Aspergerli çocuklar bu kelimeyi belki herkesten daha sık duyar. Ama bir “hadi” var ki ona neredeyse kimse söylemez: <b>kapıyı açan, yanına çağıran, “sen de gel” diyen hadi.</b></p>
+<p>Hadi, o eksik kelimeyi söylemek için kuruldu. Burada kimse çocuğu düzeltmeye çalışmaz. Çocuk, kendisini anlayan arkadaşlarla, kendisi olarak bağ kurmayı birlikte öğrenir.</p>
+<p class="big">Herkes acele ettirdi.<br>Biz davet ediyoruz.</p>
+</div>
+</div></section>
+
+<style>
+.promise{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.promise h2{font-size:clamp(40px,6vw,72px);letter-spacing:-1.5px}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.match div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.match b{display:block;font-size:20px;font-weight:900;margin-bottom:4px}.match span{color:var(--soft)}
+@media(max-width:820px){.promise{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.match{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="grup-bulma"><div class="wrap promise">
+<div>
+<h2>Yaş sınırı yok.</h2>
+<p class="lede">Online derse katılabilen her çocuk ve genç için uygun bir grubumuz var. Grup yoksa, kuruyoruz.</p>
+</div>
+<div class="match">
+<div><b>Yaş</b><span>Yakın yaştaki çocuklar bir arada.</span></div>
+<div><b>Gelişim</b><span>Benzer iletişim ve dil düzeyi.</span></div>
+<div><b>İlgi alanı</b><span>Aynı şeyi sevenler aynı kulüpte.</span></div>
+<div><b>Tercihler</b><span>Kamera, konuşma ya da yazışma: çocuğun rahat ettiği yol.</span></div>
+</div>
+</div></section>
+
+<style>
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:36px}
+.prog{border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:10px;color:#1F2D46}
+.prog h3{font-size:32px;letter-spacing:-.5px}.prog h3 span{font-weight:700}.prog p{font-weight:600}.prog .who{font-weight:800;font-size:15px;opacity:.85}
+.clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:44px}
+.club{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;gap:18px;align-items:flex-start}
+.club svg{flex:none;width:60px;height:60px}.club p{color:var(--soft);margin-top:6px}
+</style>
+<section class="band alt" id="gruplar"><div class="wrap">
+<h2>Herkes için bir kapı</h2>
+<p class="lede">Sosyal beceri bir çocuğun tek başına öğrendiği bir şey değil. Çocuklarla, gençlerle, ailelerle ve onlarla çalışan uzmanlarla birlikte ilerliyoruz.</p>
+<div class="g4">
+<article class="prog" style="background:#F2B84B"><p class="who">Çocuklar için</p><h3>hadi <span>çocuk</span></h3><p>Oyunla öğrenilen sosyal beceriler, küçük gruplar, ilk arkadaşlıklar.</p></article>
+<article class="prog" style="background:#E8664F"><p class="who">Ergenler ve gençler için</p><h3>hadi <span>genç</span></h3><p>İlgi alanı kulüpleri, sohbet etmeyi ve arkadaşlığı birlikte denemek.</p></article>
+<article class="prog" style="background:#4FB3A9"><p class="who">Anne babalar için</p><h3>hadi <span>aile</span></h3><p>Ebeveyn rehberliği, evde uygulanacak küçük adımlar, aile buluşmaları.</p></article>
+<article class="prog" style="background:#FFFFFF;border:1px solid var(--line)"><p class="who">Öğretmenler ve terapistler için</p><h3>hadi <span>akademi</span></h3><p>Sosyal beceri grubu yürütmek isteyen uzmanlara eğitim ve süpervizyon.</p></article>
+</div>
+<div class="clubs">
+<article class="club"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="#E8664F"/><ellipse cx="32" cy="32" rx="30" ry="8" fill="none" stroke="#F2B84B" stroke-width="5" transform="rotate(-20 32 32)"/></svg><div><h3>Uzay kulübü</h3><p>Gezegenler, roketler, kara delikler.</p></div></article>
+<article class="club"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50q-2-16 12-20l8-14q7-9 15-3l-5 11q13 0 20 12l10 3-11 5q-4 6-13 6H16z" fill="#1F7A72"/><circle cx="33" cy="22" r="2.5" fill="#FBF6EE"/></svg><div><h3>Dinozor kulübü</h3><p>Fosiller, ayak izleri, dev sürüngenler.</p></div></article>
+<article class="club"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54V30l22-16 22 16v24z" fill="#F2B84B"/><rect x="26" y="36" width="12" height="18" rx="6" fill="#1F2D46"/><path d="M6 32L32 12l26 20" stroke="#E8664F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Tarih kulübü</h3><p>Antik kentler, kaşifler, uygarlıklar.</p></div></article>
+</div>
+<p style="margin-top:16px;color:var(--soft);font-size:15px">Kulüpler katılan çocukların ilgi alanlarına göre açılır; yukarıdakiler örnektir.</p>
+</div></section>
+
+<style>
+.meth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;font-size:16px}
+.world{display:grid;gap:12px;margin-top:14px}
+.world div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.world b{font-weight:900}.world span{color:var(--soft);display:block;font-size:15px}
+.aff{margin-top:36px;background:var(--teal);color:#fff;border-radius:26px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+.aff h3{font-size:clamp(26px,3vw,34px)}.aff p{color:#E6F4F2}
+.flow{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.bar{display:flex;border-radius:14px;overflow:hidden;margin-top:16px;min-height:64px}
+.bar div{padding:10px 12px;font-weight:800;font-size:15px;color:#1F2D46;display:flex;flex-direction:column;justify-content:center}.bar small{font-weight:600}
+@media(max-width:820px){.meth,.aff{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bar{flex-direction:column}.bar div{width:auto!important}}
+</style>
+<section class="band" id="yontem"><div class="wrap">
+<h2>Yöntemimiz: kanıtla, kendin kalarak</h2>
+<p class="lede">Gruplarımızı, uluslararası araştırmalarda etkisi gösterilmiş yöntemlerle ve her çocuk için aileyle birlikte belirlenen hedeflerle planlıyoruz.</p>
+<div class="meth">
+<div>
+<h3>Gruplarda kullandığımız yöntemler</h3>
+<div class="chips"><span>Sosyal öyküler</span><span>Görsel destekler</span><span>Rol oyunu ve prova</span><span>Video modelleme</span><span>Akran temelli etkinlikler</span><span>İlgi alanı temelli oyun</span><span>Aileyle ev çalışmaları</span></div>
+<p style="color:var(--soft);margin-top:14px">Sosyal öyküler, görsel destekler, video modelleme ve akran temelli öğretim, ABD'deki NCAEP'in 2020 raporunda otizmli çocuklar için kanıta dayalı uygulamalar arasında yer alıyor.</p>
+</div>
+<div>
+<h3>Dünyada ilham aldığımız programlar</h3>
+<div class="world">
+<div><b>PEERS® (UCLA, ABD)</b><span>Arkadaş edinme becerilerini aileyle birlikte öğreten grup programı.</span></div>
+<div><b>Secret Agent Society (Avustralya)</b><span>Oyun destekli, online uygulanabilen sosyal-duygusal program.</span></div>
+<div><b>KONTAKT™ (Karolinska Enstitüsü, İsveç)</b><span>Her çocuğun kendi sosyal hedefini koyduğu grup programı.</span></div>
+</div>
+<p style="color:var(--soft);margin-top:10px;font-size:15px">Bu programlar tescilli ve lisanslıdır; adlarını yaklaşımımıza ilham veren örnekler olarak anıyoruz.</p>
+</div>
+</div>
+<div class="aff">
+<h3>Maske değil, bağ.</h3>
+<p>Amacımız çocuğa “başkaları gibi davranmayı” öğretmek değil. Araştırmalar, otizmli kişilerin kendilerine benzeyen kişilerle daha kolay uyum kurduğunu gösteriyor. Bu yüzden benzer çocukları bir araya getiriyor, hedefleri çocukla birlikte koyuyor ve her çocuğun kendisi olarak arkadaşlık kurmasını destekliyoruz.</p>
+</div>
+<div class="flow">
+<h3>Bir oturumun akışı</h3>
+<div class="bar" role="list" aria-label="Bir oturumun bölümleri">
+<div role="listitem" style="width:15%;background:#F2B84B">Selamlaşma<small>Nasılsın turu</small></div>
+<div role="listitem" style="width:30%;background:#E8664F">Haftanın becerisi<small>Örnek, model, deneme</small></div>
+<div role="listitem" style="width:35%;background:#4FB3A9">Kulüp zamanı<small>İlgi alanında oyun ve sohbet</small></div>
+<div role="listitem" style="width:20%;background:#F3E9DA">Kapanış<small>Neler öğrendik?</small></div>
+</div>
+<p style="margin-top:12px;color:var(--soft);font-size:15px">Örnek akıştır; bölümlerin süresi gruba göre ayarlanır. Her hafta aynı yapı, aynı yüzler: ne olacağını önceden bilmek rahatlatır.</p>
+</div>
+</div></section>
+
+<style>
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;margin-top:36px}
+.trust div{border-top:4px solid #F2B84B;padding-top:16px}.trust p{color:#C7CEDA;margin-top:6px}
+</style>
+<section class="band dark" id="guven"><div class="wrap">
+<h2>Burası güvenli bir alan</h2>
+<p class="lede">Bir çocuğu online bir gruba emanet etmek kolay değil. Kurallarımız net ve herkesin önünde.</p>
+<div class="trust">
+<div><h3>Her grupta bir uzman</h3><p>Hiçbir grup uzman olmadan açılmaz. Sohbeti yönlendiren ve herkesi koruyan bir yetişkin her an orada.</p></div>
+<div><h3>Veli onayıyla kayıt</h3><p>Katılım yalnızca ön görüşme ve veli onayıyla olur. Gruba kimin katıldığını bilirsiniz.</p></div>
+<div><h3>Özel mesajlaşma yok</h3><p>Çocuklar grup dışında platform üzerinden birbirine özel mesaj göndermez.</p></div>
+<div><h3>Görüntü paylaşılmaz</h3><p>Oturumlar kaydedilip paylaşılmaz; çocukların adı ve yüzü izinsiz hiçbir yerde kullanılmaz.</p></div>
+</div>
+<p style="margin-top:30px;color:#C7CEDA">İçeriklerimiz ve gruplarımız, özel eğitim alanında doktora yapmış bir uzman tarafından hazırlanır ve yürütülür. Ön görüşmede grubu kimin yürüteceğini her zaman bilirsiniz.</p>
+</div></section>
+
+<style>
+.arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:36px;align-items:start}
+.art{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.art .tag{display:block;height:10px}
+.art .in{padding:22px 24px}
+.art h3{font-size:23px;margin-top:6px}.art .meta{font-size:14px;font-weight:800;color:var(--teal)}
+.art .in>p{color:var(--soft);margin-top:8px}
+details{border-top:1px solid var(--line);margin-top:14px}
+summary{cursor:pointer;list-style:none;padding:14px 40px 4px 0;font-weight:800;color:var(--teal);position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:26px}
+details[open] summary::after{content:"–"}
+.body p,.body li{color:var(--ink)}.body p{margin-top:10px}.body ol,.body ul{padding-left:22px;margin:10px 0 0}.body li{margin-top:6px}
+.ex{background:var(--alt);border-radius:14px;padding:14px 16px;margin-top:12px;font-style:italic}
+</style>
+<section class="band alt" id="aileler"><div class="wrap">
+<h2>Aileler için yazılar</h2>
+<p class="lede">Evde bugün deneyebileceğiniz küçük, somut adımlar. Her yazı birkaç dakikada okunur; bir uzmanla yapılacak bireysel planlamanın yerini tutmaz.</p>
+<div class="arts">
+
+<article class="art"><span class="tag" style="background:#4FB3A9"></span><div class="in">
+<p class="meta">Rutinler</p><h3>Evde görsel program nasıl hazırlanır?</h3>
+<p>Ne olacağını görmek, sürprizi ve kaygıyı azaltır. Beş adımda başlayın.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<ol>
+<li><b>Küçük başlayın.</b> Tüm günü değil, sabah rutini gibi tek bir zaman dilimini gösterin.</li>
+<li><b>Her adıma bir resim.</b> Fotoğraf, çizim ya da yazı; çocuğunuzun en kolay anladığı biçim.</li>
+<li><b>Bir yön seçin.</b> Soldan sağa ya da yukarıdan aşağıya. Biten adımı birlikte kaldırın ya da işaretleyin.</li>
+<li><b>Önce birlikte, sonra geri çekilin.</b> İlk günlerde yanında olun; alıştıkça yalnızca programı göstermeniz yeterli olur.</li>
+<li><b>Değişikliği önceden gösterin.</b> Plan değişirse kartı değiştirin ve birlikte bakın.</li>
+</ol>
+<p>Aşağıdaki <a href="#araclar">Araçlar</a> bölümünde kendi programınızı oluşturabilirsiniz.</p>
+</div></details></div></article>
+
+<article class="art"><span class="tag" style="background:#E8664F"></span><div class="in">
+<p class="meta">Sosyal durumlar</p><h3>Sosyal öykü nasıl yazılır?</h3>
+<p>Yeni ya da zor bir durumu, çocuğun gözünden ve sakin bir dille anlatan kısa bir öykü.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<p>Sosyal öykü bir durumda ne olacağını, insanların ne düşünüp hissedebileceğini ve çocuğun neler yapabileceğini anlatır. Emir vermez, bilgi verir.</p>
+<ul>
+<li>Birinci ağızdan yazın: “Cumartesi bir doğum gününe gideceğim.”</li>
+<li>Çoğunlukla ne olduğunu anlatan cümleler kurun; ne yapılabileceğini anlatan cümleler az olsun.</li>
+<li>“Her zaman”, “asla” yerine “genellikle”, “bazen” deyin; hayat planlandığı gibi gitmeyebilir.</li>
+<li>Kısa tutun, gerekirse resim ekleyin, durumdan birkaç gün önce birlikte okuyun.</li>
+</ul>
+<p class="ex">Cumartesi Deniz'in doğum gününe gideceğim. Orada başka çocuklar da olacak. Bazen müzik yüksek olabilir. Sesler bana çok gelirse annemle sessiz bir köşeye gidebilirim. Pasta kesilirken herkes şarkı söyler. Ben de istersem söyleyebilirim.</p>
+</div></details></div></article>
+
+<article class="art"><span class="tag" style="background:#F2B84B"></span><div class="in">
+<p class="meta">Arkadaşlık</p><h3>İlk oyun buluşması için kontrol listesi</h3>
+<p>Kısa, planlı ve çocuğun sevdiği bir etkinlik etrafında bir buluşma, iyi bir başlangıçtır.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<ul>
+<li>Tek bir arkadaş davet edin; kalabalık ilk buluşma için zor olabilir.</li>
+<li>Süreyi kısa tutun ve bitiş saatini baştan söyleyin.</li>
+<li>Çocuğunuzun ilgi alanına dayalı bir etkinlik seçin: bir yapboz, bir LEGO yapımı, bir belgesel.</li>
+<li>Paylaşmak istemediği özel eşyaları önceden birlikte kaldırın.</li>
+<li>Sessiz bir mola köşesi hazırlayın.</li>
+<li>Buluşmadan önce kısa bir sosyal öyküyle ne olacağını anlatın.</li>
+<li>Bitince birlikte neyin iyi gittiğini konuşun.</li>
+</ul>
+</div></details></div></article>
+
+<article class="art"><span class="tag" style="background:#1F2D46"></span><div class="in">
+<p class="meta">Duygular</p><h3>Büyük duygular için bir termometre</h3>
+<p>Duyguları bir ölçeğe yerleştirmek, onları konuşmayı kolaylaştırır.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<p>Duygu termometresi duyguyu 1'den 5'e kadar bir ölçekte gösterir: 1 sakin, 5 çok yoğun. Çocuk “Şu an kaçtasın?” sorusuna bir sayıyla cevap verebilir; bu, uzun cümle kurmaktan çoğu zaman daha kolaydır.</p>
+<ul>
+<li>Termometreyi sakin bir anda tanıtın, kriz anında değil.</li>
+<li>Her seviye için birlikte neler yapılabileceğini belirleyin: su içmek, sessiz köşe, derin nefes, sevdiği bir nesne.</li>
+<li>Kendi duygularınızı da termometreyle anlatın: “Ben şu an 3'teyim, biraz yorgunum.”</li>
+</ul>
+<p>Aşağıdaki <a href="#araclar">Araçlar</a> bölümünde etkileşimli bir termometre var.</p>
+</div></details></div></article>
+
+<article class="art"><span class="tag" style="background:#1F7A72"></span><div class="in">
+<p class="meta">İlgi alanları</p><h3>Tutkudan sohbete: ilgi alanını köprüye çevirmek</h3>
+<p>Çocuğunuzun saatlerce anlatabildiği konu, arkadaşlığa açılan en doğal kapı olabilir.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<ul>
+<li>İlgi alanını bir “saplantı” olarak değil, bir güç olarak görün.</li>
+<li>Aynı konuyu seven çocukların olduğu yerleri arayın: kulüpler, atölyeler, müzeler, online gruplar.</li>
+<li>Sohbeti karşılıklı kılmayı birlikte çalışın: “Sen anlattın, şimdi arkadaşına bir soru sor.”</li>
+<li>Konuyu genişletin: dinozor seven bir çocuk fosillerden, müzelerden, belgesellerden konuşabilir.</li>
+</ul>
+<p>Araştırmalar, otizmli öğrencilerin yalnızca anlatıma dayalı sosyal beceri derslerinden çok, ortak ilgi alanlarına dayalı etkinliklerden hoşlandığını gösteriyor.</p>
+</div></details></div></article>
+
+<article class="art"><span class="tag" style="background:#C14A36"></span><div class="in">
+<p class="meta">Okul</p><h3>Öğretmenle iş birliği: ne paylaşmalı?</h3>
+<p>Okul, sosyal becerilerin en çok denendiği yer. Öğretmenle aynı dili konuşmak çocuğun işini kolaylaştırır.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<ul>
+<li>Çocuğunuzun güçlü yanlarını ve ilgi alanlarını kısa bir sayfada paylaşın.</li>
+<li>Zorlandığı anları ve işe yarayan yöntemleri yazın: “Gürültüde kulaklık takınca sakinleşiyor.”</li>
+<li>Teneffüs ve öğle arası gibi yapılandırılmamış zamanları özellikle konuşun.</li>
+<li>Evde kullandığınız görsel programı ya da duygu termometresini okulla paylaşın.</li>
+<li>Kısa ve düzenli iletişim kurun; ayda bir kısa not çoğu zaman yeterlidir.</li>
+</ul>
+</div></details></div></article>
+
+</div>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:36px;align-items:start}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.tool h3{font-size:24px}.tool>p{color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);font:800 15px 'Nunito',sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.qcard{background:var(--navy);color:#fff;border-radius:22px;padding:26px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.qcard p{font-size:24px;font-weight:900;line-height:1.25}.qcard small{color:#C7CEDA;font-weight:700}
+.palette{display:flex;flex-wrap:wrap;gap:8px}
+.palette button{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--alt);color:var(--ink);font:700 15px 'Nunito',sans-serif;cursor:pointer}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plan li{display:flex;align-items:center;gap:8px;background:var(--alt);border-radius:14px;padding:6px 6px 6px 14px}
+.plan li span{flex:1;font-weight:800}.plan li.done span{text-decoration:line-through;color:var(--soft)}
+.plan li b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#1F2D46;flex:none}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:800 16px 'Nunito',sans-serif}
+.empty{color:var(--soft);font-style:italic}
+.therm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.therm button{min-height:64px;border:0;border-radius:14px;font:900 24px 'Nunito',sans-serif;color:#1F2D46;cursor:pointer;opacity:.55}
+.therm button[aria-pressed=true]{opacity:1;outline:3px solid var(--ink);outline-offset:2px}
+.tout{background:var(--alt);border-radius:16px;padding:16px}.tout b{font-size:20px}.tout ul{margin:8px 0 0;padding-left:20px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:36px}
+.res a{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.res b{display:block;font-size:18px;font-weight:900}.res span{color:var(--soft);font-size:15px}
+</style>
+<section class="band" id="araclar"><div class="wrap">
+<h2>Ailelerin kullanabileceği araçlar</h2>
+<p class="lede">Bu sayfada hemen deneyebileceğiniz üç küçük araç ve önerdiğimiz ücretsiz kaynaklar. Araçlardaki seçimleriniz yalnızca bu tarayıcıda saklanır.</p>
+<div class="tools">
+<div class="tool" id="kartlar">
+<h3>Sohbet kartları</h3>
+<p>Çocuğunuzun ilgi alanını seçin, birlikte bir soru çekin. Siz de cevap verin: sırayla konuşmak da bir beceri.</p>
+<div class="seg" id="topics"></div>
+<div class="qcard"><p id="qtext"></p><small id="qcount"></small></div>
+<button class="btn p" id="qnext" type="button">Yeni soru çek</button>
+</div>
+<div class="tool" id="program">
+<h3>Görsel program</h3>
+<p>Etkinliklere dokunarak bugünün programını oluşturun. Biten adımı işaretleyin.</p>
+<div class="palette" id="acts"></div>
+<ol class="plan" id="plan"></ol>
+<button class="btn s" id="pclear" type="button">Programı temizle</button>
+</div>
+<div class="tool" id="termometre">
+<h3>Duygu termometresi</h3>
+<p>“Şu an kaçtasın?” Bir sayı seçin, o seviyede neler yardımcı olabilir, birlikte bakın.</p>
+<div class="therm" id="therm" role="group" aria-label="Duygu seviyesi 1'den 5'e"></div>
+<div class="tout" id="tout" aria-live="polite"></div>
+</div>
+</div>
+<h3 style="margin-top:48px">Önerdiğimiz ücretsiz kaynaklar</h3>
+<div class="res">
+<a href="https://orgm.meb.gov.tr/meb_iys_dosyalar/2025_02/04135833_24180019_otizmspektrumbozuklugu46yas.pdf"><b>MEB Otizm Aile Eğitimi Kitap Seti</b><span>Yaş gruplarına göre hazırlanmış ücretsiz Türkçe aile kitapları; bağlantı 4–6 yaş kitabını açar.</span></a>
+<a href="https://www.aile.gov.tr/uploads/eyhgm/uploads/pages/otizm-spektrum-bozuklugu/otizm-spektrum-bozuklugu-egitim-kitabi.pdf"><b>Aile ve Sosyal Hizmetler Bakanlığı Eğitim Kitabı</b><span>Rutin tabloları ve beceri analizleriyle Türkçe eğitim kitabı.</span></a>
+<a href="https://afirm.fpg.unc.edu/wp-content/uploads/Visual-Supports-Brief-Packet.pdf"><b>AFIRM: Görsel destekler</b><span>Görsel destekler hakkında ebeveyn rehberi de içeren kaynak (İngilizce).</span></a>
+<a href="https://afirm.fpg.unc.edu/wp-content/uploads/Social-Narratives-Brief-Packet-Sam-AFIRM-Team-Updated-2025.pdf"><b>AFIRM: Sosyal öyküler</b><span>Sosyal öykülerin nasıl hazırlanacağını anlatan kaynak (İngilizce).</span></a>
+</div>
+</div></section>
+
+<style>
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:36px;align-items:start}
+.post{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.post .top{height:10px}.post .in{padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.post .meta{font-size:14px;font-weight:800;color:var(--teal)}.post h3{font-size:22px}.post .in>p{color:var(--soft)}
+.post .us{background:light-dark(#FCEBC4,#3A3320);border-radius:14px;padding:12px 14px;margin-top:10px}
+.post .src{font-size:14px;margin-top:10px}
+</style>
+<section class="band alt" id="blog"><div class="wrap">
+<h2>Araştırmalar ne diyor?</h2>
+<p class="lede">Yaptığımız işin arkasındaki bilimi sade bir Türkçeyle paylaşıyoruz. Her özetin altında orijinal kaynak var.</p>
+<div class="posts">
+
+<article class="post"><div class="top" style="background:#1F7A72"></div><div class="in">
+<p class="meta">Benzer çocuklar · 2020</p><h3>Benzer olanlar birbirini daha kolay anlıyor</h3>
+<p>Otizmli ikililer, karışık ikililerden daha yüksek uyum bildirdi.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<p>Araştırmacılar iki otizmli kişiden, iki otizmli olmayan kişiden ve birer kişiden oluşan karışık ikilileri karşılaştırdı. Otizmli ikililer, karışık ikililerden daha yüksek uyum bildirdi. Videoları izleyenler ise en düşük uyumu karışık ikililerde, en yüksek uyumu otizmli ikililerde gördü. Çalışma yetişkinlerle yapıldı.</p>
+<p class="us"><b>Bizim için anlamı:</b> Zorluk çoğu zaman çocukta değil, iki farklı iletişim tarzı arasında. Bu yüzden benzer çocukları bir araya getiriyoruz.</p>
+<p class="src">Kaynak: Crompton ve ark. (2020), <i>Frontiers in Psychology</i>. <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2020.586171/pdf">Makaleye git</a></p>
+</div></details></div></article>
+
+<article class="post"><div class="top" style="background:#E8664F"></div><div class="in">
+<p class="meta">Online gruplar · 2022</p><h3>Online sosyal beceri grupları işe yarıyor mu?</h3>
+<p>Online ve yüz yüze grupların sonuçları büyük ölçüde benzer çıktı.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<p>UCLA'da geliştirilen PEERS® programına online katılan 31 genç, yüz yüze katılan 212 gençle karşılaştırıldı. Online gruptakilerde sosyal beceri bilgisi, sosyal duyarlılık, genel sosyal beceriler ve sosyal katılımda anlamlı gelişme görüldü; sonuçlar yüz yüze gruplarla büyük ölçüde benzerdi.</p>
+<p class="us"><b>Bizim için anlamı:</b> İyi yapılandırılmış bir grupta ekran engel değil; şehir ve mesafe sınırını da kaldırıyor.</p>
+<p class="src">Kaynak: Estabillo ve ark. (2022), <i>Journal of Autism and Developmental Disorders</i>. <a href="https://link.springer.com/article/10.1007/s10803-022-05580-5">Makaleye git</a></p>
+</div></details></div></article>
+
+<article class="post"><div class="top" style="background:#F2B84B"></div><div class="in">
+<p class="meta">Oyun · 2021</p><h3>Oyun destekli online program öğretmenlere de yansıdı</h3>
+<p>Gizli ajan temalı bir program, okulda da fark edilen gelişme sağladı.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<p>Secret Agent Society programının ebeveyn destekli online versiyonuna 7–12 yaş arası 70 otizmli çocuk ve aileleri katıldı. Programa katılan çocuklar, karşılaştırma grubuna göre hem ebeveyn hem öğretmen değerlendirmelerinde sosyal becerilerde daha fazla gelişme gösterdi.</p>
+<p class="us"><b>Bizim için anlamı:</b> Oyun ve hikâye öğrenmeyi kolaylaştırıyor; aile desteği ise öğrenileni okula taşıyor.</p>
+<p class="src">Kaynak: Beaumont ve ark. (2021), <i>Journal of Autism and Developmental Disorders</i>. <a href="https://link.springer.com/10.1007/s10803-020-04801-z">Makaleye git</a></p>
+</div></details></div></article>
+
+<article class="post"><div class="top" style="background:#4A5A7A"></div><div class="in">
+<p class="meta">İlgi alanları</p><h3>Ders değil, kulüp: ilgi alanı birleştirir</h3>
+<p>Otizmli öğrenciler sevdikleri bir etkinlik etrafında buluşmayı tercih ediyor.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<p>Önceki araştırmalar otizmli öğrencilerin yalnızca anlatıma dayalı sosyal beceri derslerini sevmediğini gösteriyor. Bu çalışmada ortak ilgi alanları etrafında kurulan kapsayıcı bir okul kulübü incelendi; araştırmacılar bu tür kulüplerin sosyal katılımı destekleyebileceği sonucuna vardı.</p>
+<p class="us"><b>Bizim için anlamı:</b> Uzay, dinozor ve tarih kulüplerimizin çıkış noktası bu.</p>
+<p class="src">Kaynak: “A different environment for success”, açık erişim makale. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10402833">Makaleye git</a></p>
+</div></details></div></article>
+
+<article class="post"><div class="top" style="background:#4FB3A9"></div><div class="in">
+<p class="meta">Güvenli alan · 2019</p><h3>Zorbalıktan uzak bir dijital dünya: Autcraft</h3>
+<p>Otizmli çocuklar için kurulan bir Minecraft topluluğu, güvenli online alanların neler yapabileceğini gösteriyor.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<p>Autcraft, 2013'te çocukları diğer oyun sunucularında zorbalığa uğrayan ailelerin dertleri üzerine kuruldu. Yalnızca davetle girilen bu topluluğu yetişkinler yönetiyor. Araştırmacı Kathryn Ringland'ın çalışmaları, topluluğun çocukların kendi kimliklerini daha olumlu benimsemelerine nasıl yardım ettiğini anlatıyor.</p>
+<p class="us"><b>Bizim için anlamı:</b> Güven tesadüf değil, tasarım işi: net kurallar ve her zaman orada olan yetişkinler.</p>
+<p class="src">Kaynak: Ringland (2019). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6538299">Makaleye git</a></p>
+</div></details></div></article>
+
+<article class="post"><div class="top" style="background:#C14A36"></div><div class="in">
+<p class="meta">Arkadaşlık · 2022</p><h3>Gruptan sonra arkadaşlarla buluşmalar arttı</h3>
+<p>Asıl ölçü, çocuğun gerçek hayatta arkadaşlarıyla daha çok vakit geçirmesi.</p>
+<details><summary>Devamını oku</summary><div class="body">
+<p>22 otizmli ergen ve aileleri PEERS® programının online versiyonuna katıldı. Program sonunda sosyal beceri bilgisi arttı ve arkadaşlarla bir araya gelinen buluşmaların sayısı yükseldi. Araştırmacılar bunları ön bulgu olarak değerlendiriyor.</p>
+<p class="us"><b>Bizim için anlamı:</b> Ailenin sürece katılması, grubun etkisini ekranın dışına taşıyor.</p>
+<p class="src">Kaynak: <i>Journal of Autism and Developmental Disorders</i> (2022). <a href="https://link.springer.com/doi/10.1007/s10803-022-05666-0">Makaleye git</a></p>
+</div></details></div></article>
+
+</div>
+</div></section>
+
+<style>
+.faq{max-width:840px;margin-top:28px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 12px}
+.faq summary{color:var(--ink);font-size:18px;padding:18px 56px 18px 22px}
+.faq summary::after{right:22px;top:14px;color:var(--teal)}
+.faq details p{padding:0 22px 20px;color:var(--soft)}
+</style>
+<section class="band" id="sss"><div class="wrap">
+<h2>Sık sorulan sorular</h2>
+<div class="faq">
+<details><summary>Gruplar hangi yaşlar için?</summary><p>Yaş sınırımız yok. Online derse katılabilen her çocuk ve genç için uygun bir grup kuruyoruz. Gruplar yaşa, gelişime ve ilgi alanına göre eşleştirilir.</p></details>
+<details><summary>Çocuğumun tanısı olması gerekiyor mu?</summary><p>Gruplar otizmli ve Aspergerli çocuklar ve gençler düşünülerek tasarlandı. Sosyal etkileşimde destek isteyen her çocuk için uygunluğu ön görüşmede birlikte konuşuyoruz.</p></details>
+<details><summary>Online bir grup gerçekten işe yarar mı?</summary><p>Uluslararası araştırmalarda, iyi yapılandırılmış online grupların sonuçları yüz yüze gruplarla büyük ölçüde benzer bulundu. Ayrıntılar “Araştırmalar” bölümünde.</p></details>
+<details><summary>Grupları kim yürütüyor?</summary><p>Gruplar, özel eğitim alanında doktora yapmış bir uzman tarafından planlanır ve yürütülür. Ön görüşmede grubu kimin yürüteceğini her zaman bilirsiniz.</p></details>
+<details><summary>Çocuğum kamerasını açmak istemezse?</summary><p>Sorun değil. Çocuğun rahat ettiği yolla başlıyoruz ve hazır hissettiğinde adım adım ilerliyoruz.</p></details>
+<details><summary>Ücret ve oturum süresi ne kadar?</summary><p>Ücret, oturum süresi ve grup takvimi ön görüşmede paylaşılır.</p></details>
+</div>
+</div></section>
+
+<style>
+.contact{background:var(--coral);color:#1F2D46}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(40px,6vw,64px)}.contact p{font-weight:700;margin-top:14px;max-width:52ch}
+.box{background:#FBF6EE;border-radius:24px;padding:26px;display:grid;gap:12px}
+.box div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #EADFCC;padding-bottom:10px}
+.box span{color:#5A6478;font-weight:700}.box b{font-weight:800}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="iletisim"><div class="wrap">
+<div><h2>hadi, ilk adımı birlikte atalım.</h2><p>Çocuğunuzu tanımak ve ona en uygun grubu bulmak için bir ön görüşme ayarlayalım.</p></div>
+<div class="box">
+<div><span>E-posta</span><b>eklenecek</b></div>
+<div><span>Telefon / WhatsApp</span><b>eklenecek</b></div>
+<div><span>Instagram</span><b>eklenecek</b></div>
+<p style="margin:0;font-size:14px;color:#5A6478;font-weight:600">İletişim bilgileri ve ön kayıt formu, adres netleşince eklenecek.</p>
+</div>
+</div></section>
+
+<style>
+footer{background:var(--navy);color:#C7CEDA;padding:34px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer b{color:#F3EDE3;font-size:26px;font-weight:900}
+</style>
+<footer><div class="wrap"><b>hadi</b><span>Herkes acele ettirdi. Biz davet ediyoruz.</span><span>© 2026 Hadi</span></div></footer>
+
+<script>
+{
+const store = {get(k, d){try{const v = localStorage.getItem(k);return v ? JSON.parse(v) : d}catch(e){return d}}, set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
+
+const Q = {
+  'Uzay': ['Bir gezegene gidebilseydin hangisini seçerdin? Neden?', 'Astronot olsan yanına hangi üç şeyi alırdın?', 'Bir uzaylıyla karşılaşsan ona ilk ne sorardın?', 'Gece gökyüzünde en çok neye bakmayı seversin?', 'Kendi roketini yapsan adını ne koyardın?', 'Uzayda bir gün geçirsen ilk ne yapardın?'],
+  'Dinozor': ['En sevdiğin dinozor hangisi? Neden?', 'Bir dinozorla bir gün geçirsen ne yapardınız?', 'Sence dinozorlar nasıl sesler çıkarıyordu?', 'Yeni bir dinozor bulsan adını ne koyardın?', 'Etçil mi otçul mu olmak isterdin?', 'Bir fosil bulsan onu nereye koyardın?'],
+  'Tarih': ['Zaman makinen olsa hangi yıla giderdin?', 'Bir antik kentte yaşasan ne iş yapardın?', 'Bir kaşif olsan nereyi keşfetmek isterdin?', 'Bir piramidin içinde ne bulmayı umardın?', 'Geçmişten bir kişiyle konuşabilsen ona ne sorardın?', 'Bir şövalye mi, bir denizci mi olmak isterdin?'],
+  'Hayvanlar': ['Bir gün bir hayvana dönüşsen hangisi olurdun?', 'En ilginç bulduğun hayvan hangisi?', 'Bir hayvanla konuşabilsen ona ne sorardın?', 'Evde hangi hayvana bakmak isterdin?', 'Denizin en derininde sence hangi hayvanlar yaşar?', 'Bir hayvanat bahçesi kursan ilk hangi hayvanı getirirdin?'],
+  'Oyunlar': ['En sevdiğin oyun hangisi? Neden?', 'Bir oyun tasarlasan kahramanı kim olurdu?', 'Bir oyunun içine girebilsen hangisini seçerdin?', 'Bir arkadaşına oyununu nasıl anlatırdın?', 'En zor bölümü nasıl geçtin?', 'Birlikte oynamak mı, tek başına oynamak mı daha eğlenceli?']
+};
+let topic = store.get('hadi-topic', 'Uzay'); if (!Q[topic]) topic = 'Uzay';
+let qi = 0;
+const topicsEl = document.getElementById('topics'), qtext = document.getElementById('qtext'), qcount = document.getElementById('qcount');
+function drawTopics(){
+  topicsEl.innerHTML = Object.keys(Q).map(t => `<button type="button" aria-pressed="${t === topic}" data-t="${t}">${t}</button>`).join('');
+}
+function drawQ(){
+  const list = Q[topic];
+  qtext.textContent = list.at(qi % list.length);
+  qcount.textContent = `${topic} · soru ${qi % list.length + 1} / ${list.length}`;
+}
+topicsEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  topic = b.dataset.t; qi = 0; store.set('hadi-topic', topic); drawTopics(); drawQ();
+});
+document.getElementById('qnext').addEventListener('click', () => { qi++; drawQ(); });
+drawTopics(); drawQ();
+
+const ACTS = [['Uyan', '#4FB3A9'], ['Diş fırçala', '#4FB3A9'], ['Giyin', '#E8664F'], ['Kahvaltı', '#F2B84B'], ['Çantayı hazırla', '#E8664F'], ['Okul', '#4A5A7A'], ['Ödev', '#4A5A7A'], ['Oyun', '#F2B84B'], ['Dışarı çık', '#1F7A72'], ['Akşam yemeği', '#F2B84B'], ['Banyo', '#4FB3A9'], ['Kitap', '#E8664F'], ['Uyku', '#1F2D46']];
+const color = n => (ACTS.find(a => a[0] === n) || ['', '#F2B84B'])[1];
+let plan = store.get('hadi-plan', [{n: 'Uyan', d: false}, {n: 'Diş fırçala', d: false}, {n: 'Giyin', d: false}, {n: 'Kahvaltı', d: false}]);
+if (!Array.isArray(plan)) plan = [];
+const actsEl = document.getElementById('acts'), planEl = document.getElementById('plan');
+actsEl.innerHTML = ACTS.map(a => `<button type="button" data-n="${a[0]}">+ ${a[0]}</button>`).join('');
+function esc(s){return String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c])}
+function drawPlan(){
+  if (!plan.length){planEl.innerHTML = '<li class="empty" style="background:none">Program boş. Yukarıdan bir etkinlik ekleyin.</li>'; return}
+  planEl.innerHTML = plan.map((p, i) => `<li class="${p.d ? 'done' : ''}"><b style="background:${color(p.n)};color:${color(p.n) === '#1F2D46' || color(p.n) === '#4A5A7A' ? '#fff' : '#1F2D46'}">${i + 1}</b><span>${esc(p.n)}</span>
+    <button class="ib" type="button" data-a="d" data-i="${i}" aria-label="${esc(p.n)} bitti olarak işaretle">${p.d ? '↺' : '✓'}</button>
+    <button class="ib" type="button" data-a="u" data-i="${i}" aria-label="${esc(p.n)} yukarı taşı">↑</button>
+    <button class="ib" type="button" data-a="x" data-i="${i}" aria-label="${esc(p.n)} sil">×</button></li>`).join('');
+}
+function save(){store.set('hadi-plan', plan); drawPlan()}
+actsEl.addEventListener('click', e => {const b = e.target.closest('button'); if (!b) return; plan.push({n: b.dataset.n, d: false}); save()});
+planEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = Number(b.dataset.i), a = b.dataset.a;
+  if (a === 'd') plan[i].d = !plan[i].d;
+  if (a === 'u' && i > 0) plan.splice(i - 1, 0, plan.splice(i, 1)[0]);
+  if (a === 'x') plan.splice(i, 1);
+  save();
+});
+document.getElementById('pclear').addEventListener('click', () => {plan = []; save()});
+drawPlan();
+
+const LV = [
+  ['#4FB3A9', 'Sakin', 'Rahat ve hazır hissediyorum.', ['Bu anı fark edin ve adını koyun: “Şu an sakinsin.”', 'Yeni bir şey denemek için iyi bir zaman.']],
+  ['#A8D5A2', 'İyi', 'Biraz hareketli ama keyifliyim.', ['Sevdiği bir etkinliğe devam edebilir.', 'Kısa bir mola planı hazır olsun.']],
+  ['#F2B84B', 'Gergin', 'Bir şey canımı sıkmaya başladı.', ['Su içmek ya da birkaç derin nefes almak.', 'Ne olduğunu kısa ve sakin bir dille sormak.']],
+  ['#F0915F', 'Zorlanıyorum', 'Duygum büyüyor, zor anlatıyorum.', ['Sessiz bir köşeye geçmek ve uyaranı azaltmak.', 'Soru sormayı azaltıp yanında sakin kalmak.']],
+  ['#E8664F', 'Çok yoğun', 'Şu an çok zor.', ['Güvenliği sağlayın, konuşmayı sonraya bırakın.', 'Sakinleşince, isterse birlikte ne olduğunu konuşun.']]
+];
+let lv = 2;
+const thermEl = document.getElementById('therm'), tout = document.getElementById('tout');
+function drawLv(){
+  thermEl.innerHTML = LV.map((l, i) => `<button type="button" aria-pressed="${i === lv}" aria-label="${i + 1}: ${l[1]}" data-i="${i}" style="background:${l[0]}">${i + 1}</button>`).join('');
+  const l = LV.at(lv);
+  tout.innerHTML = `<b>${lv + 1} · ${l[1]}</b><p style="margin-top:4px">“${l[2]}”</p><ul>${l[3].map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+thermEl.addEventListener('click', e => {const b = e.target.closest('button'); if (!b) return; lv = Number(b.dataset.i); drawLv()});
+drawLv();
+}
+</script>
+</body>
+</html>
