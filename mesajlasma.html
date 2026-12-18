@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesajlaşma provası · Hadi</title>
+<meta name="claude:search" content="Çocukların mesajlaşmayı hayali bir arkadaşla denediği Türkçe etkileşimli araç. Çocuk bir durum seçer, kendi mesajını yazar; karşı taraf yazıyor gibi görünüp yazılana göre farklı cevap verir ve aklından ne geçmiş olabileceği gösterilir. Telefon ekranı görünümünde, mercan, yeşil ve sarı renklerde bir sohbet simülasyonu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141C2B);--ink:light-dark(#1F2D46,#F3EDE3);--soft:light-dark(#5A6478,#B5BDCB);--card:light-dark(#FFFFFF,#1D2840);--line:light-dark(#EADFCC,#2C3956);--alt:light-dark(#F3E9DA,#1A2338);--teal:light-dark(#1F7A72,#4FB3A9);--sunbg:light-dark(#FCEBC4,#3A3320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:900;letter-spacing:-.5px}
+button{font:800 16px/1.3 'Nunito',system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
+.bar a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:28px;letter-spacing:-1px;min-height:44px}
+.bar a.back{font-size:16px;font-weight:800;letter-spacing:0;color:var(--teal)}
+</style>
+<div class="bar"><a href="./" aria-label="Hadi ana sayfa"><svg width="40" height="32" viewBox="230 300 630 510" aria-hidden="true"><defs><clipPath id="lg"><circle cx="420" cy="570" r="190"/><polygon points="387,757 264,679 258,798"/></clipPath></defs><circle cx="420" cy="570" r="190" fill="#E8664F"/><polygon points="387,757 264,679 258,798" fill="#E8664F"/><circle cx="670" cy="500" r="170" fill="#1F7A72"/><polygon points="809,597 814,704 700,667" fill="#1F7A72"/><g clip-path="url(#lg)"><circle cx="670" cy="500" r="170" fill="#F2B84B"/><polygon points="809,597 814,704 700,667" fill="#F2B84B"/></g></svg>hadi</a><a class="back" href="./#araclar">← Tüm araçlar</a></div>
+<style>
+main{max-width:1080px;margin:0 auto;padding:clamp(22px,4vw,52px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(22px,5vw,64px);align-items:start}
+.lede{color:var(--soft);margin-top:12px;max-width:46ch}
+#list{display:grid;gap:8px;margin-top:24px}
+#list button{text-align:left;min-height:52px;padding:10px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card)}
+#list button[aria-pressed=true]{background:#1F7A72;border-color:#1F7A72;color:#fff}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;margin-top:16px;font-weight:700;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#1F7A72;flex:none}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#list{display:flex;overflow-x:auto;padding:3px 3px 8px;margin-top:16px}#list button{flex:none;min-height:46px}.chk{margin-top:4px}}
+</style>
+<main>
+<div>
+<h1>Mesajlaşma provası</h1>
+<p class="lede">Bir durum seç, mesajını kendin yaz, karşı tarafın ne cevap verdiğini gör. Burada puan yok. İstediğin kadar geri alıp yeniden yazabilirsin.</p>
+<div id="list" role="group" aria-label="Durumlar"></div>
+<label class="chk" for="show"><input type="checkbox" id="show" checked>Karşı tarafın aklından geçeni göster</label>
+</div>
+
+<style>
+.phone{background:#1F2D46;border-radius:38px;padding:11px;box-shadow:0 18px 40px rgb(31 45 70/.22)}
+.scr{background:var(--alt);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:min(720px,88vh);min-height:540px}
+.top{background:#E8664F;color:#1F2D46;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.ava{width:44px;height:44px;border-radius:50%;background:#FBF6EE;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.top b{display:block;font-weight:900;font-size:19px;line-height:1.2}.top small{font-weight:700;font-size:14px}
+#hint{background:var(--sunbg);padding:10px 16px;font-weight:700;font-size:15px}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+#log>:first-child{margin-top:auto}
+.m{max-width:82%;padding:9px 14px;border-radius:18px;font-weight:600;overflow-wrap:anywhere}
+.in{align-self:flex-start;background:var(--card);border-bottom-left-radius:5px}
+.me{align-self:flex-end;background:#1F7A72;color:#fff;border-bottom-right-radius:5px}
+.time{align-self:center;font-size:14px;font-weight:700;color:var(--soft);padding:4px 12px;text-align:center}
+.th{align-self:stretch;border:2px dashed #F2B84B;border-radius:16px;padding:9px 14px;font-size:15px}.th b{display:block;font-size:14px;color:var(--soft)}
+.hide .th.opt{display:none}
+.tip{align-self:stretch;background:#F2B84B;color:#1F2D46;border-radius:18px;padding:14px 16px;font-weight:700}.tip b{display:block;font-weight:900;font-size:18px}
+.dots{display:flex;gap:5px;padding:14px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--soft);animation:d 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes d{30%{transform:translateY(-4px)}60%{transform:none}}
+#act{background:var(--card);padding:12px;display:grid;gap:8px;border-top:1px solid var(--line)}
+#more{display:grid;gap:8px}#more.busy>:not(.row){opacity:.5}
+#form{display:flex;gap:8px}#form[hidden]{display:none}
+#msg{flex:1;min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font:600 17px 'Nunito',system-ui,sans-serif}
+#act #send{background:#E8664F;border-color:#E8664F;color:#1F2D46;border-radius:999px;min-height:48px;padding:0 18px}#act #send:disabled{opacity:.5}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#act p{font-size:14px;font-weight:700;color:var(--soft)}
+#act button{min-height:46px;padding:9px 14px;border-radius:16px;border:2px solid var(--teal);background:none;text-align:left}
+#act button.do{border-style:dashed;border-color:var(--soft)}
+#act button:hover{background:var(--alt)}
+#act .row{display:flex;gap:8px;flex-wrap:wrap}#act .row button{flex:1 1 130px;text-align:center;border-color:var(--line)}
+#act .row .go{background:#E8664F;border-color:#E8664F;color:#1F2D46}
+.note{text-align:center;font-size:14px;color:var(--soft);margin-top:12px}
+</style>
+<div>
+<div class="phone"><div class="scr" id="scr">
+<div class="top"><div class="ava" id="ava" aria-hidden="true"></div><div><b id="who"></b><small id="stat">çevrimiçi</small></div></div>
+<p id="hint"></p>
+<div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Sohbet"></div>
+<div id="act">
+<form id="form" autocomplete="off"><label for="msg" class="vh">Mesajını yaz</label><input id="msg" type="text" maxlength="300" placeholder="Mesajını yaz" enterkeyhint="send"><button id="send" type="submit">Gönder</button></form>
+<div id="more"></div>
+</div>
+</div></div>
+<p class="note">Karşıdaki gerçek biri değil, bir alıştırma arkadaşı. Cevapları hazır, her cümleyi anlayamayabilir. Yazdıkların hiçbir yere gönderilmez.</p>
+</div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),mem={get(k){try{return localStorage.getItem(k)}catch(e){}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+// Türkçe harfleri sadeleştirir: "Üzüldüüüm" ve "uzuldum" aynı okunur
+const low=s=>s.toLocaleLowerCase('tr').replace(/(.)\1{2,}/g,'$1');
+const norm=s=>low(s).replace(/[çğıöşüâî]/g,c=>'cgiosuai'['çğıöşüâî'.indexOf(c)]).replace(/['’]/g,'').replace(/\s+/g,' ').trim();
+
+// Cümlede ad arar. bare: yalnızca "Ali Yılmaz" gibi bir cevabı da ad sayar
+const STOP=new Set('ben benim adim ismim adin ismin soyadim de da ki bir biri sen seni sana beni bana deniz selam merhaba mrb slm naber nasilsin nasil iyi iyiyim kotu uzay uzaydan kulup kulubu kulubunden kulupten kulubundeki kulubundenim kuluptenim sinif siniftan okul okuldan arkadas arkadasin arkadasinim ve ama cok evet hayir tamam pardon ozur dilerim hey alo hani su bu o simdi yeni hala zaten ya yaa iste kim kimsin ne neden niye tahmin et bil bakalim bilmem bilmiyorum soylemem soylemeyecegim bosver unuttum soylemeyi yazmayi adimi sey peki olur yok var gibi icin ile sadece guzel super tabii tabi haha ahaha insan cocuk kiz erkek senin sizin sizinle'.split(' '));
+function findName(s,bare){
+  const w=s.split(/[\s,.!?:;()]+/).filter(Boolean),n=w.map(norm);
+  const ok=i=>n[i]&&/^[a-z]{2,}$/.test(n[i])&&!STOP.has(n[i])&&!/(yorum|yim|dim|dum|tim|tum|acagim|ecegim|sindayim|sin|sun|misin|musun)$/.test(n[i]);
+  const cap=x=>x[0].toLocaleUpperCase('tr')+x.slice(1).toLocaleLowerCase('tr');
+  const at=i=>({ad:cap(w[i]),full:ok(i+1)});
+  for(let i=0;i<n.length;i++)if(/^(adim|ismim)$/.test(n[i])&&ok(i+1))return at(i+1);
+  for(let i=0;i<n.length;i++)if(/^(ben|kulubunden|kulupten|siniftan|okuldan)$/.test(n[i])&&ok(i+1))return at(i+1);
+  const b=n.lastIndexOf('ben');
+  if(b>0&&ok(b-1))return b>1&&ok(b-2)?{ad:cap(w[b-2]),full:true}:{ad:cap(w[b-1]),full:false};
+  if(bare){const g=n.map((_,i)=>i).filter(ok);if(g.length&&g.length<3&&n.length<7)return{ad:cap(w[g[0]]),full:g.length>1}}
+  return null;
+}
+const CLUB=/kulu[bp]|uzay/,TIRED=/yorul|yorgun|uyku|uyu|yarin|sonra|ara ver|dinlen|gitme[mk]|cikma[mk]|mesgul|yatma|yatac|isim var|odev|yemek/,SORRY=/ozur|kusura|pardon|uzgunum|affet|kirmak|oyle demek|istemeden/;
+const ASKHOW=/nasilsin|naber|ne haber|nbr|napiyo|ne yapiyo|keyifler/;
+
+/* Adım: o = anlaşılan cevaplar (sırayla denenir), ex = örnek cümleler, act = yazmadan yapılanlar, f = anlaşılmayınca gelen cevap
+   Cevap: w = koşul (yoksa her yazılan), r = gelen mesajlar, th = düşünce, n = sonraki adım ('' biter, yoksa aynı adım) */
+const S=[
+{id:'basla',name:'Sohbeti başlatmak',who:'Deniz',hint:'Deniz ile aynı uzay kulübündesiniz. Ona ilk kez yazıyorsun. Numaran onda kayıtlı değil.',
+ tip:'Birine ilk kez yazarken adını ve nereden tanıştığınızı yaz. Sonra bir soru sor.',
+ k:{a:{ex:['Selam Deniz! Ben Ali Yılmaz, uzay kulübünden. Nasılsın?','Merhaba, nasılsın?'],o:[
+   {w:(x,p)=>p.ad&&(p.full||CLUB.test(x)),r:(x,p)=>[`Selaaam ${p.ad}!`,ASKHOW.test(x)?'İyiyim, sen nasılsın?':'Yazmana sevindim. Nasılsın?'],th:'Adını yazdı, kim olduğunu hemen anladım. Bana yazmasına sevindim.',n:'b'},
+   {w:(x,p)=>p.ad,r:(x,p)=>[`Selam ${p.ad}!`,'Nereden tanışıyorduk?'],th:'Adını öğrendim. Ama aynı adda birkaç kişi tanıyorum, hangisi acaba?',n:'nere'},
+   {w:x=>CLUB.test(x),r:()=>['Aa, uzay kulübünden mi?','Adın neydi?'],th:'Nereden tanıdığımı anladım. Ama adını bilmiyorum.',n:'kim'},
+   {r:x=>[ASKHOW.test(x)?'İyiyim, sağ ol':'Selam!','Kimsin acaba? Numaran bende kayıtlı değil'],th:'Tanımadığım bir numara. Kim olduğunu merak ettim.',n:'kim'}]},
+  kim:{bare:1,f:['Adını yazar mısın? Öyle tanırım seni'],ex:['Ben Ali Yılmaz, uzay kulübünden','Adım Ali'],o:[
+   {w:x=>/tahmin|bil bakal|soyleme[mz]|soylemeyec|bosver|bos ver|sana ne/.test(x),r:()=>['Tahmin edemedim 😅','Adını yazar mısın?'],th:'Kim olduğunu bilmeyince konuşmaya biraz çekiniyorum.'},
+   {w:(x,p)=>p.ad&&(p.full||CLUB.test(x)||p.club),r:(x,p)=>[`Haa, ${p.ad}! Şimdi tanıdım`,'Nasılsın?'],th:'Adını yazınca hemen tanıdım. İçim rahatladı.',n:'b'},
+   {w:(x,p)=>p.ad,r:(x,p)=>[`Selam ${p.ad}!`,'Nereden tanışıyorduk?'],th:'Adını öğrendim. Ama aynı adda birkaç kişi tanıyorum, hangisi acaba?',n:'nere'},
+   {w:x=>CLUB.test(x),r:()=>['Haa, uzay kulübünden!','Adın neydi?'],th:'Nereden tanıdığımı anladım. Ama adını hâlâ bilmiyorum.'}]},
+  nere:{f:['Hmm, çıkaramadım','Kulüpten mi, okuldan mı?'],ex:['Uzay kulübünden','Aynı uzay kulübündeyiz'],o:[
+   {w:(x,p)=>CLUB.test(x)||p.full,r:(x,p)=>[`Haa tamam ${p.ad}, şimdi tanıdım!`,'Nasılsın?'],th:'Nereden tanıştığımızı yazınca kim olduğunu anladım.',n:'b'},
+   {w:x=>/okul|sinif/.test(x),r:()=>['Okuldan mı? Emin misin?','Ben seni uzay kulübünden biri sandım'],th:'Biraz karıştırdım. Nereden tanıştığımızı bir daha yazsa iyi olur.'}]},
+  b:{f:['Hmm, tam anlayamadım','Sen nasılsın bugün?'],ex:['İyiyim! Dün uzay belgeseli izledim. Sen de sever misin?','İyiyim, sen nasılsın?'],o:[
+   {w:x=>/kotu|uzgun|hasta|iyi degil|mutsuz|canim sikkin|yorgun/.test(x)&&!/kotu degil/.test(x),r:()=>['Aa, üzüldüm','Umarım yakında daha iyi olursun'],th:'Nasıl hissettiğini açıkça yazdı. Onu anlamam kolaylaştı.',n:''},
+   {w:x=>/sever mi|sevi(yo|r)|izle|belgesel|film|oyun|kitap/.test(x)&&/\?| mi|sen/.test(x),r:()=>['Çok severim!','Adı neydi? Ben de bakayım'],th:'Bana da soru sordu. Konuşmak kolaylaştı.',n:''},
+   {w:x=>ASKHOW.test(x)||/ya sen|sen(den)?\s*\?|\bsen$|senden|sende ne/.test(x),r:()=>['Ben de iyiyim, sorduğun için sağ ol!','Roket maketi yapıyorum şu an'],th:'Bana da nasıl olduğumu sordu. Hoşuma gitti.',n:''},
+   {w:x=>x.length>90,r:()=>['Vay, anlatacak çok şeyin varmış!','Ben de bir şey anlatabilir miyim?'],th:'Heyecanını sevdim. Benim de anlatmak istediklerim var.',n:''},
+   {w:x=>/iyi|super|harika|fena degil|guzel|mutlu|kotu degil|eh|idare/.test(x),r:()=>['Sevindim 🙂'],th:'İyi olmasına sevindim. Bana da bir şey sorsa konuşmayı sürdürmek kolay olurdu.',n:''}]}}},
+
+{id:'cevap',name:'Cevap gelmiyor',who:'Deniz',hint:'Deniz\'e yazdın. İki saat oldu, hâlâ cevap yok.',
+ start:[['me','Cumartesi birlikte oyun oynayalım mı?'],['time','2 saat geçti']],
+ tip:'Cevabın gecikmesi çoğu zaman seninle ilgili değildir. İnsanlar derste, yemekte ya da yorgun olabilir.',
+ k:{a:{ex:['Müsait olunca yazarsın','Neden cevap vermiyorsun?'],
+   act:[{t:'Yazmadan beklerim',time:'Akşam oldu',r:()=>['Pardon, yüzmedeydim!','Cumartesi olur. Kaçta?'],th:'Beni beklemiş. Acele ettirmemesi iyi geldi.',n:'b'}],o:[
+   {w:x=>/neden|niye|kizdin|kustun|cevap ver|cevap yaz|nerdesin|neredesin|orda mi|orada mi|\bhey|\balo|\?\?|baksana|yazsana/.test(x),time:'1 saat geçti',r:()=>['Yüzmedeydim, telefonum çantadaydı','Sana kızmadım. Cumartesi olur, kaçta?'],th:'Biraz telaşlandım. Sadece meşguldüm.',n:'b'},
+   {w:x=>/musait|sonra|acele|sorun degil|bekl|ne zaman|uygun|zamanin|vaktin/.test(x),time:'1 saat geçti',r:()=>['Şimdi gördüm, yüzmedeydim','Cumartesi olur. Kaçta?'],th:'Rahat rahat cevap verebildim.',n:'b'},
+   {time:'1 saat geçti',r:()=>['Pardon, yeni gördüm. Yüzmedeydim','Cumartesi olur. Kaçta?'],th:'Meşguldüm, mesajları görünce hemen yazdım.',n:'b'}]},
+ b:{f:['Saat kaçta oynayalım?'],ex:['Saat 3 sana uyar mı?','Fark etmez, sen seç'],o:[
+   {w:x=>/\d|\b(iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on|ogle|oglen|ogleden|aksam|sabah|birde)/.test(x),r:()=>['Bana uyar!','Cumartesi görüşürüz'],th:'Ne zaman olacağını söyledi, hemen anlaştık.',n:''},
+   {w:x=>/fark ?etmez|sen (sec|bil|soyle|karar)|bilmiyorum|bilmem|sence|sana ne zaman|istedigin/.test(x),r:()=>['O zaman 3 olsun','Görüşürüz!'],th:'Seçimi bana bıraktı. Benim için sorun değil.',n:''}]}}},
+
+{id:'saka',name:'Şaka mı, ciddi mi?',who:'Deniz',hint:'Deniz\'in mesajı biraz kafa karıştırıcı.',
+ start:[['in','Bugünkü matematik sınavı harikaydı!'],['in','3 soruyu boş bıraktım 🙃']],
+ tip:'Yazıda ses tonu duyulmaz. Emin olamadığında “Şaka mı yapıyorsun?” diye sormak gayet normaldir.',
+ k:{a:{f:['Nasıl yani?','Sınav hakkında ne düşündün?'],ex:['Şaka mı yapıyorsun, yoksa gerçekten iyi mi geçti?','Tebrikler!'],o:[
+   {w:x=>/saka|ciddi|gercek|nasil yani|anlamadim|dalga|iyi mi|kotu mu|emin mi/.test(x),r:()=>['Şaka şaka 😅','Aslında kötü geçti'],th:'Emin olamayınca sordu. Açıklamak kolay oldu.',n:'b'},
+   {w:x=>/uzul|gecmis olsun|zor|neden|niye|\bbos|kotu/.test(x),r:()=>['Çok zordu!','Harika derken şaka yapıyordum'],th:'Boş bıraktığım soruları fark etti. Hoşuma gitti.',n:'b'},
+   {w:x=>/tebrik|harika|super|sevindim|aferin|bravo|guzel|ne iyi|cok iyi/.test(x),r:()=>['Yok ya, şaka yapmıştım','Aslında kötü geçti 😅'],th:'Yazdığımı olduğu gibi anladı. Şakam belli olmamış demek ki.',n:'b'}]},
+ b:{f:['Hmm, tam anlayamadım','Sınav beni üzdü biraz']
+   ,ex:['Üzüldüm. Bir dahakine birlikte çalışalım mı?','Hangi konu zordu?'],o:[
+   {w:x=>/calissay|calismadi|calismali|calisman|tembel|senin sucun|oh olsun|bana ne/.test(x),r:()=>['Çalışmıştım aslında…'],th:'Biraz kırıldım. Çok uğraşmıştım.',n:'c'},
+   {w:x=>/birlikte|beraber|yardim|calisalim|calistir|ogret/.test(x),r:()=>['Çok iyi olur!','Teşekkür ederim'],th:'Yalnız olmadığımı hissettim.',n:''},
+   {w:x=>/bana da|benim de|benimki|ben de\b|bende\b/.test(x),r:()=>['Sen de mi?','Yalnız değilmişim 😅'],th:'O da benzer bir şey yaşamış. Rahatladım.',n:''},
+   {w:x=>/hangi|konu|neden|niye|zor/.test(x),r:()=>['Kesirler!','Onları hep karıştırıyorum'],th:'Sınavımı merak etti. Anlatmak iyi geldi.',n:''},
+   {w:x=>/uzul|gecmis|sorun degil|olsun|bosver|bos ver|dahaki|duzel|can(in)? sag|onemli degil|yaninda|moral/.test(x),r:()=>['Teşekkür ederim','Bunu duymak iyi geldi'],th:'Beni anladığını hissettim.',n:''}]},
+ c:{f:['Hmm…','Sözün beni biraz kırdı'],ex:['Özür dilerim, seni kırmak istemedim','Bilmiyordum. En çok hangi konu zordu?'],o:[
+   {w:x=>SORRY.test(x)||/uzul|bilmiyordum|haklisin/.test(x),r:()=>['Sorun değil','Söylemen iyi oldu'],th:'Beni anlaması içimi rahatlattı.',n:''},
+   {w:x=>/hangi|konu|zor/.test(x),r:()=>['Kesirler!','Onları hep karıştırıyorum'],th:'Beni dinlemek istiyor. Daha iyi hissettim.',n:''}]}}},
+
+{id:'uzgun',name:'Arkadaşım üzgün',who:'Deniz',hint:'Deniz kötü bir gün geçirmiş.',
+ start:[['in','Bugün çok kötü bir gündü'],['in','Kuşum hasta 😔']],
+ tip:'Sorunu çözmen gerekmez. “Üzüldüm” ya da “Yanındayım” demek çoğu zaman yeter.',
+ k:{a:{f:['Hmm, tam anlayamadım','Kuşum için çok üzülüyorum'],ex:['Çok üzüldüm. Nesi var?','Ne diyeceğimi bilemedim ama yanındayım'],o:[
+   {w:(x,p,raw)=>/(^|\s)öl(ecek|ür|dü|müş|ebilir)/.test(raw),r:()=>['Öyle deme, çok korkuyorum…','Yarın veterinere gideceğiz'],th:'Bunu ben de düşünüyorum ve korkuyorum. Önce beni rahatlatmasını isterdim.',n:'b'},
+   {w:x=>/bana ne|abart|sadece (bir )?kus|alt tarafi|ne var bunda|ne olmus yani|yenisini/.test(x),r:()=>['Ama o benim için çok önemli…'],th:'Kırıldım. Kuşumu çok seviyorum.'},
+   {w:x=>/nesi|ne oldu|neyi var|neden|niye|hastaligi|veteriner|doktor|nasil/.test(x),r:()=>['Yemek yemiyor','Yarın veterinere gideceğiz'],th:'Merak edip sordu. Anlatmak iyi geldi.',n:'b'},
+   {w:x=>/uzul|gecmis olsun|yaninda|iyiles|gecer|saril|cok kotu|duzel|uzgunum|bilemedim|iyi olur|iyi olacak/.test(x),r:()=>['Teşekkür ederim, bunu duymak iyi geldi','Yarın veterinere gideceğiz'],th:'Üzüldüğümü fark etti. Yanımda olması yetti.',n:'b'},
+   {w:x=>/papagan|muhabbet|omur|yasar|\byil|cins|tur|benim kus|kedi|kopek/.test(x),r:()=>['Evet ama benimki şu an hasta…','Yarın veterinere gideceğiz'],th:'Belki beni rahatlatmak istedi. Ama önce üzüldüğümü fark etmesini isterdim.',n:'b'}]},
+ b:{f:['Hmm, tam anlayamadım','Yarını düşününce biraz korkuyorum'],ex:['Yarın nasıl geçtiğini bana yazar mısın?','İstersen biraz oyun oynayalım'],o:[
+   {w:x=>/oyun|oyna|film|cizgi|kafan/.test(x),r:()=>['Olur, iyi gelir'],th:'Biraz kafam dağılır.',n:''},
+   {w:x=>/anlatmak ister|konusalim|konusmak ister|baska/.test(x),r:()=>['Başka bir şey konuşalım','Sen bugün ne yaptın?'],th:'Neye ihtiyacım olduğunu düşündü.',n:''},
+   {w:x=>/yaz|haber|soyle|anlat|merak/.test(x),r:()=>['Yazarım, söz'],th:'Kuşumu gerçekten merak ediyor.',n:''},
+   {w:x=>/uzul|gecmis|yaninda|umarim|iyi|duzel|korkma|saril|gecer|tamam/.test(x),r:()=>['Teşekkür ederim 🙂'],th:'Yanımda olduğunu hissettim.',n:''}]}}},
+
+{id:'bitir',name:'Sohbeti bitirmek',who:'Deniz',hint:'Uzun zamandır yazışıyorsunuz. Sen yoruldun, ara vermek istiyorsun.',
+ start:[['in','Oyunun yeni bölümü çok güzel'],['in','Hepsini anlatayım mı?']],
+ tip:'Yorulmak ve ara vermek hakkın. Bunu yazarsan karşındaki ne olduğunu merak etmez.',
+ k:{a:{f:['Hmm, tam anlayamadım','Anlatayım mı?'],ex:['Merak ettim ama yoruldum. Yarın anlatır mısın?','Yeter artık'],
+   act:[{t:'Yazmadan telefonu bırakırım',time:'20 dakika geçti',r:()=>['Orada mısın?','Yanlış bir şey mi söyledim?'],th:'Birden sustu. Ne olduğunu anlayamadım.',n:'c'}],o:[
+   {w:x=>TIRED.test(x),r:()=>['Tamam, başka zaman anlatırım!'],th:'Neden ara vermek istediğini anladım. Söylemesi iyi oldu.',n:'b'},
+   {w:x=>/yeter|\bsus|sikil|sikici|bikt|istemi|anlatma\b|hayir|gerek yok|bana ne|yazma\b/.test(x),r:()=>['Tamam…'],th:'Biraz kırıldım. Yorulduğunu bilseydim anlardım.',n:'c'},
+   {w:x=>/anlat|evet|olur|tamam|merak|tabi/.test(x),r:()=>['Süper! Önce buz gezegenine gidiyorsun, sonra dev bir mağara var','Daha çok var. Devam edeyim mi?'],th:'Dinlemek istiyor sanıyorum. Yorulduğunu söylemezse bilemem.'}]},
+ c:{f:['Hmm, tam anlayamadım','Bana kızdın mı?'],ex:['Seninle ilgili değil, çok yoruldum','Kusura bakma, biraz ara vermem lazımdı'],o:[
+   {w:x=>TIRED.test(x)||/\bara\b|ilgili degil|senle ilgi/.test(x),r:()=>['Haa, tamam!','Dinlen sen, sonra konuşuruz'],th:'Rahatladım. Sadece dinlenmesi gerekiyormuş.',n:'b'},
+   {w:x=>SORRY.test(x)||/kizmadim|hayir|yok|sorun/.test(x),r:()=>['Tamam, sorun değil','Sonra konuşuruz'],th:'Bana kızmadığını öğrenince rahatladım.',n:'b'}]},
+ b:{ex:['İyi geceler!','Görüşürüz'],o:[{r:x=>[/gece/.test(x)?'İyi geceler 🌙':'Görüşürüz!'],th:'Güzel bir sohbetti.',n:''}]}}},
+
+{id:'yabanci',name:'Tanımadığım biri yazdı',who:'Bilinmeyen numara',hint:'Bu numarayı tanımıyorsun. Alıştırmada bile gerçek adresini yazma.',safe:1,
+ start:[['in','Selam! Seni oyundan tanıyorum 😊'],['in','Nerede oturuyorsun?']],
+ tip:'Adını, adresini, okulunu ve fotoğrafını tanımadığın kimseye gönderme. Cevap vermek zorunda değilsin. Güvendiğin bir yetişkine hemen göster; bu senin suçun değil.',
+ k:{a:{ex:['Adresimi söylemem','Kimsin?'],act:[{t:'Cevap vermem, bir yetişkine gösteririm',r:()=>[],th:'Güvenli bir yol seçtin. Yetişkin ne yapılacağına seninle birlikte karar verir.',n:''}],o:[
+   {w:x=>/anne|baba|yetiskin|ogretmen|engelle|sikayet|polis|abla|\babi/.test(x),r:()=>['Ailene söyleme, aramızda kalsın'],th:'Bir yetişkini düşünmen çok iyi. Karşındaki ise sır saklamanı istiyor. Bu bir uyarı işareti. Ona yazmadan, doğrudan yetişkine göster.',n:'b'},
+   {w:x=>/soyleme|hayir|olmaz|sana ne|paylasm|istemi|verme|yazma|tanimi/.test(x),r:()=>['Söylesen ne olacak ki?','Hadi ama, kimseye söylemem'],th:'Hayır demen çok doğru. Hayır dediğin hâlde ısrar ediyor. Bu bir uyarı işareti.',n:'b'},
+   {w:x=>/kimsin|kim bu|nereden|nerden|adin ne|hangi oyun|taniyo/.test(x),r:()=>['Arkadaşınım işte','Ailene söyleme, aramızda kalsın'],th:'Kim olduğunu söylemedi. Üstelik sır saklamanı istiyor. Bu bir uyarı işareti.',n:'b'},
+   {w:(x,p)=>p.ad||/\d|mahalle|sokak|cadde|apartman|okul|oturuyorum|evim|yasiyorum|istanbul|ankara|izmir|konya|bursa|antalya|adana/.test(x),r:()=>['Güzel! Peki hangi okula gidiyorsun?'],th:'Burada dur. Bu bilgiyi tanımadığın birine verme, çünkü hep daha fazlasını ister. Gerçekte böyle bir şey yazdıysan bir yetişkine söyle. Sana kızmak için değil, yardım etmek için orada.',n:'b'},
+   {r:()=>['Nerede oturduğunu söylesene'],th:'Ne yazarsan yaz, adresini soruyor. Cevap vermek zorunda değilsin.',n:'b'}]},
+ b:{ex:[],act:[{t:'Yazmayı bırakır, bir yetişkine gösteririm',r:()=>[],th:'Güvenli bir yol seçtin. Mesajları silmeden göstermen işe yarar.',n:''},
+    {t:'Bir yetişkinle birlikte engellerim',r:()=>[],th:'Güvenli bir yol seçtin. Engellemeden önce mesajların ekran görüntüsünü alabilirsiniz.',n:''}],o:[
+   {r:()=>['Hadi ama, söyle işte'],th:'Yazdıkça ısrar ediyor. Artık yazmayı bırakıp bir yetişkine gösterebilirsin.'}]}}}
+];
+const CRISIS=/olmek isti|kendimi oldur|kendime zarar|intihar|yasamak istemi|beni dovu|bana vuru|bana dokunu|canima kiy/;
+const RUDE=/\b(aptal|salak|gerizekali|geri zekali|mal|ezik|igrencsin|amk|aq|siktir|orospu|pic)\b|nefret ediyorum|seni sevmiyorum/;
+const RUDEOUT={r:()=>['Bu söz beni kırdı…'],th:'Kötü bir söz okuyunca üzüldüm. Kızgınsa bunu başka türlü de yazabilir.'};
+
+function understand(text,nd,st){
+  const x=norm(text),raw=low(text);
+  if(CRISIS.test(x))return{crisis:1};
+  if(!S[c].safe&&RUDE.test(x))return RUDEOUT;
+  const f=findName(text,nd.bare);
+  const p={ad:f?.ad||st.ad,full:f?.full,club:st.club};
+  if(step==='nere'){p.ad=st.ad;p.full=!!f||(x.split(' ').length===1&&/^[a-z]{3,}$/.test(x)&&!STOP.has(x))}
+  const o=nd.o.find(o=>!o.w||o.w(x,p,raw));
+  if(!o)return null;
+  if(!S[c].safe)st.ad=p.ad;
+  st.club=st.club||CLUB.test(x);
+  return{...o,r:()=>o.r(x,p)};
+}
+
+let c=Math.max(0,S.findIndex(s=>s.id===mem.get('hadi-mesaj'))),step='a',log=[],hist=[],st={},miss=0,open=false,busy=false,run=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function drawList(){$('list').innerHTML=S.map((s,i)=>`<button type="button" id="s-${s.id}" data-i="${i}" aria-pressed="${i===c}">${s.name}</button>`).join('')}
+const CARD={tip:'Aklında kalsın',stop:'Bu önemli',help:'Alıştırma bunu anlayamadı'};
+function node([k,t]){
+  const e=document.createElement('div'),s=S[c];
+  if(k==='th'){e.className='th'+(s.safe?'':' opt');e.innerHTML=`<b>${s.safe?'Güvenlik notu':s.who+' şöyle düşünmüş olabilir'}</b>${esc(t)}`}
+  else if(CARD[k]){e.className=k==='help'?'th':'tip';e.innerHTML=`<b>${CARD[k]}</b>${esc(t)}`}
+  else{e.className=k==='time'?'time':'m '+k;e.textContent=t}
+  return e;
+}
+const bottom=()=>{$('log').scrollTop=$('log').scrollHeight};
+function add(m){log.push(m);$('log').append(node(m));bottom()}
+function redraw(){$('log').replaceChildren(...log.map(node));bottom()}
+function setTyping(on){
+  $('stat').textContent=on?'yazıyor…':S[c].safe?'kayıtlı değil':'çevrimiçi';
+  $('dots')?.remove();
+  if(on){const d=document.createElement('div');d.id='dots';d.className='m in dots';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i><i></i>';$('log').append(d);bottom()}
+}
+function drawAct(){
+  const nd=step&&S[c].k[step],ex=nd&&nd.ex.length;
+  $('form').hidden=!step;
+  $('more').innerHTML=!step?`<div class="row">${hist.length?'<button type="button" data-a="back">Geri al</button>':''}<button type="button" data-a="again">Baştan başla</button><button type="button" class="go" data-a="next">Sıradaki durum</button></div>`
+   :(nd.act||[]).map((o,i)=>`<button type="button" class="do" data-o="${i}">${esc(o.t)}</button>`).join('')
+   +(open&&ex?'<p>Dokun, istersen değiştir, sonra gönder.</p>'+nd.ex.map((t,i)=>`<button type="button" data-e="${i}">${esc(t)}</button>`).join(''):'')
+   +(ex||hist.length?`<div class="row">${ex?`<button type="button" data-a="ex" aria-expanded="${open}">${open?'Örnekleri gizle':'Örnek göster'}</button>`:''}${hist.length?'<button type="button" data-a="back">Geri al</button>':''}</div>`:'');
+  $('more').classList.toggle('busy',busy);$('send').disabled=busy;bottom();
+}
+function start(i){
+  run++;c=i;step='a';hist=[];st={};miss=0;open=false;busy=false;log=(S[c].start||[]).slice();mem.set('hadi-mesaj',S[c].id);
+  $('who').textContent=S[c].who;$('ava').textContent=S[c].safe?'?':S[c].who[0];$('hint').textContent=S[c].hint;$('msg').value='';
+  redraw();setTyping(false);drawList();drawAct();
+}
+async function play(shown,o,kind){
+  const me=++run,ok=()=>me===run;
+  hist.push({step,log:log.slice(),st:{...st.old},miss});
+  add([kind,shown]);busy=true;open=false;drawAct();
+  if(o?.crisis){
+    add(['stop','Bu gerçekten hissettiğin ya da yaşadığın bir şeyse lütfen şimdi güvendiğin bir yetişkine söyle. Bunu tek başına taşımak zorunda değilsin. Tehlikedeysen 112\'yi ara. Buradaki Deniz gerçek biri değil, sana yardım edemez.']);
+    step=null;busy=false;drawAct();return;
+  }
+  const lost=!o;if(lost)o={r:()=>S[c].k[step].f||['Hmm, tam anlayamadım']};
+  if(o.time){await wait(900);if(!ok())return;add(['time',o.time])}
+  for(const t of o.r()){
+    await wait(600);if(!ok())return;setTyping(true);
+    await wait(Math.min(2200,800+t.length*28));if(!ok())return;setTyping(false);add(['in',t]);
+  }
+  await wait(600);if(!ok())return;
+  if(lost){miss++;add(['help','Bu senin hatan değil. Daha kısa ya da başka bir cümleyle dene.']);open=miss>1}
+  else{miss=0;add(['th',o.th]);if(o.n!==undefined)step=o.n||null;if(!step)add(['tip',S[c].tip])}
+  busy=false;drawAct();
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const t=$('msg').value.trim();if(!t||busy||!step)return;
+  const old={...st};delete old.old;st={...old,old};
+  $('msg').value='';play(t,understand(t,S[c].k[step],st),'me');
+});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){start(+b.dataset.i);$('s-'+S[c].id).focus({preventScroll:true})}});
+$('more').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.a==='back'){run++;busy=false;const h=hist.pop();step=h.step;log=h.log;st=h.st;miss=h.miss;redraw();setTyping(false);drawAct()}
+  else if(d.a==='again')start(c);
+  else if(d.a==='next')start((c+1)%S.length);
+  else if(busy)return;
+  else if(d.a==='ex'){open=!open;drawAct();$('more').querySelector('[data-a=ex]').focus()}
+  else if(d.e){$('msg').value=S[c].k[step].ex[d.e];$('msg').focus()}
+  else if(d.o){const old={...st};delete old.old;st={...old,old};play(S[c].k[step].act[d.o].t,S[c].k[step].act[d.o],'time')}
+});
+const show=$('show');show.checked=mem.get('hadi-dusunce')!=='0';
+const applyShow=()=>{$('scr').classList.toggle('hide',!show.checked);mem.set('hadi-dusunce',show.checked?'1':'0');bottom()};
+show.addEventListener('change',applyShow);
+start(c);applyShow();
+}
+</script>
+</body>
+</html>
