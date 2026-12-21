@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tepki Mayın Tarlası · Hadi</title>
+<meta name="claude:search" content="Mayın tarlası tarzında bir sosyal beceri oyunu. Üstte bir sorun yazar, tarlada dokuz tepki karesi vardır; oyuncular soruna uygun tepkileri seçer, uygun olmayan bir tepkiye basınca kare patlar ve nedeni gösterilir. Can, puan ve tur geçişi olan yeşil bir tarla görünümü. Sorunun büyüklüğü ve tepkinin büyüklüğü oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eaf6e3,#0e1a10);--ink:light-dark(#16261a,#eef6ea);--field:light-dark(#4f9e3f,#2f6b27);--tile:light-dark(#9fd88a,#4d8f3f);--tileh:light-dark(#b6e6a3,#5ea24f);--soil:#3b2a1e;--boom:#e5322d;--sun:#ffc93c;--safe:#1f9e5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:8px 18px;font-weight:800}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--soil);color:#fff;padding:16px 20px}
+header .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,44px)}
+header h1 span{color:var(--sun)}
+.stats{display:flex;gap:16px;align-items:center;font-weight:800;font-size:20px}
+.hearts svg{width:28px;height:28px;vertical-align:-6px}
+</style>
+<style>
+nav.topbar{display:flex;justify-content:space-between;padding:0 0 10px;font:800 17px Nunito,system-ui,sans-serif;max-width:1000px;margin:auto}nav.topbar a{color:#e9dccd;text-decoration:none}nav.topbar a:first-child{color:var(--sun);font-size:22px}nav.topbar a:hover{color:#fff}
+</style>
+<header><nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav><div class="in">
+  <h1>Tepki <span>Mayın Tarlası</span></h1>
+  <div class="stats"><span class="hearts" id="hearts" aria-label="Can"></span><span id="score">0 puan</span></div>
+</div></header>
+
+<style>
+main{max-width:1000px;margin:auto;padding:18px 16px 40px}
+.prob{background:var(--sun);color:#16261a;border-radius:20px;padding:16px 20px;margin-bottom:14px}
+.prob small{font-weight:800;font-size:14px}
+.prob h2{font-size:clamp(24px,3.6vw,34px)}
+.rule{margin:0 0 14px;font-weight:800}
+.field{background:var(--field);border-radius:24px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.field{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.t{position:relative;min-height:120px;background:var(--tile);color:var(--ink);border-radius:16px;font-size:18px;line-height:1.25;padding:14px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);transition:transform .15s,background .2s}
+.t:hover:not(:disabled){background:var(--tileh);transform:translateY(-2px)}
+.t:disabled{cursor:default}
+.t.safe{background:var(--safe);color:#fff;box-shadow:none}
+.t.boom{background:var(--boom);color:#fff;box-shadow:none;animation:shake .45s}
+.t.ghost{opacity:.55;box-shadow:none}
+.t svg{position:absolute;inset-inline-end:8px;top:8px;width:34px;height:34px}
+.t.boom svg{width:64px;height:64px;inset-inline-end:50%;top:50%;transform:translate(50%,-50%);opacity:.35;animation:burst .5s ease-out}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes burst{from{transform:translate(50%,-50%) scale(.2);opacity:1}}
+body.quake main{animation:shake .4s}
+.msg{margin-top:14px;border-radius:18px;padding:14px 18px;font-weight:800;font-size:19px;min-height:60px;background:light-dark(#fff,#16261a)}
+.msg.b{border-inline-start:8px solid var(--boom)}
+.msg.s{border-inline-start:8px solid var(--safe)}
+.msg p{margin:4px 0 0;font-weight:600;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.go{background:var(--soil);color:#fff}
+.alt{background:light-dark(#fff,#1d3020);color:var(--ink);border:2px solid var(--field)}
+.prog{font-weight:800;margin-inline-start:auto}
+.end{text-align:center;padding:26px 18px;border-radius:24px;background:light-dark(#fff,#16261a);margin-top:14px}
+.end h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+</style>
+<main>
+  <div class="prob"><small id="rnd"></small><h2 id="ptext"></h2></div>
+  <p class="rule">Bu soruna uygun tepkileri bul. Uygun olmayan bir tepkiye basarsan patlar!</p>
+  <div class="field" id="field"></div>
+  <div class="msg" id="msg" aria-live="polite">Sıradaki oyuncu bir kare seçsin. Seçmeden önce grup tartışabilir.</div>
+  <div id="end"></div>
+  <div class="bar">
+    <button class="alt" id="prev">Önceki sorun</button>
+    <button class="go" id="next">Sonraki sorun</button>
+    <button class="alt" id="reset">Bu turu yeniden başlat</button>
+    <span class="prog" id="prog"></span>
+  </div>
+</main>
+
+<script>
+{
+const R=[
+ {p:'Grup sohbetinde attığın mesaja bir saattir kimse cevap vermedi.',
+  s:['Biraz beklemek','Başka bir şeyle uğraşıp sonra bakmak','"Siz ne düşünüyorsunuz?" diye bir kez daha sormak','Arkadaşların meşgul olabilir diye düşünmek','Yüz yüze görünce sormak'],
+  m:[['Gruptan çıkmak','Küçük bir sorun yüzünden arkadaşlarından kopmuş olursun.'],['"Kimse beni sevmiyor!" yazmak','Sorunu olduğundan çok büyük gösterir; arkadaşların ne diyeceğini bilemez.'],['Aynı mesajı 20 kez göndermek','Arkadaşların rahatsız olur, cevap vermek daha da zorlaşır.'],['Bir arkadaşına özelden kızgın mesaj atmak','Kimse seni bilerek yok saymamış olabilir. Kızgın mesaj arkadaşını kırar.']]},
+ {p:'Bilgisayar oyununda arkadaşın seni üst üste üç kez yendi.',
+  s:['"Tebrikler, çok iyisin" demek','Rövanş istemek','Derin nefes alıp oynamaya devam etmek','Nasıl kazandığını sormak','Başka bir oyun önermek'],
+  m:[['Kulaklığı fırlatmak','Oyun bir sorun bile değil; eşya kırılabilir, arkadaşın korkar.'],['"Hile yaptın!" diye bağırmak','Arkadaşını haksız yere suçlarsın, seninle oynamak istemez.'],['Oyunu kapatıp küsmek','Kaybetmek küçük bir şey. Küsmek arkadaşlığı bozar.'],['Ona hakaret etmek','Küçük bir kayıp için büyük bir kırgınlık yaratır.']]},
+ {p:'Arkadaşlarınla gitmek istediğiniz yer o gün kapalıydı.',
+  s:['B planı önermek','"Çok istiyordum, üzüldüm" demek','Arkadaşlara nereye gitmek istediklerini sormak','Başka bir gün için plan yapmak','Yakındaki başka bir yere gitmek'],
+  m:[['"Gün mahvoldu!" deyip eve gitmek','Bir yer kapalı diye bütün gün çöpe gitmez. Arkadaşların da hayal kırıklığına uğrar.'],['Kapıyı tekmelemek','Bu sorun için fazla büyük bir tepki; insanlar korkar, sorun büyür.'],['Arkadaşlarını suçlamak','Kimsenin suçu yok. Suçlanan arkadaşlar kırılır.'],['Somurtup hiç konuşmamak','Herkesin keyfi kaçar; bir dahaki planda seni çağırmak istemeyebilirler.']]},
+ {p:'Arkadaşların senin önerin yerine başka birinin önerisini seçti.',
+  s:['"Tamam" deyip plana katılmak','Bir dahaki sefere kendi önerini sunmak','Seçilen planın iyi bir yanını bulmak','"Şunu da eklesek mi?" diye sormak','Hayal kırıklığını sakin bir sesle söylemek'],
+  m:[['"O zaman ben gelmiyorum" demek','Küçük bir şey için buluşmayı kaçırırsın.'],['Diğer öneriyi kötülemek','Öneriyi yapan arkadaşın kırılır.'],['Herkes kabul edene kadar diretmek','Arkadaşların her plan yaparken seninle tartışmak istemez.'],['Herkese küsmek','Herkes bazen kendi istediği olmayınca bunu yaşar. Küsmek arkadaşlığı uzaklaştırır.']]},
+ {p:'Arkadaşın yanlışlıkla defterine su döktü.',
+  s:['Peçete istemek','"Sorun değil" demek','Defteri kurumaya bırakmak','Arkadaşından silmeye yardım etmesini istemek','Gülüp geçmek'],
+  m:[['"Sakar!" diye bağırmak','Bilerek yapmadı. Bağırmak onu herkesin önünde utandırır.'],['Onun defterine de su dökmek','İntikam küçük bir kazayı büyük bir kavgaya çevirir.'],['Öğretmene şikayet edip ceza istemek','Bir kaza için fazla büyük bir tepki.'],['Bütün gün onunla konuşmamak','Defter kurur ama arkadaşlık zarar görebilir.']]},
+ {p:'Biri, senin sevdiğin çizgi filme "Çocukça" dedi.',
+  s:['"Ben seviyorum" demek','"Sen ne izliyorsun?" diye sormak','Konuyu değiştirmek','Herkesin farklı şeyleri sevebileceğini düşünmek','Sevdiğin yanını kısaca anlatmak'],
+  m:[['Ona hakaret etmek','Bir fikir ayrılığı için fazla büyük bir tepki.'],['Ağlayıp odadan çıkmak','Bu küçük bir yorum. Ağlayıp çıkmak sorunu olduğundan büyük gösterir.'],['Saatlerce onu ikna etmeye çalışmak','Herkesin zevki farklı olabilir; karşındaki sıkılır.'],['Onun sevdiği şeylerle alay etmek','Karşılık vermek kavgayı büyütür.']]},
+ {p:'Bir arkadaşın herkesin önünde her gün seninle dalga geçiyor ve çok üzülüyorsun.',
+  s:['"Bu şaka beni üzüyor, yapma" demek','Bir öğretmene anlatmak','Güvendiğin bir arkadaşınla konuşmak','Ondan bir süre uzak durmak','Ailene anlatmak'],
+  m:[['Kimseye söylemeyip içine atmak','Dikkat! Bu büyük bir sorun. Tepki çok küçük kalırsa dalga geçme devam edebilir.'],['Ona vurmak','Sen de zarar görürsün, sorunun içine düşersin.'],['Onun hakkında yalan yaymak','Sorunu çözmez, yeni bir sorun yaratır.'],['Okula gitmemek','Sorundan kaçmak onu çözmez. Bir yetişkinden yardım istemek daha işe yarar.']]},
+ {p:'Öğretmen, ödevini unuttuğun için seni uyardı.',
+  s:['"Haklısınız, yarın getireceğim" demek','Ödevi not defterine yazmak','Telefona hatırlatıcı kurmak','Teneffüste öğretmenle kısaca konuşmak','Çantanı akşamdan hazırlamaya karar vermek'],
+  m:[['Öğretmenle tartışmak','Uyarı küçük bir şey. Tartışmak onu büyük bir soruna çevirir.'],['Kapıyı çarparak sınıftan çıkmak','Bir uyarı için çok büyük bir tepki; sorunun kendisinden daha çok konuşulur.'],['"Zaten hiçbir şeyi beceremiyorum" demek','Bir ödevi unutmak her şeyi beceremediğin anlamına gelmez.'],['Arkadaşını suçlamak','Ödev senin sorumluluğun. Suçlanan arkadaşın kırılır.']]},
+ {p:'Annen, bilgisayar süren bittiği için bilgisayarı kapatmanı söyledi.',
+  s:['"Tamam" deyip oyunu kaydetmek','"5 dakika daha alabilir miyim?" diye bir kez sormak','Yarın için oyun zamanı planlamak','Başka bir etkinliğe geçmek','Hayal kırıklığını sakin bir sesle söylemek'],
+  m:[['Bağırıp kapıyı çarpmak','Süre bitti diye bağırmak evdeki herkesi üzer.'],['Bilgisayarı gizlice yeniden açmak','Ailenin sana güveni azalır, kurallar daha da sıkılaşabilir.'],['Saatlerce pazarlık etmek','Herkes yorulur, kural da değişmez.'],['Akşam yemeğine gelmeyip küsmek','Küçük bir kural için bütün akşamı kaybedersin.']]},
+ {p:'Arkadaşın uzun mesajına sadece "ok" diye cevap verdi.',
+  s:['Meşgul olabileceğini düşünmek','Konuşmaya normal şekilde devam etmek','Merak ediyorsan "Her şey yolunda mı?" diye bir kez sormak','Yüz yüze görünce sohbet etmek','Bunu büyütmemek'],
+  m:[['"Bana kızgın mısın?" diye 10 kez sormak','Arkadaşın bunaltılmış hisseder; belki hiçbir sorun yoktu.'],['Onu engellemek','Kısa bir cevap yüzünden arkadaşını kaybedebilirsin.'],['Diğer arkadaşlara onun kaba olduğunu söylemek','Küçük bir şey için arkadaşının arkasından konuşmuş olursun.'],['"Tamam, bir daha yazmam" deyip küsmek','Tek kelimelik bir cevap küsmeyi gerektirecek kadar büyük bir sorun değil.']]},
+ {p:'Markette sırada beklerken biri önüne geçti.',
+  s:['"Pardon, sıra bende" demek','Kasadaki görevliye nazikçe söylemek','Fark etmemiş olabileceğini düşünmek','Kısa bir işse bekleyip geçmek','Sakin bir sesle sıranın sonunu göstermek'],
+  m:[['Onu itmek','Küçük bir sorun için birine zarar verirsin, başın derde girer.'],['Bağırarak hakaret etmek','Herkes sana bakar; birkaç dakikalık bekleme için fazla büyük bir tepki.'],['Sinirlenip hiçbir şey almadan çıkmak','Sıra sorunu yüzünden kendi işini yapamamış olursun.'],['Arkasından dakikalarca söylenmek','Sorun çoktan bitti ama sen hâlâ onunla uğraşıyorsun.']]},
+ {p:'Bir arkadaşın doğum günü partisine seni çağırmadı.',
+  s:['Üzüldüğünü kabul etmek','Uygun bir zamanda sakince nedenini sormak','Başka arkadaşlarla plan yapmak','Çok kişi çağıramamış olabileceğini düşünmek','Ona yine de "İyi ki doğdun" demek'],
+  m:[['Partiye davetsiz gitmek','Hem sen hem arkadaşın çok zor bir duruma düşersiniz.'],['Herkese onu kötülemek','Arkadaşlığı tamamen bitirebilir; başkaları da sana güvenmez.'],['"Artık arkadaşım değilsin" demek','Bir davet yüzünden bütün arkadaşlığı bitirmek fazla büyük bir tepki.'],['Onun paylaşımına kötü yorum yazmak','Herkesin önünde onu kırarsın; sorun büyür.']]},
+ {p:'Arkadaşın, ona anlattığın bir sırrı başkasına söyledi.',
+  s:['Ona üzüldüğünü açıkça söylemek','Onun açıklamasını dinlemek','Bir süre ona sır vermemek','Güvendiğin bir yetişkinle konuşmak','"Bir daha olmasın" demek'],
+  m:[['Hiçbir şey olmamış gibi davranmak','Dikkat! Bu önemli bir sorun. Hiç söylemezsen tekrar olabilir; tepki çok küçük.'],['Onun sırlarını da herkese anlatmak','İntikam güveni daha da bozar.'],['Ona bağırıp hakaret etmek','Duygun haklı ama bu tepki konuşma şansını yok eder.'],['Bütün arkadaşlarından uzaklaşmak','Bir kişi güveni kırdı diye herkesten kopman gerekmez.']]},
+ {p:'Arkadaşların senin bilmediğin bir konu hakkında konuşuyor.',
+  s:['"Neden bahsediyorsunuz?" diye sormak','Dinleyip yeni bir şey öğrenmek','Bir takip sorusu sormak','Uygun bir anda kendi konuna geçmek','Biraz bekleyip sohbete katılmak'],
+  m:[['Sözlerini kesip kendi konunu anlatmaya başlamak','Arkadaşların dinlenmediğini hisseder.'],['"Bu çok saçma bir konu" demek','Onların sevdiği bir şeyi küçümsemiş olursun.'],['Kalkıp hiçbir şey demeden gitmek','Küçük bir durum için sohbetten tamamen kopmuş olursun.'],['"Çok sıkıldım" diye yüksek sesle söylemek','Arkadaşların kırılır, seninle konuşmak istemeyebilir.']]},
+ {p:'Ailen hafta sonu planını son anda değiştirdi.',
+  s:['Neden değiştiğini sormak','"Biraz üzüldüm" demek','Yeni planın iyi bir yanını bulmak','Eski planı başka bir güne almayı önermek','Yeni plana alışmak için biraz zaman istemek'],
+  m:[['Bağırıp eşya fırlatmak','Değişiklik zor olabilir ama bu tepki birine zarar verebilir.'],['"Hiçbir yere gitmiyorum" deyip odana kapanmak','Yeni planın güzel taraflarını da kaçırırsın.'],['Bütün gün kimseyle konuşmamak','Plan değişikliği bir günü bu kadar etkileyecek büyüklükte değil.'],['"Hep böyle yapıyorsunuz!" diye suçlamak','Bir değişiklik yüzünden aileni haksız yere suçlarsın.']]},
+ {p:'Grup ödevinde bir arkadaşın kendi payına düşeni yapmadı.',
+  s:['Ona nazikçe hatırlatmak','"Sana nasıl yardım edebilirim?" diye sormak','Görevleri yazılı olarak paylaştırmak','Birlikte yeni bir plan yapmak','Durumu öğretmene sakin bir şekilde anlatmak'],
+  m:[['Herkesin önünde onu azarlamak','Arkadaşın utanır ve daha da geri çekilebilir.'],['Bütün işi sessizce yapıp sonra herkese patlamak','Önce söylemezsen öfke birikir ve sonunda büyük bir kavga olur.'],['Grupla çalışmayı tamamen bırakmak','Bir kişi yüzünden bütün grup zarar görür.'],['Teslim gününe kadar hiçbir şey söylememek','Dikkat! Tepki çok küçük kalırsa sorun teslim günü çok büyür.']]},
+ {p:'Sınavdan beklediğinden düşük bir not aldın.',
+  s:['Hayal kırıklığını kabul etmek','Yanlışlarına bakmak','Öğretmenden açıklama istemek','Sonraki sınav için çalışma planı yapmak','Ailene anlatmak'],
+  m:[['Sınav kağıdını yırtıp atmak','Neyi yanlış yaptığını öğrenme şansını kaybedersin.'],['"Ben aptalım" demek','Bir not seni tanımlamaz; kendine haksızlık edersin.'],['Öğretmene bağırmak','Sorun çözülmez, üstüne yeni bir sorun eklenir.'],['Notu ailenden saklamak','Ortaya çıktığında küçük bir sorun güven sorununa dönüşür.']]},
+ {p:'Arkadaşlarınla buluşmaya giderken telefonunu evde unuttuğunu fark ettin.',
+  s:['Sakin kalmak','Arkadaşının telefonundan ailene haber vermek','Buluşmaya devam etmek','Buluşma yerini ve saatini hatırlamaya çalışmak','Bir dahaki sefere kapıda kontrol listesi yapmak'],
+  m:[['Buluşmayı iptal edip eve dönmek','Telefon olmadan da güzel vakit geçirebilirsin.'],['Ailenin telefonu hemen getirmesi için ısrar etmek','Küçük bir unutkanlık için herkesin planını bozarsın.'],['Bütün buluşma boyunca sadece telefondan söz etmek','Arkadaşların sıkılır, buluşmanın tadı kaçar.'],['Arkadaşlarına "Sizin yüzünüzden acele ettim" demek','Unutmak senin hatan; onları suçlamak haksızlık olur.']]},
+ {p:'Bir arkadaşın senin hakkında grup sohbetine kötü bir mesaj yazdı.',
+  s:['Ekran görüntüsü alıp bir yetişkine göstermek','"Bu mesaj beni üzdü" demek','Güvendiğin bir arkadaşla konuşmak','Ailene anlatmak','Karşılık vermeden sohbeti sessize almak'],
+  m:[['Daha kötü bir mesajla karşılık vermek','Kavga büyür ve sen de suçlu duruma düşersin.'],['Kimseye söylemeden içine atmak','Dikkat! Bu büyük bir sorun. Bir yetişkin bilmezse devam edebilir.'],['Onun fotoğrafını değiştirip paylaşmak','Bu da zorbalık olur; sorun daha da büyür.'],['Telefonunu duvara fırlatmak','Öfken haklı ama telefon kırılır, sorun çözülmez.']]},
+ {p:'Kardeşin izin almadan eşyanı kullandı.',
+  s:['"Lütfen önce bana sor" demek','Eşyanı geri istemek','Ailene sakin bir şekilde anlatmak','Hangi eşyaları kullanabileceğini birlikte kararlaştırmak','Eşyan zarar görmediyse büyütmemek'],
+  m:[['Ona vurmak','Küçük bir sorun için birine zarar verirsin.'],['Onun bir eşyasını kırmak','İntikam sorunu ikiye katlar.'],['Bütün gün ona bağırmak','Sorun bir dakikada bitebilirdi; bütün ev gerilir.'],['"Seni hiç sevmiyorum" demek','Kardeşini derinden kırar; eşya için fazla büyük bir söz.']]}
+];
+const BURST='<svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#ffc93c" points="50,2 60,32 92,18 72,46 98,60 66,64 74,96 50,74 26,96 34,64 2,60 28,46 8,18 40,32"/><circle cx="50" cy="50" r="14" fill="#fff"/></svg>';
+const CHECK='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M11 21l6 6 12-13" fill="none" stroke="#1f9e5a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HEART=f=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${f?'#ff5a5a':'none'}" stroke="#ff5a5a" stroke-width="2"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let S;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function deal(r){const x=R[r];return shuffle([...x.s.map(t=>({t,ok:1})),...x.m.map(([t,w])=>({t,w,ok:0}))]).map(o=>({...o,open:0}))}
+function newRound(r,keepScore){S={r,score:keepScore?S.score:0,lives:3,tiles:deal(r),last:null}}
+function render(){
+  const x=R[S.r],found=S.tiles.filter(t=>t.ok&&t.open).length,over=S.lives<=0,won=found===5;
+  $('rnd').textContent=`Sorun ${S.r+1} / ${R.length}`;
+  $('ptext').textContent=x.p;
+  $('hearts').innerHTML=[0,1,2].map(i=>HEART(i<S.lives)).join('');
+  $('score').textContent=S.score+' puan';
+  $('prog').textContent=`Bulunan uygun tepki: ${found} / 5`;
+  $('field').innerHTML=S.tiles.map((t,i)=>{
+    const show=t.open||over||won;
+    const cls=t.open?(t.ok?'safe':'boom'):show?(t.ok?'safe ghost':'boom ghost'):'';
+    return `<button class="t ${cls}" data-i="${i}" ${show?'disabled':''}>${esc(t.t)}${t.open?(t.ok?CHECK:BURST):''}</button>`}).join('');
+  const m=$('msg'),l=S.last;
+  if(!l){m.className='msg';m.innerHTML='Sıradaki oyuncu bir kare seçsin. Seçmeden önce grup tartışabilir.'}
+  else if(l.ok){m.className='msg s';m.innerHTML=`Güvenli! "${esc(l.t)}"<p>Bu tepki sorunun büyüklüğüne uygun. Sonra ne olur, birlikte düşünün.</p>`}
+  else{m.className='msg b';m.innerHTML=`BOOM! "${esc(l.t)}"<p>${esc(l.w)}</p>`}
+  $('end').innerHTML=won?`<div class="end"><h2>Tarla temizlendi!</h2><p>Bütün uygun tepkileri buldunuz. Sizin aklınıza gelen başka uygun bir tepki var mı?</p></div>`
+   :over?`<div class="end"><h2>Tarla patladı!</h2><p>Soluk renkli kareler cevapları gösteriyor. Hangi patlamalar sizi şaşırttı?</p></div>`:'';
+  $('prev').disabled=S.r===0;$('next').disabled=S.r===R.length-1;
+}
+$('field').addEventListener('click',e=>{
+  const b=e.target.closest('.t');if(!b||b.disabled)return;
+  const t=S.tiles[+b.dataset.i];t.open=1;S.last=t;
+  if(t.ok)S.score+=10;else{S.lives--;document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake')}
+  render();
+});
+$('next').onclick=()=>{newRound(S.r+1,1);render();scrollTo({top:0,behavior:'smooth'})};
+$('prev').onclick=()=>{newRound(S.r-1,1);render()};
+$('reset').onclick=()=>{newRound(S.r,1);render()};
+function start(d){if(d&&d.tiles)S=d;else newRound(0);render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
