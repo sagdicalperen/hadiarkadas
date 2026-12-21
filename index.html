@@ -513,28 +513,38 @@ footer b{color:#F3EDE3;font-size:26px;font-weight:900}
 const store = {get(k, d){try{const v = localStorage.getItem(k);return v ? JSON.parse(v) : d}catch(e){return d}}, set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
 
 const Q = {
-  'Uzay': ['Bir gezegene gidebilseydin hangisini seçerdin? Neden?', 'Astronot olsan yanına hangi üç şeyi alırdın?', 'Bir uzaylıyla karşılaşsan ona ilk ne sorardın?', 'Gece gökyüzünde en çok neye bakmayı seversin?', 'Kendi roketini yapsan adını ne koyardın?', 'Uzayda bir gün geçirsen ilk ne yapardın?'],
-  'Dinozor': ['En sevdiğin dinozor hangisi? Neden?', 'Bir dinozorla bir gün geçirsen ne yapardınız?', 'Sence dinozorlar nasıl sesler çıkarıyordu?', 'Yeni bir dinozor bulsan adını ne koyardın?', 'Etçil mi otçul mu olmak isterdin?', 'Bir fosil bulsan onu nereye koyardın?'],
-  'Tarih': ['Zaman makinen olsa hangi yıla giderdin?', 'Bir antik kentte yaşasan ne iş yapardın?', 'Bir kaşif olsan nereyi keşfetmek isterdin?', 'Bir piramidin içinde ne bulmayı umardın?', 'Geçmişten bir kişiyle konuşabilsen ona ne sorardın?', 'Bir şövalye mi, bir denizci mi olmak isterdin?'],
-  'Hayvanlar': ['Bir gün bir hayvana dönüşsen hangisi olurdun?', 'En ilginç bulduğun hayvan hangisi?', 'Bir hayvanla konuşabilsen ona ne sorardın?', 'Evde hangi hayvana bakmak isterdin?', 'Denizin en derininde sence hangi hayvanlar yaşar?', 'Bir hayvanat bahçesi kursan ilk hangi hayvanı getirirdin?'],
-  'Oyunlar': ['En sevdiğin oyun hangisi? Neden?', 'Bir oyun tasarlasan kahramanı kim olurdu?', 'Bir oyunun içine girebilsen hangisini seçerdin?', 'Bir arkadaşına oyununu nasıl anlatırdın?', 'En zor bölümü nasıl geçtin?', 'Birlikte oynamak mı, tek başına oynamak mı daha eğlenceli?']
+  'Uzay': ['Bir gezegene gidebilseydin hangisini seçerdin? Neden?', 'Astronot olsan yanına hangi üç şeyi alırdın?', 'Bir uzaylıyla karşılaşsan ona ilk ne sorardın?', 'Gece gökyüzünde en çok neye bakmayı seversin?', 'Kendi roketini yapsan adını ne koyardın?', 'Uzayda bir gün geçirsen ilk ne yapardın?', 'Ay\'a mı, Mars\'a mı gitmek isterdin?', 'Sence uzayda yemek yemek nasıl olurdu?', 'Bildiğin en ilginç uzay bilgisi ne?', 'Uzay istasyonunda bir odan olsa içinde neler olurdu?'],
+  'Dinozor': ['En sevdiğin dinozor hangisi? Neden?', 'Bir dinozorla bir gün geçirsen ne yapardınız?', 'Sence dinozorlar nasıl sesler çıkarıyordu?', 'Yeni bir dinozor bulsan adını ne koyardın?', 'Etçil mi otçul mu olmak isterdin?', 'Bir fosil bulsan onu nereye koyardın?', 'Sence en büyük dinozor hangisiydi?', 'Dinozorlar bugün yaşasaydı dünya nasıl olurdu?', 'Müzede gördüğün en ilginç fosil neydi?', 'Uçan sürüngenler mi, deniz sürüngenleri mi daha ilginç?'],
+  'Tarih': ['Zaman makinen olsa hangi yıla giderdin?', 'Bir antik kentte yaşasan ne iş yapardın?', 'Bir kaşif olsan nereyi keşfetmek isterdin?', 'Bir piramidin içinde ne bulmayı umardın?', 'Geçmişten bir kişiyle konuşabilsen ona ne sorardın?', 'Bir şövalye mi, bir denizci mi olmak isterdin?', 'Sence eskiden çocuklar hangi oyunları oynardı?', 'Bir kale yapsan içinde neler olurdu?', 'Gezdiğin en eski yer neresiydi?', 'Gelecekte insanlar bizim zamanımızı nasıl hatırlayacak?'],
+  'Hayvanlar': ['Bir gün bir hayvana dönüşsen hangisi olurdun?', 'En ilginç bulduğun hayvan hangisi?', 'Bir hayvanla konuşabilsen ona ne sorardın?', 'Evde hangi hayvana bakmak isterdin?', 'Denizin en derininde sence hangi hayvanlar yaşar?', 'Bir hayvanat bahçesi kursan ilk hangi hayvanı getirirdin?', 'Hangi hayvanın gücü sende de olsun isterdin?', 'Sence en hızlı hayvan hangisi?', 'Bir evcil hayvanın olsa adını ne koyardın?', 'Hayvan belgesellerinde en çok neyi izlemeyi seversin?'],
+  'Oyunlar': ['En sevdiğin oyun hangisi? Neden?', 'Bir oyun tasarlasan kahramanı kim olurdu?', 'Bir oyunun içine girebilsen hangisini seçerdin?', 'Bir arkadaşına oyununu nasıl anlatırdın?', 'En zor bölümü nasıl geçtin?', 'Birlikte oynamak mı, tek başına oynamak mı daha eğlenceli?', 'Kutu oyunu mu, bilgisayar oyunu mu?', 'Bir oyunda kaybedince ne yaparsın?', 'Arkadaşına öğretmek istediğin bir oyun var mı?', 'Bir oyunda en sevdiğin karakter hangisi?'],
+  'Robotlar': ['Kendi robotun olsa ona hangi işi yaptırırdın?', 'Robotuna ne isim koyardın?', 'Robotun nasıl görünürdü: büyük mü, küçük mü?', 'Bir robot arkadaşın olsa onunla ne oynardın?', 'Sence robotlar bir gün duygu hissedebilir mi?', 'Robotun nasıl bir sesle konuşurdu?', 'Hiç bir robot gördün ya da yaptın mı?', 'Evde hangi işi bir robot yapsa çok sevinirdin?', 'Bir robot öğretmen olsa ders nasıl geçerdi?', 'Gelecekte robotlar neler yapabilecek sence?'],
+  'Yemekler': ['En sevdiğin yemek ne?', 'Hiç tatmadığın ama merak ettiğin bir yemek var mı?', 'Bir restoran açsan menüde neler olurdu?', 'Tatlı mı seversin, tuzlu mu?', 'Kahvaltıda en çok ne yemeyi seversin?', 'Kendi pizzanı yapsan üstüne neler koyardın?', 'Hiç sevmediğin bir yemek var mı?', 'Evde yemek yapılırken yardım eder misin?', 'Bir gün boyunca tek bir yemek yesen hangisi olurdu?', 'Doğum gününde nasıl bir pasta isterdin?'],
+  'Süper kahramanlar': ['Bir süper gücün olsa hangisi olurdu?', 'Kahraman adın ne olurdu?', 'Kostümün ne renk olurdu?', 'Süper gücünü ilk nerede kullanırdın?', 'Uçmak mı, görünmez olmak mı?', 'Bir yardımcı kahramanın olsa kim olurdu?', 'Sence gerçek hayatta kahramanlar kimler?', 'Bir kahramanın en önemli özelliği ne olmalı?', 'Kahraman olsan sırrını kime söylerdin?', 'Süper gücün bir gün çalışmasa ne yapardın?'],
+  'Müzik': ['En sevdiğin şarkı hangisi?', 'Hangi enstrümanı çalmak isterdin?', 'Müzik dinlerken ne yapmayı seversin?', 'Bir müzik grubu kursan adı ne olurdu?', 'Hangi müzik seni mutlu eder?', 'Yüksek sesli müzik mi, sakin müzik mi?', 'Dans etmeyi sever misin?', 'Bir şarkı yazsan ne hakkında olurdu?', 'Hiç konsere gittin mi?', 'Yolculukta hangi şarkıları dinlersiniz?'],
+  'Spor': ['Hangi sporu yapmayı seversin?', 'Takım sporu mu, tek başına yapılan spor mu?', 'Denemek istediğin bir spor var mı?', 'Bir maçı kazanınca ne hissedersin?', 'En sevdiğin sporcu kim?', 'Yüzme, bisiklet, koşu: hangisini seçerdin?', 'Bir spor icat etsen kuralları ne olurdu?', 'Teneffüste hangi oyunu oynarsın?', 'Spor yaptıktan sonra nasıl hissedersin?', 'Maç izlemek mi, maç yapmak mı daha eğlenceli?'],
+  'Deniz': ['Denizde mi, havuzda mı yüzmeyi seversin?', 'Kumdan bir kale yapsan nasıl olurdu?', 'Denizin altında bir evin olsa içinde neler olurdu?', 'En sevdiğin deniz canlısı hangisi?', 'Plajda ne yapmayı seversin?', 'Bir gemi kaptanı olsan nereye giderdin?', 'Denizde gördüğün en ilginç şey neydi?', 'Bir ada bulsan adını ne koyardın?', 'Sence dalgalar nasıl oluşuyor?', 'Denizin dibinde bir hazine bulsan ne yapardın?'],
+  'Araçlar': ['En sevdiğin araç hangisi?', 'Tren mi, uçak mı, gemi mi?', 'Kendi arabanı tasarlasan nasıl olurdu?', 'Hiç trenle yolculuk yaptın mı?', 'Bir aracı sen kullanabilsen hangisini seçerdin?', 'Uçan bir araban olsa nereye giderdin?', 'Uzun yolculukta zamanı nasıl geçirirsin?', 'Okula neyle gidiyorsun?', 'Sence gelecekte araçlar nasıl olacak?', 'Bildiğin en hızlı araç hangisi?'],
+  'Okul': ['En sevdiğin ders hangisi?', 'Teneffüste ne yapmayı seversin?', 'Okulda en sevdiğin yer neresi?', 'Bir gün öğretmen olsan ne öğretirdin?', 'Okul çantanda hep ne olur?', 'Kendi okulunu kursan nasıl olurdu?', 'Okulda seni en son ne güldürdü?', 'Okulda öğle yemeğinde ne yemeyi seversin?', 'Bir okul kulübüne katılsan hangisini seçerdin?', 'Okulda bir şeyi değiştirebilsen neyi değiştirirdin?']
 };
 let topic = store.get('hadi-topic', 'Uzay'); if (!Q[topic]) topic = 'Uzay';
-let qi = 0;
+let qi = 0, order = [];
+function shuffle(){order = [...Q[topic].keys()]; for (let i = order.length - 1; i > 0; i--){const j = Math.random() * (i + 1) | 0; [order[i], order[j]] = [order[j], order[i]]}}
+shuffle();
 const topicsEl = document.getElementById('topics'), qtext = document.getElementById('qtext'), qcount = document.getElementById('qcount');
 function drawTopics(){
   topicsEl.innerHTML = Object.keys(Q).map(t => `<button type="button" aria-pressed="${t === topic}" data-t="${t}">${t}</button>`).join('');
 }
 function drawQ(){
   const list = Q[topic];
-  qtext.textContent = list.at(qi % list.length);
-  qcount.textContent = `${topic} · soru ${qi % list.length + 1} / ${list.length}`;
+  qtext.textContent = list[order[qi]];
+  qcount.textContent = `${topic} · soru ${qi + 1} / ${list.length}`;
 }
 topicsEl.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  topic = b.dataset.t; qi = 0; store.set('hadi-topic', topic); drawTopics(); drawQ();
+  topic = b.dataset.t; qi = 0; shuffle(); store.set('hadi-topic', topic); drawTopics(); drawQ();
 });
-document.getElementById('qnext').addEventListener('click', () => { qi++; drawQ(); });
+document.getElementById('qnext').addEventListener('click', () => { qi++; if (qi >= Q[topic].length){qi = 0; shuffle()} drawQ(); });
 drawTopics(); drawQ();
 
 const ACTS = [['Uyan', '#4FB3A9'], ['Diş fırçala', '#4FB3A9'], ['Giyin', '#E8664F'], ['Kahvaltı', '#F2B84B'], ['Çantayı hazırla', '#E8664F'], ['Okul', '#4A5A7A'], ['Ödev', '#4A5A7A'], ['Oyun', '#F2B84B'], ['Dışarı çık', '#1F7A72'], ['Akşam yemeği', '#F2B84B'], ['Banyo', '#4FB3A9'], ['Kitap', '#E8664F'], ['Uyku', '#1F2D46']];
