@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta Sonuna Yolculuk · Hadi</title>
+<meta name="claude:search" content="Pazartesiden Cumartesiye uzanan kutu oyunu tarzında bir sosyal beceri tahtası. Oyuncular zar atar, geldikleri renkli karede kendini tanıma, beden dili, sohbet, arkadaşlık ve kendini ifade etme kartlarından bir görev yapar; jetonlar ortak havuza gider ve grup birlikte hedefe ulaşmaya çalışır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14172b;--panel:#1f2442;--ink:#fff7e8;--soft:#b9bddb;--acc:#ffcc29;--card:#fff7e8;--cardink:#1b1d33;
+--mavi:#4aa3ff;--kirmizi:#ff5d5d;--yesil:#3ccf8e;--mor:#a77bff;--turuncu:#ff9f40;--surpriz:#ffcc29;--yardim:#5fd3e6;--ozel:#e8e2ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#2a2f5a,var(--bg) 70%);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px;overflow-x:clip}
+nav.topbar{width:min(96vw,calc(100vh - 64px),920px);display:flex;justify-content:space-between;align-items:center;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none;padding:4px 0}nav.topbar a:first-child{color:var(--acc);font:800 22px "Baloo 2",system-ui,sans-serif}nav.topbar a:hover{color:var(--ink)}
+h1,h2,button,.ttl{font-family:"Baloo 2",system-ui,sans-serif}
+button{font:800 18px "Baloo 2",system-ui,sans-serif;border:0;border-radius:14px;padding:10px 22px;min-height:48px;cursor:pointer;color:var(--cardink);background:var(--acc);box-shadow:0 5px 0 #b88a00;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default;transform:none}
+button.ghost{background:#3a4070;color:var(--ink);box-shadow:0 5px 0 #262a4d}
+button.small{font-size:15px;min-height:38px;padding:6px 14px;border-radius:11px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Tahta */
+#board{--s:min(96vw,calc(100vh - 64px),920px);width:var(--s);height:var(--s);display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);gap:3px;container-type:inline-size;position:relative}
+.cell{position:relative;background:var(--panel);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:2px;border:2px solid #2d3360}
+.cell .band{width:100%;height:24%;border-radius:5px;flex:none}
+.cell .lbl{font:800 1.45cqw/1.05 "Baloo 2",sans-serif;text-align:center;margin-top:3px;color:var(--ink)}
+.cell .day{font:700 1.05cqw/1 Nunito,sans-serif;color:var(--soft);margin-top:1px;text-align:center}
+.cell.corner{background:#2a2f5a;justify-content:center}
+.cell.corner .lbl{font-size:1.75cqw}
+.cell.corner .ico{font-size:3.4cqw;line-height:1}
+.cell.hl{border-color:#fff;box-shadow:0 0 0 3px #fff8}
+.pieces{position:absolute;left:0;right:0;bottom:3px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:0 2px}
+.pc{width:3.2cqw;height:3.2cqw;border-radius:50%;border:2px solid #fff;font:800 1.6cqw/1 "Baloo 2",sans-serif;color:#14172b;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #0007;transition:transform .15s}
+.pc.now{transform:scale(1.25);animation:bob .8s ease-in-out infinite}
+@keyframes bob{50%{transform:scale(1.25) translateY(-3px)}}
+
+/* Orta panel */
+#center{grid-row:2/8;grid-column:2/8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;padding:2cqw;text-align:center}
+#center h1{margin:0;font-size:5.2cqw;line-height:1;color:var(--acc)}
+#center .sub{color:var(--soft);font-size:1.8cqw;margin-top:-.8cqw}
+#turn{font:800 3cqw/1.1 "Baloo 2",sans-serif}
+#turn .who{padding:.2cqw 1.4cqw;border-radius:2cqw;color:#14172b}
+#dice{width:9cqw;height:9cqw;background:var(--card);border-radius:1.8cqw;box-shadow:0 .8cqw 0 #c9bfa8;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:1.2cqw;gap:.4cqw}
+#dice i{border-radius:50%;background:var(--cardink);visibility:hidden}
+#dice.roll{animation:roll .12s linear infinite}
+@keyframes roll{50%{transform:rotate(12deg) scale(1.05)}}
+#meter{width:70%}
+#meter .bar{height:2.4cqw;background:#2a2f55;border-radius:2cqw;overflow:hidden;border:2px solid #4a5088}
+#meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--yesil),var(--acc));transition:width .4s}
+#meter .txt{font-weight:800;font-size:1.8cqw;margin-top:.4cqw}
+#meter.goal .txt{color:var(--acc)}
+#guides{font-size:1.6cqw;color:var(--soft);min-height:2cqw}
+#centerBtns{display:flex;gap:1.2cqw;flex-wrap:wrap;justify-content:center}
+
+/* Kart penceresi */
+.ov{position:fixed;inset:0;background:#0b0d1acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+.cardx{background:var(--card);color:var(--cardink);border-radius:22px;width:min(640px,100%);max-height:94vh;overflow:auto;box-shadow:0 10px 0 #c9bfa8,0 18px 40px #0009;animation:deal .3s ease-out}
+@keyframes deal{from{transform:translateY(30px) rotate(-4deg);opacity:0}}
+.cardx .head{padding:14px 22px;border-radius:22px 22px 0 0;color:#14172b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cardx .head b{font:800 20px "Baloo 2",sans-serif}
+.cardx .head span{font-weight:800;background:#ffffffaa;border-radius:10px;padding:2px 10px;font-size:14px}
+.cardx .body{padding:18px 24px 22px}
+.cardx .ttl{font-size:clamp(22px,3.6vw,30px);line-height:1.2;font-weight:800;margin:0 0 6px}
+.cardx .note{color:#5d5670;font-size:15px;margin:6px 0 0}
+.cardx .ask{background:#efe8d6;border-radius:12px;padding:10px 14px;margin-top:14px;font-weight:700}
+.awards{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.awards button{background:#e3dcc8;color:var(--cardink);box-shadow:0 4px 0 #b9b19a;font-size:16px;min-height:44px;padding:8px 14px}
+.awards button.got{background:var(--yesil);box-shadow:0 4px 0 #23905f;color:#06301d}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.foot .tot{font-weight:800;color:#5d5670}
+#timer{font:800 54px/1 "Baloo 2",sans-serif;text-align:center;margin:10px 0}
+#timer.end{color:var(--kirmizi)}
+.breath{width:90px;height:90px;border-radius:50%;background:var(--yardim);margin:12px auto;animation:breath 8s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+
+/* Kurulum */
+.setup label{display:block;font-weight:800;margin:12px 0 6px}
+.setup input[type=text],.setup input[type=number]{font:700 17px Nunito,sans-serif;width:100%;padding:9px 12px;border-radius:10px;border:2px solid #cfc6ad;background:#fff;color:var(--cardink);min-height:44px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.decks{display:flex;flex-wrap:wrap;gap:8px}
+.decks label{display:flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border-radius:10px;color:#14172b;font-size:15px;cursor:pointer}
+.decks input{width:20px;height:20px}
+.rules{font-size:14px;color:#5d5670;margin:14px 0 0;padding-left:18px}
+.err{color:#c0392b;font-weight:800;min-height:1.2em;margin-top:8px}
+@media (max-width:520px){.names{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+
+<div id="board" aria-label="Oyun tahtası">
+  <div id="center">
+    <h1>Hafta Sonuna Yolculuk</h1>
+    <div class="sub">Görevleri tamamla, birlikte Cumartesi'ye ulaşın!</div>
+    <div id="turn" aria-live="polite"></div>
+    <div id="dice" aria-label="Zar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="centerBtns">
+      <button id="roll">Zar At</button>
+      <button id="endGame" class="ghost small">Oyunu bitir</button>
+    </div>
+    <div id="meter"><div class="bar"><div class="fill"></div></div><div class="txt"></div></div>
+    <div id="guides"></div>
+  </div>
+</div>
+
+<div id="ov" class="ov" role="dialog" aria-modal="true"><div id="modal" class="cardx"></div></div>
+
+<script>
+{
+const DECKS={
+ mavi:{ad:'Kendimi Tanıyorum',kisa:'Ben',kart:[
+  ['Anlat','İyi olduğun bir şey ne? Bunu nereden biliyorsun?'],
+  ['Anlat','Seni en çok ne sinirlendirir? Sinirlendiğinde vücudunda ne olur?'],
+  ['Seç','Yalnız kalmak mı, arkadaşlarla olmak mı? Hangi durumda hangisini istersin?'],
+  ['Anlat','Son zamanlarda yaptığın ve gurur duyduğun bir şey.'],
+  ['Çöz','“Kantinde istediğin tost kalmamış.” Bu sorun 1–5 arası kaç puan? Tepkin kaç puan olmalı?'],
+  ['Anlat','Seni sakinleştiren üç şey.'],
+  ['Seç','Bir planın bozulunca ilk ne yaparsın: kızar mısın, B planı mı düşünürsün?'],
+  ['Anlat','Geliştirmek istediğin bir sosyal beceri ve bunun için ne yapabileceğin.'],
+  ['Çöz','“Arkadaşın sana mesajına geç cevap verdi.” Sorun kaç puan? Tepkin kaç puan olmalı?'],
+  ['Anlat','Seni mutlu eden küçük bir şey söyle.'],
+  ['Seç','Unuttuğun bir şey olunca: kendine kızar mısın, hatırlatıcı mı kurarsın?'],
+  ['Anlat','Arkadaşların seni üç kelimeyle nasıl anlatır sence?']]},
+ kirmizi:{ad:'Beden Dili',kisa:'Beden',kart:[
+  ['Canlandır','Sadece yüzünle “sıkıldım” göster. Grup tahmin etsin.'],
+  ['Canlandır','Biri sana bir şey anlatıyor; dinlediğini beden dilinle göster.'],
+  ['Çöz','Arkadaşın konuşurken sürekli saatine bakıyor. Ne hissediyor olabilir?'],
+  ['Canlandır','“Harika!” de: bir kez gerçekten sevinerek, bir kez alaycı bir tonla.'],
+  ['Seç','Biriyle konuşurken ne kadar uzakta durulur: bir kol boyu mu, burun buruna mı?'],
+  ['Çöz','Biri kollarını kavuşturmuş, kaşlarını çatmış. Yanına gidip şaka yapmak iyi fikir mi?'],
+  ['Canlandır','Utanmış birini göster, grup bulsun.'],
+  ['Anlat','Yüzünden anlaşılmayan bir duygun var mı? İnsanlara bunu nasıl söyleyebilirsin?'],
+  ['Canlandır','Sadece ellerinle “gel buraya” ve “dur” de.'],
+  ['Çöz','Arkadaşın gülüyor ama gözleri dolu. Ne olabilir, ne yaparsın?'],
+  ['Canlandır','Heyecanlı birinin nasıl oturduğunu göster.'],
+  ['Seç','Kamerada konuşurken: ekrana mı bakarsın, başka yere mi?']]},
+ yesil:{ad:'Sohbet',kisa:'Sohbet',kart:[
+  ['Canlandır','Sağındaki oyuncuya bir soru sorarak sohbet başlat ve iki takip sorusu sor.'],
+  ['Çöz','Arkadaşın sevmediğin bir diziden bahsediyor. Sohbeti nasıl sürdürürsün?'],
+  ['Canlandır','Kantinde iki kişi konuşuyor. Aralarına nasıl katılırsın?'],
+  ['Seç','Arkadaşın kötü bir not almış. “Boş ver” mi dersin, “Üzüldün mü?” diye mi sorarsın?'],
+  ['Anlat','En sevdiğin konuyu 3 cümlede anlat, sonra “Sen ne düşünüyorsun?” diye sor.'],
+  ['Çöz','Aynı konuyu çok uzun anlattığını nasıl fark edersin? İki işaret söyle.'],
+  ['Canlandır','Sohbeti kibarca bitir: “Benim gitmem lazım…” diye başla.'],
+  ['Canlandır','Gruptan birine onun hakkında bilmediğin bir şeyi öğrenmek için soru sor.'],
+  ['Çöz','Sohbette sessizlik oldu. Konuyu açmak için iki fikir söyle.'],
+  ['Canlandır','Bir arkadaşın hafta sonunu sor ve cevabına uygun bir yorum yap.'],
+  ['Seç','Arkadaşın sözünü kesti. Bekler misin, “Bir dakika, bitirebilir miyim?” mi dersin?'],
+  ['Anlat','Gruptaki birinin ilgi alanını söyle ve ona bununla ilgili bir soru sor.']]},
+ mor:{ad:'Arkadaşlık',kisa:'Arkadaş',kart:[
+  ['Anlat','İyi bir arkadaşın üç özelliği nedir?'],
+  ['Çöz','Arkadaşınla hafta sonu planı yapıyorsunuz ama ikiniz farklı yer istiyorsunuz. Nasıl uzlaşırsınız?'],
+  ['Canlandır','Arkadaşını bir etkinliğe davet et.'],
+  ['Seç','Arkadaşın davetini reddetti. Küser misin, başka bir zaman mı önerirsin?'],
+  ['Çöz','Bir arkadaşın sana sır verdi, başka biri soruyor. Ne dersin?'],
+  ['Canlandır','Gruptaki bir arkadaşına içten bir iltifat et.'],
+  ['Anlat','Bir arkadaşınla tartıştığında barışmak için ne yaparsın?'],
+  ['Çöz','Yeni gelen bir öğrenci teneffüste yalnız. Ne yapabilirsin?'],
+  ['Çöz','Arkadaşın bir oyunda kaybetti ve üzgün. Ona ne dersin?'],
+  ['Canlandır','Arkadaşından özür dile: ne için olduğunu ve bir dahakine ne yapacağını söyle.'],
+  ['Seç','Grupla buluşmada herkes başka bir şey istiyor: kendi fikrinde ısrar mı, oylama mı?'],
+  ['Anlat','Bir arkadaşının senin için yaptığı güzel bir şeyi anlat.']]},
+ turuncu:{ad:'Kendimi İfade Ediyorum',kisa:'İfade',kart:[
+  ['Canlandır','Biri sıranı kaptı. Bağırmadan, kibarca sıranı iste.'],
+  ['Canlandır','Arkadaşın ödevini kopyalamak istiyor. “Hayır” de ve nedenini söyle.'],
+  ['Seç','Öğretmen bir şeyi yanlış anlattı gibi geliyor. Susar mısın, kibarca sorar mısın?'],
+  ['Canlandır','Gürültülü bir ortamda rahatsız oldun. Ne istediğini söyle.'],
+  ['Çöz','Grup hep aynı oyunu oynamak istiyor, sen başka bir şey istiyorsun. Nasıl söylersin?'],
+  ['Canlandır','Bir yetişkinden yardım iste: “Anlamadım, tekrar anlatır mısınız?”'],
+  ['Seç','Biri seninle dalga geçti. Karşılık mı verirsin, sakin bir “Bu hoşuma gitmedi” mi dersin?'],
+  ['Canlandır','Annene/babana hafta sonu yapmak istediğin bir şeyi nedenleriyle anlat ve ikna et.'],
+  ['Canlandır','Garsona siparişinin yanlış geldiğini kibarca söyle.'],
+  ['Çöz','Arkadaşın senden sürekli bir şey ödünç alıp geri vermiyor. Ne dersin?'],
+  ['Seç','Bir şeyi yapmayı unuttun. Bahane mi bulursun, “Unuttum, şimdi yapıyorum” mu dersin?'],
+  ['Canlandır','Bir arkadaşına “Bugün biraz yalnız kalmak istiyorum” de, onu kırmadan.']]}
+};
+const COL={mavi:'var(--mavi)',kirmizi:'var(--kirmizi)',yesil:'var(--yesil)',mor:'var(--mor)',turuncu:'var(--turuncu)',surpriz:'var(--surpriz)',yardim:'var(--yardim)'};
+const SURPRIZ=[
+ {t:'Arkadaşın seni sinemaya davet etti!',d:'Davete nasıl yanıt vereceğini söyle.',m:2},
+ {t:'Otobüsü kaçırdın.',d:'B planını söyle.',m:-1},
+ {t:'Bir arkadaşının doğum günü!',d:'Gruptaki birine doğum günü mesajı söyle.'},
+ {t:'Plan değişti: park yerine müze.',d:'Yeni plan hakkında olumlu bir cümle kur.'},
+ {t:'Herkes sana yardım etmek istiyor.',d:'Bir oyuncu seç ve ondan bir tavsiye iste.'},
+ {t:'Telefonunun şarjı bitti.',d:'Bir tur boyunca telefon ya da ekran konusu açmadan konuş.'},
+ {t:'Takım arkadaşı ol!',d:'Bir sonraki görevini başka bir oyuncuyla birlikte yap.'},
+ {t:'Sınavdan düşük not aldın.',d:'Sorunun büyüklüğünü 1–5 arası puanla, uygun tepkiyi söyle.'},
+ {t:'Yeni biriyle tanıştın.',d:'Kendini 3 cümlede tanıt ve gruptan birine bir soru sor.'},
+ {t:'Yağmur yağıyor, maç iptal.',d:'Grupla birlikte 2 kapalı alan etkinliği önerin.'},
+ {t:'Teşekkür zamanı.',d:'Bu oyunda sana yardım eden birine teşekkür et.'},
+ {t:'Değiş tokuş!',d:'Sıradaki oyuncuyla yer değiştir ve ona “İyi şanslar” de.',swap:true},
+ {t:'Arkadaşların seni bekliyor.',d:'Neden geç kaldığını kibarca açıkla.',m:1},
+ {t:'Aradığın şey kaybolmuş.',d:'Sakinleşmek için ne yaparsın? Bir arkadaşından yardım iste.'}
+];
+const ASK=['Sen olsan ne yapardın?','Ona ne söylemek istersin?','Sen de buna benzer bir şey yaşadın mı?','Sence o an ne hissetti?'];
+const PCOL=['#ffcc29','#5fd3e6','#ff8fb1','#9cf27a','#ffb36b','#c9b4ff'];
+
+/* 28 kare: 0 başlangıç, 7 ilgi alanı, 14 mola (çarşamba), 21 cuma sohbeti, 27 bitiş */
+const SIDES=[
+ {day:'Pazartesi · Okul',cells:['mavi','yesil','surpriz','kirmizi','mor','turuncu']},
+ {day:'Salı · Kantin',cells:['yesil','turuncu','mavi','surpriz','kirmizi','mor']},
+ {day:'Perşembe · Ev',cells:['turuncu','mavi','yardim','mor','kirmizi','surpriz']},
+ {day:'Cuma · Kafe',cells:['mor','surpriz','yesil','kirmizi','mavi']}
+];
+const CORNERS={0:{t:'start',lbl:'Pazartesi',ico:'🏁',day:'Başlangıç'},7:{t:'ilgi',lbl:'İlgi Alanı',ico:'⭐',day:'1 dakika'},14:{t:'mola',lbl:'Mola Köşesi',ico:'🫧',day:'Çarşamba'},21:{t:'cuma',lbl:'Cuma Sohbeti',ico:'💬',day:'Grup'},27:{t:'finish',lbl:'Cumartesi!',ico:'🎉',day:'Bitiş'}};
+const CELLS=[];
+{let s=0,k=0;for(let i=0;i<28;i++){if(CORNERS[i]){CELLS.push(CORNERS[i]);if(i>0&&i<27){s++;k=0}continue}const t=SIDES[s].cells[k++];CELLS.push({t,day:SIDES[s].day})}}
+const NAMES={surpriz:'Sürpriz',yardim:'Yardım İste'};
+function pos(i){if(i<=7)return[8,8-i];if(i<=14)return[8-(i-7),1];if(i<=21)return[1,1+(i-14)];return[1+(i-21),8]}
+
+const $=id=>document.getElementById(id);
+const board=$('board'),ov=$('ov'),modal=$('modal');
+let players=[],cur=0,total=0,goal=25,busy=false,enabled=[],stacks={},sStack=[],goalShown=false,timerId=0,lastCell=-1;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ses */
+let ac=null;
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
+function beep(f,d,type='triangle',vol=.08){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+const chime=()=>{beep(660,.15);setTimeout(()=>beep(880,.2),120)};
+
+/* tahtayı çiz */
+const cellEls=[];
+CELLS.forEach((c,i)=>{
+  const el=document.createElement('div');const [r,col]=pos(i);
+  el.style.gridRow=r;el.style.gridColumn=col;
+  if(c.ico){el.className='cell corner';el.innerHTML=`<div class="ico">${c.ico}</div><div class="lbl">${c.lbl}</div><div class="day">${c.day}</div>`}
+  else{const name=DECKS[c.t]?DECKS[c.t].kisa:NAMES[c.t];el.className='cell';el.innerHTML=`<div class="band" style="background:${COL[c.t]}"></div><div class="lbl">${name}</div><div class="day">${c.day.split(' · ')[0]}</div>`}
+  const p=document.createElement('div');p.className='pieces';el.appendChild(p);
+  board.appendChild(el);cellEls.push(el);
+});
+
+function render(){
+  cellEls.forEach((el,i)=>{el.classList.toggle('hl',i===lastCell);const box=el.querySelector('.pieces');box.innerHTML='';
+    players.forEach((p,j)=>{if(p.pos===i){const d=document.createElement('div');d.className='pc'+(j===cur&&!p.done?' now':'');d.style.background=p.c;d.textContent=p.name[0].toLocaleUpperCase('tr');d.title=p.name;box.appendChild(d)}})});
+  const p=players[cur];
+  $('turn').innerHTML=p?`Sıra: <span class="who" style="background:${p.c}">${esc(p.name)}</span>`:'';
+  const pct=Math.min(100,total/goal*100);
+  board.querySelector('#meter .fill').style.width=pct+'%';
+  $('meter').classList.toggle('goal',total>=goal);
+  board.querySelector('#meter .txt').textContent=total>=goal?`Grup hedefi tamam! ${total} / ${goal} Arkadaşlık Jetonu 🎉`:`Grup jetonu: ${total} / ${goal}`;
+  const g=players.filter(p=>p.done).map(p=>esc(p.name));
+  $('guides').innerHTML=g.length?`Rehberler (ipucu verip jeton kazanabilir): <b>${g.join(', ')}</b>`:'';
+}
+function showDie(n){const map={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};[...$('dice').children].forEach((d,i)=>d.style.visibility=map[n].includes(i)?'visible':'hidden')}
+function add(n){const before=total;total+=n;render();if(n>0)beep(990,.12,'sine',.07);if(before<goal&&total>=goal&&!goalShown){goalShown=true;setTimeout(chime,150)}}
+
+/* pencere */
+function open(html){modal.innerHTML=html;modal.style.animation='none';void modal.offsetWidth;modal.style.animation='';ov.classList.add('on');const b=modal.querySelector('button.main');if(b)b.focus()}
+function close(){ov.classList.remove('on');clearInterval(timerId)}
+function awardsHTML(list){return `<div class="awards">${list.map((a,i)=>`<button data-aw="${i}" data-pts="${a[1]}">${a[0]} (+${a[1]})</button>`).join('')}</div>`}
+function bindAwards(){modal.querySelectorAll('[data-aw]').forEach(b=>b.onclick=()=>{if(b.classList.contains('got')){b.classList.remove('got');add(-+b.dataset.pts)}else{b.classList.add('got');add(+b.dataset.pts)}foot()})}
+function foot(){const t=modal.querySelector('.tot');if(t)t.textContent=`Grup jetonu: ${total} / ${goal}`}
+function cardShell(color,head,tag,inner,awards,mainLabel='Sıradaki oyuncu →'){
+  return `<div class="head" style="background:${color}"><b>${head}</b>${tag?`<span>${tag}</span>`:''}</div><div class="body">${inner}${awards?awardsHTML(awards):''}<div class="foot"><span class="tot"></span><button class="main" id="nextBtn">${mainLabel}</button></div></div>`}
+function others(){return players.filter((p,i)=>i!==cur)}
+function askLine(){const o=others();if(!o.length)return'';const who=o[Math.random()*o.length|0];return `<div class="ask">Söz sırası: <b>${esc(who.name)}</b> — “${ASK[Math.random()*ASK.length|0]}”</div>`}
+function guideAward(){return players.some(p=>p.done)?[['Rehber ipucu verdi',1]]:[]}
+
+function drawCard(color){
+  let c=color;if(!enabled.includes(c))c=enabled[Math.random()*enabled.length|0];
+  if(!stacks[c]||!stacks[c].length)stacks[c]=shuffle(DECKS[c].kart.map((k,i)=>({k,i})));
+  return {c,card:stacks[c].pop()};
+}
+
+async function land(i){
+  const p=players[cur];const cell=CELLS[i];let after=null;
+  if(DECKS[cell.t]){
+    const {c,card}=drawCard(cell.t);
+    open(cardShell(COL[c],DECKS[c].ad,card.k[0]+' · Kart '+(card.i+1),`<p class="ttl">${esc(card.k[1])}</p><p class="note">${esc(p.name)} görevi yapıyor. Zorlanırsa bir arkadaşından örnek isteyip kendi cümlesiyle tekrar deneyebilir.</p>${askLine()}`,
+      [['Görev tamam',1],['Söz alan yanıt verdi',1],['Yardım isteyip tekrar denedi',1],...guideAward()]));
+  }else if(cell.t==='surpriz'){
+    if(!sStack.length)sStack=shuffle([...SURPRIZ]);const s=sStack.pop();
+    let eff='';if(s.m)eff=s.m>0?`${s.m} kare ilerle.`:`${-s.m} kare geri git.`;if(s.swap)eff='Sıradaki oyuncuyla yer değiştir.';
+    open(cardShell(COL.surpriz,'Sürpriz!','',`<p class="ttl">${esc(s.t)}</p><p class="note">${esc(s.d)}${eff?' <b>'+eff+'</b>':''}</p><p class="note">Aksilikte bile tepkisini söyleyen jeton kazanır.</p>`,[['Yaptı / tepkisini söyledi',1],...guideAward()]));
+    after=()=>{if(s.m){p.pos=Math.max(0,Math.min(27,p.pos+s.m));if(p.pos===27)p.done=true}if(s.swap){const n=nextIdx(cur);if(n!==cur){const q=players[n];[p.pos,q.pos]=[q.pos,p.pos]}}};
+  }else if(cell.t==='yardim'){
+    open(cardShell(COL.yardim,'Yardım İste','',`<p class="ttl">${esc(p.name)}, gruptan birinden yardım iste!</p><p class="note">Örnek: “Bu hafta sonu ne yapabilirim, bana bir fikir verir misin?” Yardım eden de jeton kazanır.</p>`,[['Yardım istedi',1],['Yardım eden',1]]));
+  }else if(cell.t==='mola'){
+    open(cardShell('var(--ozel)','Çarşamba · Mola Köşesi','',`<div class="breath"></div><p class="ttl" style="text-align:center">Hep birlikte üç derin nefes</p><p class="note" style="text-align:center">Daire büyürken nefes al, küçülürken ver. Mola herkese 1 jeton kazandırır.</p>`,[[`Herkes mola verdi`,players.length]]));
+  }else if(cell.t==='ilgi'){
+    open(cardShell('var(--ozel)','İlgi Alanı Köşesi','1 dakika',`<p class="ttl">${esc(p.name)}, sevdiğin bir konuyu anlat!</p><p class="note">Süre bitince sözü bırak. Sonra dinleyenlerden biri sana bir takip sorusu sorar.</p><div id="timer">1:00</div><div style="text-align:center"><button class="ghost small" id="tStart">Süreyi başlat</button></div>`,
+      [['Süreye uydu',1],['Takip sorusu soruldu',1]]));
+    let left=60;$('tStart').onclick=()=>{clearInterval(timerId);left=60;const tEl=$('timer');tEl.classList.remove('end');timerId=setInterval(()=>{left--;tEl.textContent='0:'+String(Math.max(left,0)).padStart(2,'0');if(left<=5&&left>0)beep(1200,.05,'square',.05);if(left<=0){clearInterval(timerId);tEl.classList.add('end');tEl.textContent='Süre doldu';chime()}},1000)};
+  }else if(cell.t==='cuma'){
+    open(cardShell('var(--ozel)','Cuma Sohbeti','Tüm grup',`<p class="ttl">Herkes hafta sonu için bir öneri söylesin.</p><p class="note">Sonra grup bir öneriyi seçsin. Seçilmeyen fikir sahibi “Tamam, bir dahaki sefere” diyebilirse ekstra jeton!</p>`,[['Herkes öneri söyledi',players.length],['Grup ortak karar verdi',1],['Esneklik gösterildi',1]]));
+  }else if(cell.t==='finish'){
+    open(cardShell('var(--acc)','Cumartesi’ye ulaştın! 🎉','',`<p class="ttl">${esc(p.name)} artık bir rehber.</p><p class="note">Rehber, diğer oyuncuların görevlerinde ipucu verebilir ve her ipucu için grup jetonu kazandırır.</p>`,null,'Devam →'));
+    chime();
+  }else{close();nextTurn();return}
+  bindAwards();foot();
+  $('nextBtn').onclick=()=>{close();if(after)after();nextTurn()};
+}
+
+function nextIdx(from){for(let k=1;k<=players.length;k++){const n=(from+k)%players.length;if(!players[n].done)return n}return -1}
+function nextTurn(){
+  lastCell=-1;
+  if(players.every(p=>p.done)){render();endGame();return}
+  const n=players[cur].done?nextIdx(cur):nextIdx(cur);cur=n<0?cur:n;busy=false;$('roll').disabled=false;render();
+}
+async function roll(){
+  if(busy||ov.classList.contains('on'))return;audio();busy=true;$('roll').disabled=true;
+  const d=$('dice');d.classList.add('roll');let n=1;
+  for(let k=0;k<10;k++){n=1+(Math.random()*6|0);showDie(n);beep(300+k*40,.03,'square',.03);await sleep(65)}
+  d.classList.remove('roll');showDie(n);
+  const p=players[cur];
+  for(let s=0;s<n&&p.pos<27;s++){p.pos++;lastCell=p.pos;render();beep(520,.05);await sleep(230)}
+  if(p.pos===27)p.done=true;
+  await sleep(250);land(p.pos);
+}
+function endGame(){
+  const ok=total>=goal;
+  open(`<div class="head" style="background:${ok?'var(--acc)':'var(--ozel)'}"><b>${ok?'Grup hedefi tamamlandı! 🎉':'Oyun bitti'}</b><span>${total} / ${goal} jeton</span></div><div class="body">
+  <p class="ttl">${ok?'Birlikte başardınız!':'Güzel bir yolculuktu!'}</p>
+  <p class="note">${ok?'Ödül: Bir sonraki oturumun etkinliğini grup birlikte seçer ya da gerçek bir hafta sonu buluşması planlanır.':'Bir dahaki sefere hedefe birlikte ulaşabiliriz.'}</p>
+  <div class="ask">Herkes sırayla tamamlasın:<br>1. “Bugün kendimde iyi bulduğum bir şey…”<br>2. “Bir arkadaşımda iyi bulduğum bir şey…”<br>3. “Bugün en zor gelen kart… çünkü…”</div>
+  <p class="note"><b>Haftalık ödev:</b> Oyunda çalıştığın bir görevi gerçek hayatta dene ve gelecek hafta anlat.</p>
+  <div class="foot"><span></span><button class="main" id="newGame">Yeni oyun</button></div></div>`);
+  $('newGame').onclick=()=>{close();setup()};chime();
+}
+
+/* kurulum */
+function setup(){
+  const prev=players.map(p=>p.name);
+  open(`<div class="head" style="background:var(--acc)"><b>Hafta Sonuna Yolculuk</b><span>Kurulum</span></div><div class="body setup">
+  <label>Oyuncular (2–6 kişi)</label>
+  <div class="names">${[0,1,2,3,4,5].map(i=>`<input type="text" maxlength="14" placeholder="Oyuncu ${i+1}" value="${esc(prev[i]||'')}" aria-label="Oyuncu ${i+1}">`).join('')}</div>
+  <label>Bu oturumda kullanılacak desteler</label>
+  <div class="decks">${Object.keys(DECKS).map(k=>`<label style="background:${COL[k]}"><input type="checkbox" value="${k}" ${!enabled.length||enabled.includes(k)?'checked':''}>${DECKS[k].ad}</label>`).join('')}</div>
+  <label>Grup jeton hedefi</label>
+  <input type="number" id="goalIn" min="5" max="80" value="${goal}" style="max-width:120px">
+  <ul class="rules"><li>Kimse elenmez; Cumartesi’ye varan “rehber” olur.</li><li>Jetonlar ortak havuza gider, bireysel puan tutulmaz.</li><li>Kapalı bir destenin karesine gelinirse açık destelerden kart çekilir.</li><li>Boşluk tuşu = zar at.</li></ul>
+  <div class="err" id="err"></div>
+  <div class="foot"><span></span><button class="main" id="go">Oyunu başlat</button></div></div>`);
+  $('go').onclick=()=>{
+    const names=[...modal.querySelectorAll('.names input')].map(i=>i.value.trim()).filter(Boolean);
+    const decks=[...modal.querySelectorAll('.decks input:checked')].map(i=>i.value);
+    if(names.length<2){$('err').textContent='En az 2 oyuncu adı yazın.';return}
+    if(!decks.length){$('err').textContent='En az 1 deste seçin.';return}
+    enabled=decks;goal=Math.max(5,Math.min(80,+$('goalIn').value||25));
+    players=names.map((n,i)=>({name:n,c:PCOL[i],pos:0,done:false}));
+    cur=0;total=0;goalShown=false;stacks={};sStack=[];busy=false;lastCell=-1;$('roll').disabled=false;
+    close();showDie(1);render();audio();
+  };
+}
+
+$('roll').onclick=roll;
+$('endGame').onclick=()=>{if(!busy&&!ov.classList.contains('on'))endGame()};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!ov.classList.contains('on')&&e.target.tagName!=='BUTTON'){e.preventDefault();roll()}});
+showDie(1);render();setup();
+}
+</script>
+</body>
+</html>
