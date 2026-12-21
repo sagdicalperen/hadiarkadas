@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aklından Ne Geçiyor? · Hadi</title>
+<meta name="claude:search" content="Kısa animasyonlu sahnelerle zihin okuma ve bakış açısı alma oyunu: grup kimin neyi gördüğünü izler, karakterlerin aklından ne geçtiğini bulur ve nedenini açıklar. Altı sahne, üç seviye ve bir canlı tur içerir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14172b;--panel:#1f2442;--ink:#fff7e8;--soft:#b9bddb;--acc:#ffcc29;--card:#fff7e8;--cardink:#1b1d33;--ok:#3ccf8e;--bad:#ff5d5d;--l1:#4aa3ff;--l2:#a77bff;--l3:#ff9f40;--live:#3ccf8e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#2a2f5a,var(--bg) 70%);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.ttl{font-family:"Baloo 2",system-ui,sans-serif}
+button{font:800 17px "Baloo 2",system-ui,sans-serif;border:0;border-radius:13px;padding:9px 18px;min-height:46px;cursor:pointer;color:var(--cardink);background:var(--acc);box-shadow:0 5px 0 #b88a00;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default;transform:none}
+button.ghost{background:#3a4070;color:var(--ink);box-shadow:0 5px 0 #262a4d}
+button.small{font-size:14px;min-height:36px;padding:5px 12px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1280px;margin:0 auto;padding:12px 16px 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1;color:var(--acc)}
+header .stars{font:800 18px "Baloo 2",sans-serif;color:var(--acc)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:#2a2f55;color:var(--ink);box-shadow:0 4px 0 #1a1e3d;font-size:15px;min-height:40px}
+.tabs button.on{color:#14172b}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+.stagebox{background:var(--panel);border-radius:20px;padding:10px;box-shadow:0 10px 30px #0006}
+#stage{width:100%;height:auto;display:block;border-radius:14px;background:#f6efe2}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 4px 2px}
+.ctrl label{display:flex;gap:6px;align-items:center;color:var(--soft);font-size:14px;margin-left:auto}
+.ctrl input{width:18px;height:18px}
+.panel{background:var(--card);color:var(--cardink);border-radius:20px;overflow:hidden;box-shadow:0 8px 0 #c9bfa8,0 16px 36px #0008}
+.panel .head{padding:12px 18px;color:#14172b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.panel .head b{font:800 19px "Baloo 2",sans-serif}
+.panel .head span{font-weight:800;background:#ffffffaa;border-radius:10px;padding:2px 10px;font-size:13px}
+.panel .body{padding:16px 18px 18px}
+.who{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:14px;color:#5d5670;margin-bottom:12px}
+.who button{font-size:14px;min-height:32px;padding:3px 10px;background:#e3dcc8;box-shadow:0 3px 0 #b9b19a;border-radius:9px}
+.who button.on{background:var(--acc);box-shadow:0 3px 0 #b88a00}
+.kind{display:inline-block;font-weight:800;font-size:13px;border-radius:8px;padding:2px 9px;margin-bottom:8px}
+.k-kontrol{background:#dbeafe;color:#1e3a8a}.k-zk{background:#ede9fe;color:#4c1d95}.k-acik{background:#fef3c7;color:#78350f}.k-gercek{background:#dcfce7;color:#14532d}
+.q{font:800 clamp(20px,2.2vw,25px)/1.2 "Baloo 2",sans-serif;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opts button{background:#efe8d6;color:var(--cardink);box-shadow:0 4px 0 #c9bfa8;text-align:left;font-size:17px}
+.opts button.pick{outline:3px solid #14172b}
+.opts button.right{background:var(--ok);box-shadow:0 4px 0 #23905f}
+.opts button.wrong{background:#ffc9c4;box-shadow:0 4px 0 #d98a82}
+.box{background:#f3ecdb;border-radius:12px;padding:10px 13px;margin-top:12px;font-weight:700}
+.box.why{border-left:6px solid var(--l2)}
+.box.ok{border-left:6px solid var(--ok)}
+.box.no{border-left:6px solid var(--bad)}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.row button{font-size:15px;min-height:42px}
+.btn-ok{background:var(--ok)!important;box-shadow:0 4px 0 #23905f!important}
+.btn-mid{background:#e3dcc8!important;box-shadow:0 4px 0 #b9b19a!important}
+.note{color:#5d5670;font-size:14px;margin:8px 0 0}
+.next{display:flex;justify-content:flex-end;margin-top:16px}
+.prog{display:flex;gap:5px;margin-bottom:12px}
+.prog i{flex:1;height:6px;border-radius:4px;background:#e3dcc8}
+.prog i.done{background:var(--l2)}
+.prog i.now{background:var(--acc)}
+.ov{position:fixed;inset:0;background:#0b0d1acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+.modal{background:var(--card);color:var(--cardink);border-radius:22px;width:min(680px,100%);max-height:92vh;overflow:auto;box-shadow:0 10px 0 #c9bfa8,0 18px 40px #0009}
+.modal .head{padding:14px 20px;background:var(--acc);border-radius:22px 22px 0 0;font:800 20px "Baloo 2",sans-serif}
+.modal .body{padding:16px 20px 20px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.names input{font:700 16px Nunito,sans-serif;padding:8px 11px;border-radius:10px;border:2px solid #cfc6ad;min-height:42px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid #e3dcc8;text-align:left}
+th{font-size:13px;color:#5d5670}
+.steps{margin:6px 0 0;padding-left:20px}
+.steps li{margin:5px 0}
+.secret{font:800 22px/1.25 "Baloo 2",sans-serif;background:#efe8d6;border-radius:14px;padding:12px 14px;margin:10px 0}
+nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none;padding:4px 0}nav.topbar a:first-child{color:var(--acc);font:800 22px "Baloo 2",system-ui,sans-serif}nav.topbar a:hover{color:var(--ink)}
+/* svg */
+.cap rect{fill:#14172be6}
+.cap text{fill:#fff7e8;font:800 19px Nunito,sans-serif}
+.lbl{font:800 13px Nunito,sans-serif;fill:#6b5a44;text-anchor:middle}
+.nm{font:800 14px "Baloo 2",sans-serif;fill:#1b1d33;text-anchor:middle}
+.bub rect{fill:#fff;stroke:#1b1d33;stroke-width:2.5}
+.bub text{font:700 16px Nunito,sans-serif;fill:#1b1d33}
+.th ellipse,.th circle.c{fill:#fff;stroke:#7c5cff;stroke-width:3}
+.th text{font:800 15px Nunito,sans-serif;fill:#3b2a8a}
+.th .inner ellipse,.th .inner circle.c{fill:#f2edff;stroke:#a78bfa;stroke-width:2.5}
+.fadein{animation:fi .5s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+ <header>
+  <h1>Aklından Ne Geçiyor?</h1>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+   <span class="stars" id="stars"></span>
+   <button class="ghost small" id="btnStudents">Öğrenciler</button>
+   <button class="ghost small" id="btnReport">Gözlem özeti</button>
+  </div>
+ </header>
+ <div class="tabs" id="tabs"></div>
+ <div class="main" id="main">
+  <div class="stagebox">
+   <svg id="stage" viewBox="0 0 800 450" role="img" aria-label="Sahne"></svg>
+   <div class="ctrl">
+    <button id="play">▶ Sahneyi oynat</button>
+    <button id="stop" class="ghost small">Durdur</button>
+    <label><input type="checkbox" id="tts" checked> Sesli okuma</label>
+   </div>
+  </div>
+  <div class="panel" id="panel"></div>
+ </div>
+</div>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:16px auto 0;padding:0 16px 20px;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const svg=$('stage');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function lastV(w){const m=w.toLocaleLowerCase('tr').match(/[aeıioöuü](?=[^aeıioöuü]*$)/);return m?m[0]:'e'}
+function endsV(w){return /[aeıioöuü]$/i.test(w)}
+function dat(n){const v=lastV(n);return n+'’'+(endsV(n)?'y':'')+('aıou'.includes(v)?'a':'e')}
+function gen(n){const v=lastV(n);const x={a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'}[v];return n+'’'+(endsV(n)?'n':'')+x}
+function wrap(text,max){const w=text.split(' ');const lines=[];let l='';for(const x of w){if((l+' '+x).trim().length>max&&l){lines.push(l);l=x}else l=(l+' '+x).trim()}if(l)lines.push(l);return lines}
+
+/* ---------- karakterler ---------- */
+const CH={
+ zeynep:{ad:'Zeynep',shirt:'#e85d75',hair:'#3b2416',long:true},
+ can:{ad:'Can',shirt:'#3b82f6',hair:'#7a4a22'},
+ bora:{ad:'Bora',shirt:'#22c55e',hair:'#2a1a10'},
+ elif:{ad:'Elif',shirt:'#a855f7',hair:'#b45f1e',long:true},
+ ali:{ad:'Ali',shirt:'#f59e0b',hair:'#1f140c'},
+ deniz:{ad:'Deniz',shirt:'#06b6d4',hair:'#5b3a1e'},
+ hoca:{ad:'Antrenör',shirt:'#334155',hair:'#9ca3af'},
+ mert:{ad:'Mert',shirt:'#ef4444',hair:'#3b2416'},
+ selin:{ad:'Selin',shirt:'#ec4899',hair:'#2a1a10',long:true},
+ ece:{ad:'Ece',shirt:'#8b5cf6',hair:'#d4a24c',long:true},
+ burak:{ad:'Burak',shirt:'#0ea5e9',hair:'#1f140c'},
+ teyze:{ad:'Ayten Teyze',shirt:'#d946ef',hair:'#c9c9c9',long:true},
+ ela:{ad:'Ela',shirt:'#f97316',hair:'#3b2416',long:true},
+ yusuf:{ad:'Yusuf',shirt:'#10b981',hair:'#5b3a1e'}
+};
+const MOUTH={smile:'M-9 -102 Q0 -93 9 -102',neutral:'M-8 -100 L8 -100',frown:'M-9 -96 Q0 -104 9 -96',sad:'M-8 -95 Q0 -102 8 -95',wow:''};
+function drawHead(g,c,scale=1){
+ const h=el('g',{transform:`scale(${scale})`},g);
+ if(c.long){el('rect',{x:-27,y:-128,width:54,height:42,rx:14,fill:c.hair},h)}
+ el('circle',{cx:0,cy:-112,r:24,fill:'#f2c9a0'},h);
+ el('path',{d:'M-25 -114 Q-25 -142 0 -142 Q25 -142 25 -114 Q14 -128 -2 -126 Q-16 -124 -25 -114Z',fill:c.hair},h);
+ return h;
+}
+function makeChar(id){
+ const c=CH[id];const g=el('g',{class:'char'});
+ el('rect',{x:-16,y:-34,width:12,height:34,rx:5,fill:'#334'},g);el('rect',{x:4,y:-34,width:12,height:34,rx:5,fill:'#334'},g);
+ el('rect',{x:-23,y:-90,width:46,height:62,rx:18,fill:c.shirt},g);
+ const head=el('g',{},g);drawHead(head,c);
+ el('circle',{cx:-8,cy:-114,r:3.2,fill:'#1b1d33'},head);el('circle',{cx:8,cy:-114,r:3.2,fill:'#1b1d33'},head);
+ const bl=el('path',{d:'M-13 -122 L-4 -122',stroke:'#1b1d33','stroke-width':2.5,'stroke-linecap':'round'},head);
+ const br=el('path',{d:'M4 -122 L13 -122',stroke:'#1b1d33','stroke-width':2.5,'stroke-linecap':'round'},head);
+ const mouth=el('path',{d:MOUTH.smile,stroke:'#7a2e2e','stroke-width':3,fill:'none','stroke-linecap':'round'},head);
+ const wow=el('ellipse',{cx:0,cy:-99,rx:4,ry:5,fill:'#7a2e2e',visibility:'hidden'},head);
+ el('text',{x:0,y:20,class:'nm'},g).textContent=c.ad;
+ return {id,c,g,head,mouth,wow,bl,br,x:-200,y:400};
+}
+function place(ch){ch.g.setAttribute('transform',`translate(${ch.x},${ch.y})`)}
+function face(ch,f){
+ ch.wow.setAttribute('visibility',f==='wow'?'visible':'hidden');ch.mouth.setAttribute('visibility',f==='wow'?'hidden':'visible');
+ if(f!=='wow')ch.mouth.setAttribute('d',MOUTH[f]);
+ const sad=f==='sad'||f==='frown';
+ ch.bl.setAttribute('d',sad?'M-13 -121 L-4 -124':f==='wow'?'M-13 -126 L-4 -126':'M-13 -122 L-4 -122');
+ ch.br.setAttribute('d',sad?'M4 -124 L13 -121':f==='wow'?'M4 -126 L13 -126':'M4 -122 L13 -122');
+}
+function pose(ch,p){ch.head.setAttribute('transform',p==='down'?'translate(0 7) rotate(12 0 -100)':'')}
+
+/* ---------- sahne altyapısı ---------- */
+let runId=0,playing=false,A={},P={},layer={};
+const ABORT={};
+function chk(id){if(id!==runId)throw ABORT}
+function tween(id,dur,fn){return new Promise((res,rej)=>{const t0=performance.now();const f=t=>{if(id!==runId){rej(ABORT);return}const k=Math.min(1,(t-t0)/dur);fn(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,k);if(k<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)})}
+const sleep=(id,ms)=>new Promise((res,rej)=>setTimeout(()=>id===runId?res():rej(ABORT),ms));
+function speak(t){if(!$('tts').checked||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=1;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('tr'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+
+function bg(kind){
+ svg.innerHTML='';
+ const defs=el('defs',{},svg);
+ const lg=el('linearGradient',{id:'sky',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#9fd5ff'},lg);el('stop',{offset:1,'stop-color':'#e6f4ff'},lg);
+ if(kind==='park'){
+  el('rect',{x:0,y:0,width:800,height:450,fill:'url(#sky)'},svg);
+  el('circle',{cx:690,cy:70,r:34,fill:'#ffe27a'},svg);
+  el('rect',{x:0,y:330,width:800,height:120,fill:'#7cc96b'},svg);
+  el('rect',{x:0,y:395,width:800,height:55,fill:'#5fae54'},svg);
+  el('rect',{x:96,y:220,width:22,height:120,fill:'#8b5e34'},svg);
+  el('circle',{cx:107,cy:200,r:62,fill:'#3f9a4a'},svg);el('circle',{cx:70,cy:225,r:38,fill:'#4caf57'},svg);
+  el('rect',{x:600,y:262,width:8,height:80,fill:'#6b4a2a'},svg);el('rect',{x:560,y:238,width:88,height:34,rx:6,fill:'#f6efe2',stroke:'#6b4a2a','stroke-width':3},svg);
+  const t=el('text',{x:604,y:261,class:'lbl'},svg);t.textContent='PARK';t.setAttribute('style','font-size:16px;fill:#3b2a14');
+ }else{
+  el('rect',{x:0,y:0,width:800,height:450,fill:'#f6efe2'},svg);
+  el('rect',{x:0,y:390,width:800,height:60,fill:'#d9c3a0'},svg);
+  el('rect',{x:0,y:384,width:800,height:8,fill:'#c4a77c'},svg);
+  el('rect',{x:715,y:205,width:66,height:182,rx:4,fill:'#b07a47'},svg);el('circle',{cx:728,cy:300,r:5,fill:'#f5d36b'},svg);
+  el('rect',{x:60,y:70,width:120,height:90,rx:8,fill:'#bfe3ff',stroke:'#b07a47','stroke-width':6},svg);el('path',{d:'M120 70 V160 M60 115 H180',stroke:'#b07a47','stroke-width':4},svg);
+ }
+ layer.props=el('g',{},svg);layer.chars=el('g',{},svg);layer.fx=el('g',{},svg);layer.cap=el('g',{class:'cap'},svg);
+}
+function label(x,y,t){const e=el('text',{x,y,class:'lbl'},layer.props);e.textContent=t;return e}
+function prop(name,x,y,build){const g=el('g',{transform:`translate(${x},${y})`},layer.props);build(g);P[name]={g,x,y};return P[name]}
+function setP(p,x,y){p.x=x;p.y=y;p.g.setAttribute('transform',`translate(${x},${y})`)}
+function vis(p,on){p.g.setAttribute('visibility',on?'visible':'hidden')}
+const PROPS={
+ masa:()=>{prop('masa',0,0,g=>{el('rect',{x:300,y:328,width:170,height:14,rx:4,fill:'#a0703f'},g);el('rect',{x:312,y:342,width:10,height:48,fill:'#7d5530'},g);el('rect',{x:448,y:342,width:10,height:48,fill:'#7d5530'},g)});label(385,425,'Masa')},
+ canta:()=>{prop('canta',334,296,g=>{el('path',{d:'M12 8 Q25 -10 38 8',stroke:'#7c2d12','stroke-width':4,fill:'none'},g);el('rect',{x:0,y:6,width:50,height:28,rx:7,fill:'#c2410c'},g);el('rect',{x:20,y:14,width:10,height:6,rx:2,fill:'#fbbf24'},g)});label(359,318,'Çanta').setAttribute('style','fill:#fff')},
+ cekmece:()=>{prop('cekmece',0,0,g=>{el('rect',{x:550,y:276,width:120,height:114,rx:6,fill:'#8b5e34'},g);el('rect',{x:560,y:336,width:100,height:44,rx:4,fill:'#a8743f'},g);el('circle',{cx:610,cy:358,r:4,fill:'#f5d36b'},g)});
+   P.drawer=prop('drawer',0,0,g=>{el('rect',{x:560,y:286,width:100,height:42,rx:4,fill:'#b88350',stroke:'#7d5530','stroke-width':2},g);el('circle',{cx:610,cy:307,r:4,fill:'#f5d36b'},g)});label(610,425,'Çekmece')},
+ telefon:()=>{prop('telefon',0,0,g=>{el('rect',{x:-7,y:-12,width:14,height:24,rx:3,fill:'#111827',stroke:'#60a5fa','stroke-width':2},g)})},
+ kutu:()=>{prop('kalem',0,0,g=>{['#ef4444','#3b82f6','#22c55e','#f59e0b'].forEach((c,i)=>el('rect',{x:356+i*14,y:268,width:8,height:40,rx:3,fill:c},g))});vis(P.kalem,false);
+   prop('kutu',0,0,g=>{el('rect',{x:345,y:282,width:80,height:48,rx:4,fill:'#f4b860',stroke:'#c47f22','stroke-width':2},g);[0,1,2].forEach(i=>{el('circle',{cx:366+i*19,cy:300,r:7,fill:'#9a5b26'},g)});const t=el('text',{x:385,y:323,class:'lbl'},g);t.textContent='KURABİYE';t.setAttribute('style','fill:#5b3510;font-size:12px')});
+   prop('kapak',0,0,g=>{el('rect',{x:341,y:274,width:88,height:11,rx:3,fill:'#e09b3d',stroke:'#c47f22','stroke-width':2},g)});label(385,425,'Kutu')},
+ hediye:()=>{prop('hediye',0,0,g=>{el('rect',{x:-17,y:-28,width:34,height:28,rx:3,fill:'#ef4444'},g);el('rect',{x:-3,y:-28,width:6,height:28,fill:'#fde047'},g);el('path',{d:'M0 -28 q-12 -12 -14 0 M0 -28 q12 -12 14 0',stroke:'#fde047','stroke-width':4,fill:'none'},g)})},
+ kazak:()=>{prop('kazak',0,0,g=>{el('path',{d:'M-24 -34 L-10 -40 Q0 -34 10 -40 L24 -34 L30 -16 L20 -12 L18 0 L-18 0 L-20 -12 L-30 -16Z',fill:'#16a34a'},g);el('circle',{cx:0,cy:-18,r:7,fill:'#fde047'},g);el('circle',{cx:5,cy:-25,r:4,fill:'#fde047'},g);el('path',{d:'M8 -25 l5 1 -5 2',fill:'#f97316'},g)})},
+ tas:()=>{prop('tas',0,0,g=>{el('ellipse',{cx:0,cy:-6,rx:11,ry:7,fill:'#8b8f9c'},g)})}
+};
+function addChar(id,x,face_='smile'){const ch=makeChar(id);layer.chars.appendChild(ch.g);ch.x=x;place(ch);face(ch,face_);A[id]=ch;return ch}
+function setup(scene){A={};P={};bg(scene.bg);(scene.props||[]).forEach(p=>PROPS[p]());(scene.init||(()=>{}))(api0());}
+function api0(){return {A,P,setP,vis,face,pose,addChar}}
+function api(id){
+ const walk=async(ch,x,ms)=>{const x0=ch.x;ms=ms||Math.max(500,Math.abs(x-x0)*4);await tween(id,ms,(k,lin)=>{ch.x=x0+(x-x0)*k;ch.y=400-Math.abs(Math.sin(lin*Math.PI*Math.max(2,Math.abs(x-x0)/45)))*5;place(ch)});ch.y=400;place(ch)};
+ const moveP=async(p,x,y,ms=700)=>{const x0=p.x,y0=p.y;await tween(id,ms,k=>setP(p,x0+(x-x0)*k,y0+(y-y0)*k))};
+ const say=async(ch,text,ms)=>{chk(id);speak(text);const lines=wrap(text,26);const w=Math.max(...lines.map(l=>l.length))*8.6+28,h=lines.length*21+16;
+  let bx=Math.max(8,Math.min(792-w,ch.x-w/2));const by=Math.max(54,ch.y-150-h);
+  const g=el('g',{class:'bub fadein'},layer.fx);el('rect',{x:bx,y:by,width:w,height:h,rx:14},g);el('path',{d:`M${ch.x-8} ${by+h-1} L${ch.x} ${by+h+14} L${ch.x+8} ${by+h-1}`,fill:'#fff',stroke:'#1b1d33','stroke-width':2.5,'stroke-linejoin':'round'},g);el('rect',{x:ch.x-9,y:by+h-4,width:18,height:5,fill:'#fff'},g);
+  lines.forEach((l,i)=>{el('text',{x:bx+14,y:by+24+i*21},g).textContent=l});
+  try{await sleep(id,ms||Math.max(1700,text.length*72))}finally{g.remove()}};
+ const cap=async(text,ms=0)=>{chk(id);layer.cap.innerHTML='';speak(text);const lines=wrap(text,58);const h=lines.length*24+14;el('rect',{x:0,y:0,width:800,height:h},layer.cap);lines.forEach((l,i)=>{const t=el('text',{x:16,y:26+i*24},layer.cap);t.textContent=l});if(ms)await sleep(id,ms)};
+ return {A,P,walk,moveP,say,cap,face,pose,vis,setP,wait:ms=>sleep(id,ms),addChar};
+}
+async function play(){
+ const sc=scene();if(!sc)return;hush();runId++;const id=runId;playing=true;updCtrl();clearThought();
+ setup(sc);try{await sc.run(api(id));if(id===runId){playing=false;watched[key()]=true;updCtrl();if(step===0)nextStep()}}catch(e){if(e!==ABORT)console.error(e)}
+}
+function stop(){runId++;hush();playing=false;updCtrl()}
+function updCtrl(){$('play').textContent=watched[key()]?'↺ Tekrar izle':'▶ Sahneyi oynat';$('stop').disabled=!playing}
+
+/* düşünce balonu */
+let thoughtG=null;
+function clearThought(){if(thoughtG){thoughtG.remove();thoughtG=null}}
+function thought(spec){
+ if(playing)stop();
+ clearThought();
+ if(!layer.fx)return;
+ let ch=A[spec.who];if(!ch)ch=addChar(spec.who,spec.x||300);
+ if(spec.x!==undefined){ch.x=spec.x;place(ch)}
+ if(spec.face)face(ch,spec.face);
+ const g=el('g',{class:'th fadein'},layer.fx);thoughtG=g;
+ const lines=wrap(spec.text,spec.nest?16:24);
+ const maxL=Math.max(...lines.map(l=>l.length));
+ const w=spec.nest?Math.max(290,maxL*9+170):Math.max(200,maxL*8.4+60),h=spec.nest?Math.max(120,lines.length*20+92):lines.length*20+46;
+ const cx=Math.max(w/2+8,Math.min(792-w/2,ch.x+(ch.x<400?80:-80))),cy=Math.max(h/2+8,ch.y-170-h/2);
+ const side=cx>ch.x?1:-1;
+ el('circle',{class:'c',cx:ch.x+side*12,cy:ch.y-150,r:6},g);el('circle',{class:'c',cx:ch.x+side*22,cy:ch.y-164,r:9},g);
+ el('ellipse',{cx,cy,rx:w/2,ry:h/2},g);
+ if(spec.nest){
+  const o=CH[spec.nest];const hx=cx-w/2+62,hy=cy+12;
+  const hg=el('g',{transform:`translate(${hx},${hy+69*.62})`},g);drawHead(hg,o,.62);
+  const nm=el('text',{x:hx,y:hy+34},g);nm.setAttribute('style','font-size:12px;text-anchor:middle');nm.textContent=o.ad;
+  const top=el('text',{x:cx,y:cy-h/2+26},g);top.setAttribute('style','text-anchor:middle;font-size:14px');top.textContent=`${dat(CH[spec.who].ad)} göre ${o.ad} ne düşünüyor?`;
+  const ig=el('g',{class:'inner'},g);const icx=hx+40+(maxL*9+40)/2;const iry=lines.length*10+16;
+  el('ellipse',{cx:icx,cy:hy,rx:(maxL*9+40)/2,ry:iry},ig);
+  el('circle',{class:'c',cx:hx+26,cy:hy-6,r:3},ig);el('circle',{class:'c',cx:hx+33,cy:hy-12,r:4.5},ig);
+  lines.forEach((l,i)=>{const t=el('text',{x:icx,y:hy+5+(i-(lines.length-1)/2)*20},ig);t.setAttribute('style','text-anchor:middle');t.textContent=l});
+ }else{
+  lines.forEach((l,i)=>{const t=el('text',{x:cx,y:cy+6+(i-(lines.length-1)/2)*20},g);t.setAttribute('style','text-anchor:middle');t.textContent=l});
+ }
+ speak(spec.nest?`${dat(CH[spec.who].ad)} göre ${CH[spec.nest].ad}: ${spec.text}`:`${CH[spec.who].ad} düşünüyor: ${spec.text}`);
+}
+
+/* ---------- seviyeler ve sahneler ---------- */
+const LEVELS=[
+{ad:'1 · Kim Ne Biliyor?',renk:'var(--l1)',alt:'Birinci derece yanlış inanç',scenes:[
+ {ad:'Kayıp Telefon',bg:'oda',props:['masa','canta','cekmece','telefon'],
+  init:({addChar,P,setP})=>{addChar('zeynep',250);addChar('can',120);setP(P.telefon,282,330)},
+  run:async s=>{const {A,P}=s;
+   await s.cap('Zeynep ve Can odada.',1200);
+   await s.say(A.zeynep,'Telefonumu çantama koyuyorum. Birazdan gelirim!');
+   await s.moveP(P.telefon,359,312,600);s.vis(P.telefon,false);
+   await s.cap('Zeynep odadan çıktı.');await s.walk(A.zeynep,880);
+   await s.walk(A.can,330);s.setP(P.telefon,359,312);s.vis(P.telefon,true);
+   await s.say(A.can,'Telefon burada açıkta kalmasın, çekmeceye koyayım.');
+   await Promise.all([s.walk(A.can,520,900),s.moveP(P.telefon,590,300,900)]);
+   await s.moveP(P.drawer,0,12,350);
+   await s.moveP(P.telefon,610,308,400);s.vis(P.telefon,false);
+   await s.moveP(P.drawer,0,0,350);
+   await s.cap('Can telefonu çekmeceye koydu.',1200);
+   await s.walk(A.can,140);
+   await s.cap('Zeynep geri döndü. Telefonunu almak istiyor.');
+   await s.walk(A.zeynep,470);s.face(A.zeynep,'smile');await s.wait(500)},
+  q:[
+   {k:'kontrol',q:'Telefon şu an nerede?',o:['Çekmecede','Çantada'],c:0},
+   {k:'kontrol',q:'Zeynep telefonu ilk nereye koymuştu?',o:['Çantaya','Çekmeceye'],c:0},
+   {k:'zk',q:'Zeynep telefonunu bulmak için ilk nereye bakar?',o:['Çantaya','Çekmeceye'],c:0,why:'Can telefonu taşırken Zeynep odada değildi. Değiştiğini görmedi, o yüzden hâlâ çantada sanıyor.',bub:{who:'zeynep',text:'Telefonum çantada.'}},
+   {k:'acik',q:'Zeynep çantada telefonu bulamayınca ne hisseder? Can ne yapmalıydı?'},
+   {k:'gercek',q:'Birinin, senin bildiğin bir şeyi bilmediği ve buna göre davrandığı oldu mu? Anlat.'}]},
+ {ad:'Sürpriz Kutu',bg:'oda',props:['masa','kutu'],
+  init:({addChar})=>{addChar('bora',270)},
+  run:async s=>{const {A,P}=s;
+   await s.cap('Masada bir kurabiye kutusu var.',1300);
+   await s.say(A.bora,'Mmm, kurabiye kutusu! Bir tane alayım.');
+   await s.walk(A.bora,300,400);
+   await s.moveP(P.kapak,0,-40,500);s.vis(P.kalem,true);s.face(A.bora,'wow');
+   await s.say(A.bora,'Aaa! İçinde kurabiye yok, boya kalemleri var!');
+   s.vis(P.kalem,false);await s.moveP(P.kapak,0,0,500);s.face(A.bora,'smile');
+   await s.cap('Bora kutuyu kapattı. Kutu dışarıdan yine aynı görünüyor.',1500);
+   await s.cap('Elif içeri girdi. Kutunun içini hiç görmedi.');
+   await s.walk(A.elif,520);
+   await s.say(A.elif,'Merhaba Bora! Ne yapıyorsun?');await s.wait(300)},
+  q:[
+   {k:'kontrol',q:'Kutunun içinde gerçekte ne var?',o:['Boya kalemleri','Kurabiye'],c:0},
+   {k:'zk',q:'Elif kutuyu görünce içinde ne olduğunu düşünür?',o:['Kurabiye','Boya kalemleri'],c:0,why:'Elif kutunun içini görmedi. Kutunun üstünde kurabiye yazıyor ve resmi var.',bub:{who:'elif',text:'İçinde kurabiye var!'}},
+   {k:'zk',q:'Bora, kutuyu açmadan önce içinde ne olduğunu düşünüyordu?',o:['Kurabiye','Boya kalemleri'],c:0,why:'Bora da başta kutunun dışına bakmıştı. Şimdi bilse de, açmadan önce o da kurabiye sanıyordu.',bub:{who:'bora',text:'(Açmadan önce) İçinde kurabiye var!'}},
+   {k:'acik',q:'Elif kurabiye beklerken kutuyu açarsa ne hisseder? Bora ona ne söyleyebilir?'},
+   {k:'gercek',q:'Bir şeyin dışarıdan göründüğü gibi çıkmadığı oldu mu? Başkaları ne sanmıştı?'}]}
+]},
+{ad:'2 · Kafasındaki Kafa',renk:'var(--l2)',alt:'İkinci derece inanç',scenes:[
+ {ad:'Maç Nerede?',bg:'park',props:[],
+  init:({addChar})=>{addChar('ali',260);addChar('deniz',400)},
+  run:async s=>{const {A}=s;
+   await s.say(A.deniz,'Maç saat üçte burada, parkta değil mi?');
+   await s.say(A.ali,'Evet, parkta!');
+   await s.say(A.deniz,'Ben eve gidiyorum, üçte gelirim.');
+   await s.walk(A.deniz,880);
+   await s.walk(A.hoca,150);
+   await s.say(A.hoca,'Ali, yağmur yağacak. Maçı spor salonuna taşıdık!');
+   await s.say(A.ali,'Tamam hocam, salona gelirim.');
+   await s.cap('Ali eve gitti.');await s.walk(A.ali,-120);
+   await s.cap('Bu sırada antrenör yolda Deniz’le karşılaştı.');
+   await Promise.all([s.walk(A.hoca,380),s.walk(A.deniz,540)]);
+   await s.say(A.hoca,'Deniz, maç spor salonunda!');
+   await s.say(A.deniz,'Tamam, teşekkürler hocam!');
+   await s.cap('Ali bu konuşmayı görmedi ve duymadı.',1400)},
+  q:[
+   {k:'kontrol',q:'Maç şimdi nerede oynanacak?',o:['Spor salonunda','Parkta'],c:0},
+   {k:'kontrol',q:'Ali, antrenörün Deniz’le konuştuğunu gördü mü?',o:['Hayır, görmedi','Evet, gördü'],c:0},
+   {k:'zk',q:'Ali’ye göre Deniz, maçın nerede olduğunu düşünüyor?',o:['Parkta','Spor salonunda'],c:0,why:'Ali, Deniz’in yeni haberi aldığını bilmiyor. Ali’nin kafasında Deniz hâlâ “parkta” diye düşünüyor.',bub:{who:'ali',x:250,nest:'deniz',text:'Maç parkta.'}},
+   {k:'zk',q:'Deniz gerçekte maçın nerede olduğunu düşünüyor?',o:['Spor salonunda','Parkta'],c:0,why:'Antrenör Deniz’e de söyledi. Yani Ali’nin düşündüğü ile Deniz’in bildiği farklı.',bub:{who:'deniz',x:540,text:'Maç spor salonunda.'}},
+   {k:'acik',q:'Ali, Deniz’in parka gideceğini sanırsa ne yapabilir? Ne olurdu?'},
+   {k:'gercek',q:'Birinin bir şeyi bilip bilmediğinden emin olamadığın oldu mu? Ne yaptın?'}]},
+ {ad:'Doğum Günü Sürprizi',bg:'oda',props:['masa','hediye'],
+  init:({addChar,P,setP})=>{addChar('mert',260);addChar('selin',500);setP(P.hediye,292,345)},
+  run:async s=>{const {A,P}=s;
+   await s.say(A.selin,'Ece’nin doğum günü için hediyeyi masanın altına saklayalım!');
+   await s.say(A.mert,'Tamam. Ece hiçbir şey bilmeyecek.');
+   await s.moveP(P.hediye,385,388,900);
+   await s.cap('Ece kapıdan gizlice baktı. Mert ve Selin onu fark etmedi.');
+   await s.walk(A.ece,760,700);s.face(A.ece,'wow');
+   await s.say(A.ece,'(fısıltıyla) Bir hediye mi o?');
+   await s.walk(A.ece,880,600);
+   await s.say(A.selin,'Harika, sürpriz hazır!');
+   await s.say(A.mert,'Ece çok şaşıracak!');await s.wait(300)},
+  q:[
+   {k:'kontrol',q:'Ece hediyeyi gördü mü?',o:['Evet, gördü','Hayır, görmedi'],c:0},
+   {k:'kontrol',q:'Mert ve Selin, Ece’nin kapıdan baktığını gördü mü?',o:['Hayır, görmedi','Evet, gördü'],c:0},
+   {k:'zk',q:'Mert, Ece’nin sürprizi bildiğini düşünüyor mu?',o:['Hayır, bilmediğini düşünüyor','Evet, bildiğini düşünüyor'],c:0,why:'Mert, Ece’nin kapıdan baktığını görmedi. Bu yüzden onun kafasında Ece hâlâ hiçbir şey bilmiyor.',bub:{who:'mert',x:260,nest:'ece',text:'Hediyeden haberim yok.'}},
+   {k:'acik',q:'Doğum gününde Ece hediyeyi görünce şaşırmış gibi yaparsa, bunu neden yapar?'},
+   {k:'gercek',q:'Sen de bir şeyi bildiğin hâlde bilmiyormuş gibi yaptığın oldu mu? Neden?'}]}
+]},
+{ad:'3 · Gizli Duygu',renk:'var(--l3)',alt:'Gösterilen ve gerçek duygu',scenes:[
+ {ad:'Kazak Hediyesi',bg:'oda',props:['kazak'],
+  init:({addChar,P,setP})=>{addChar('burak',280);addChar('teyze',470);setP(P.kazak,455,345)},
+  run:async s=>{const {A,P}=s;
+   await s.say(A.teyze,'Burak, bu sana! Kendi ellerimle ördüm.');
+   await s.moveP(P.kazak,300,345,800);
+   await s.cap('Burak kazağı açtı ve baktı.');
+   s.face(A.burak,'frown');await s.wait(1600);
+   s.face(A.burak,'smile');
+   await s.say(A.burak,'Teşekkür ederim teyzeciğim, çok güzel!');
+   await s.say(A.teyze,'Beğenmene çok sevindim!');await s.wait(300)},
+  q:[
+   {k:'kontrol',q:'Burak teyzesine ne dedi?',o:['“Çok güzel” dedi','“Beğenmedim” dedi'],c:0},
+   {k:'zk',q:'Burak kazağı gerçekten beğendi mi?',o:['Pek beğenmedi','Çok beğendi'],c:0,why:'Kazağı ilk açtığında yüzü bir an düştü. Sonra teyzesi üzülmesin diye gülümsedi.',bub:{who:'burak',x:280,face:'frown',text:'Pek bana göre değil ama teyzem üzülmesin.'}},
+   {k:'zk',q:'Teyze, Burak’ın kazağı beğendiğini düşünüyor mu?',o:['Evet, beğendiğini düşünüyor','Hayır, beğenmediğini düşünüyor'],c:0,why:'Burak gerçek duygusunu sakladı. Teyze sadece gülümsemesini ve “çok güzel” demesini gördü.',bub:{who:'teyze',x:470,text:'Kazağı çok beğendi!'}},
+   {k:'acik',q:'Burak neden gerçek duygusunu göstermedi? Bu iyi bir seçim miydi? İki tarafı da düşünün.'},
+   {k:'gercek',q:'Sen de hissettiğinden farklı görünmeye çalıştığın oldu mu?'}]},
+ {ad:'Önemli Değil',bg:'park',props:['tas'],
+  init:({addChar,P,setP})=>{addChar('ela',400,'sad');setP(P.tas,440,400)},
+  run:async s=>{const {A,P}=s;
+   s.pose(A.ela,'down');
+   await s.cap('Ela’nın takımı maçı kaybetti.',1600);
+   await s.walk(A.yusuf,240);
+   await s.say(A.yusuf,'Ela, iyi misin?');
+   await s.say(A.ela,'Yok bir şey… önemli değil.');
+   await s.cap('Ela yerdeki taşa tekme attı.');
+   await s.moveP(P.tas,640,400,700);
+   s.face(A.yusuf,'neutral');await s.say(A.yusuf,'Hmm…',1300)},
+  q:[
+   {k:'kontrol',q:'Ela, Yusuf’a ne dedi?',o:['“Önemli değil” dedi','“Çok üzgünüm” dedi'],c:0},
+   {k:'zk',q:'Ela gerçekten iyi mi?',o:['Hayır, üzgün','Evet, iyi'],c:0,why:'Başı önde, yüzü asık ve taşa tekme attı. Sözleri “iyiyim” diyor ama bedeni “üzgünüm” diyor.',bub:{who:'ela',x:400,face:'sad',text:'Çok üzüldüm ama kimse bilmesin.'}},
+   {k:'acik',q:'Yusuf şimdi ne yapabilir? Üç farklı yol söyleyin.'},
+   {k:'gercek',q:'“İyiyim” dediğin hâlde aslında iyi olmadığın bir an oldu mu? Biri fark etti mi?'}]}
+]}
+];
+/* sahnelerde sonradan giren karakterleri hazırla */
+LEVELS[0].scenes[1].init=({addChar})=>{addChar('bora',270);addChar('elif',880)};
+LEVELS[1].scenes[0].init=({addChar})=>{addChar('ali',260);addChar('deniz',400);addChar('hoca',-120)};
+LEVELS[1].scenes[1].init=({addChar,P,setP})=>{addChar('mert',260);addChar('selin',500);addChar('ece',880);setP(P.hediye,292,345)};
+LEVELS[2].scenes[1].init=({addChar,P,setP,pose})=>{const e=addChar('ela',400,'sad');pose(e,'down');addChar('yusuf',-120);setP(P.tas,440,400)};
+
+/* ---------- durum ---------- */
+let lv=0,sc=0,step=0,students=[],who=0,stars=0,watched={},log=[],picked=null,phase='ask',liveIdx=0;
+const KIND={kontrol:['k-kontrol','Kontrol sorusu'],zk:['k-zk','Zihin okuma sorusu'],acik:['k-acik','Grupça konuşun'],gercek:['k-gercek','Gerçek hayat']};
+const key=()=>lv+'-'+sc;
+const scene=()=>lv<LEVELS.length?LEVELS[lv].scenes[sc]:null;
+function name(){return students.length?students[who%students.length]:'Cevaplayan'}
+function rec(k,ok,extra){log.push({ogr:name(),lv:LEVELS[lv].ad,sahne:scene().ad,tur:k,ok,...extra})}
+
+function tabs(){
+ $('tabs').innerHTML=LEVELS.map((L,i)=>L.scenes.map((S,j)=>`<button data-l="${i}" data-s="${j}" class="${i===lv&&j===sc?'on':''}" style="${i===lv&&j===sc?`background:${L.renk}`:''}">${i+1}.${j+1} ${esc(S.ad)}</button>`).join('')).join('')+`<button data-live="1" class="${lv===LEVELS.length?'on':''}" style="${lv===LEVELS.length?'background:var(--live)':''}">Canlı tur: Kim Ne Biliyor?</button>`;
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{stop();if(b.dataset.live){lv=LEVELS.length;sc=0}else{lv=+b.dataset.l;sc=+b.dataset.s}go()});
+}
+function go(){step=0;phase='ask';picked=null;clearThought();tabs();
+ if(lv===LEVELS.length){$('main').querySelector('.stagebox').style.display='none';$('main').style.gridTemplateColumns='1fr';live();return}
+ $('main').querySelector('.stagebox').style.display='';$('main').style.gridTemplateColumns='';
+ const s=scene();setup(s);if(s.bg==='oda'||s.bg==='park'){} updCtrl();panel()}
+function nextStep(){step++;phase='ask';picked=null;clearThought();panel()}
+function panel(){
+ const L=LEVELS[lv],s=scene(),qs=s.q;
+ $('stars').textContent=`⭐ Akıl yıldızı: ${stars}`;
+ const whoHTML=students.length?`<div class="who">Cevaplayan: ${students.map((n,i)=>`<button data-w="${i}" class="${i===who%students.length?'on':''}">${esc(n)}</button>`).join('')}</div>`:'';
+ const prog=`<div class="prog">${[0,...qs.map((_,i)=>i+1)].map(i=>`<i class="${i<step?'done':i===step?'now':''}"></i>`).join('')}</div>`;
+ let body='';
+ if(step===0){
+  body=`<span class="kind k-gercek">Önce izle</span><p class="q">Sahneyi dikkatle izleyin.</p><p class="note">Kim neyi gördü, kim neyi görmedi? Sahne bitince sorular başlayacak. Gerekirse sahneyi tekrar izleyebilirsiniz.</p><div class="next"><button id="watchBtn">▶ Sahneyi oynat</button></div>`;
+ }else if(step>qs.length){
+  body=`<span class="kind k-gercek">Sahne bitti</span><p class="q">Harika! “${esc(s.ad)}” tamamlandı.</p><p class="note">Bir sonraki sahneye geçebilir ya da bu sahneyi başka bir öğrenciyle tekrar oynayabilirsiniz.</p><div class="row"><button class="ghost" id="againBtn" style="color:var(--ink)">Bu sahneyi tekrar oyna</button><button id="nextScene">${nextLabel()}</button></div>`;
+ }else{
+  const q=qs[step-1],[cls,kl]=KIND[q.k];
+  body=`<span class="kind ${cls}">${kl}</span><p class="q">${esc(q.q)}</p>`;
+  if(q.o){
+   if(!q._ord)q._ord=shuffle(q.o.map((t,i)=>i));
+   body+=`<div class="opts">${q._ord.map(i=>`<button data-o="${i}" class="${cls2(q,i)}">${esc(q.o[i])}</button>`).join('')}</div>`;
+   if(q.k==='kontrol'&&phase==='done'){const ok=picked===q.c;body+=`<div class="box ${ok?'ok':'no'}">${ok?'Doğru! Sahneyi iyi takip etti.':'Bu bir dikkat ya da hatırlama sorusu. Sahneyi birlikte tekrar izleyelim.'}</div>`+(ok?'':`<div class="row"><button class="ghost small" id="replayBtn" style="color:var(--ink)">↺ Sahneyi tekrar izle</button></div>`)+`<div class="next"><button id="cont">Devam →</button></div>`}
+   if(q.k==='zk'&&phase==='why'){body+=`<div class="box why">🤔 <b>Neden?</b> ${esc(name())} cevabının nedenini söylesin. Puan seçime değil, gerekçeye veriliyor.</div><div class="row"><button class="btn-ok" id="wOk">Gerekçe yerinde ⭐</button><button class="btn-mid" id="wMid">Kısmen</button><button class="btn-mid" id="wNo">Gerekçe yok / yanlış</button></div>`}
+   if(q.k==='zk'&&phase==='done'){body+=`<div class="box ok"><b>Doğru cevap: ${esc(q.o[q.c])}.</b> ${esc(q.why)}</div><p class="note">Sahnede düşünce balonu açıldı.</p><div class="next"><button id="cont">Devam →</button></div>`}
+  }else{
+   body+=`<p class="note">${q.k==='acik'?'Herkes fikrini söylesin. Tek doğru cevap yok; farklı fikirler önemli.':'Gönüllü olan anlatsın, diğerleri bir takip sorusu sorsun.'}</p><div class="next"><button id="cont">Konuştuk, devam →</button></div>`;
+  }
+ }
+ $('panel').innerHTML=`<div class="head" style="background:${L.renk}"><b>${esc(s.ad)}</b><span>${esc(L.alt)}</span></div><div class="body">${whoHTML}${prog}${body}</div>`;
+ const P_=$('panel');
+ P_.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{who=+b.dataset.w;panel()});
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on('watchBtn',play);on('replayBtn',play);
+ on('cont',nextStep);
+ on('againBtn',()=>{stop();go()});
+ on('nextScene',()=>{stop();if(students.length)who++;advance()});
+ P_.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  const q=qs[step-1];if(phase!=='ask')return;picked=+b.dataset.o;
+  if(q.k==='kontrol'){phase='done';rec('kontrol',picked===q.c)}else phase='why';panel()});
+ const judge=g=>{const q=qs[step-1];rec('zk',picked===q.c,{gerekce:g});if(g==='yerinde'){stars++}phase='done';panel();if(q.bub)thought(q.bub)};
+ on('wOk',()=>judge('yerinde'));on('wMid',()=>judge('kısmen'));on('wNo',()=>judge('yok'));
+}
+function cls2(q,i){if(phase==='ask')return'';if(q.k==='kontrol'||phase==='done'){if(i===q.c)return'right';if(i===picked)return'wrong';return''}return i===picked?'pick':''}
+function nextLabel(){if(sc<LEVELS[lv].scenes.length-1)return'Sonraki sahne →';if(lv<LEVELS.length-1)return'Sonraki seviye →';return'Canlı tura geç →'}
+function advance(){if(sc<LEVELS[lv].scenes.length-1)sc++;else{lv++;sc=0}LEVELS.forEach(L=>L.scenes.forEach(S=>S.q.forEach(q=>delete q._ord)));go()}
+
+/* ---------- canlı tur ---------- */
+const SECRETS=['Bugünkü son etkinlik bir oyun olacak.','Öğretmenin masasında mavi bir kupa var.','Gelecek hafta ödev yok.','Bir sonraki sahnede bir kedi var.','Öğretmen birazdan bir soru soracak ve cevabı “7”.','Gruptan birinin doğum günü yaklaşıyor.'];
+function live(){
+ const ns=students.length>=3?shuffle(students):['Öğrenci A','Öğrenci B','Öğrenci C'];
+ const [a,b,c]=ns;const sec=SECRETS[liveIdx%SECRETS.length];
+ $('stars').textContent=`⭐ Akıl yıldızı: ${stars}`;
+ $('panel').innerHTML=`<div class="head" style="background:var(--live)"><b>Canlı tur: Kim Ne Biliyor?</b><span>Zoom’da gizli bilgi</span></div><div class="body">
+ <ol class="steps"><li>Öğrencilerin ekranı görmemesi için ekran paylaşımını bu sırada <b>durdurun</b>.</li><li>Zoom sohbetinden yalnızca <b>${esc(dat(a))}</b> özel mesajla şu gizli bilgiyi gönderin:</li></ol>
+ <div class="secret">🤫 ${esc(sec)}</div>
+ <ol class="steps" start="3"><li>Ekranı tekrar paylaşın ve gruba sırayla şunları sorun. Her cevapta “Neden?” diye sorun:</li></ol>
+ <div class="box">1. <b>${esc(a)}</b> bir gizli bilgiyi biliyor mu? Nereden anladınız?</div>
+ <div class="box">2. <b>${esc(b)}</b>, ${esc(gen(a))} bir şey bildiğini biliyor mu?</div>
+ <div class="box">3. ${esc(a)}, <b>${esc(gen(c))}</b> bu bilgiyi bildiğini düşünüyor mu?</div>
+ <div class="box">4. ${esc(a)} nasıl davranırsa onun bir şey bildiğini anlarız?</div>
+ <div class="box">5. ${esc(a)}, ipucu vererek bilgiyi arkadaşlarına buldursun. Kim ilk tahmin etti? ${esc(a)} onun anladığını nereden fark etti?</div>
+ <p class="note">Bu turda gerçek bir “bilmek–bilmemek” durumu yaşanır. Böylece sahnelerde öğrenilenler canlı etkileşime aktarılır.</p>
+ <div class="row"><button class="btn-ok" id="lOk">İyi akıl yürütme ⭐</button><button id="lNew">Yeni gizli bilgi →</button></div></div>`;
+ $('lOk').onclick=()=>{stars++;$('stars').textContent=`⭐ Akıl yıldızı: ${stars}`};
+ $('lNew').onclick=()=>{liveIdx++;live()};
+}
+
+/* ---------- öğrenciler ve rapor ---------- */
+function modal(html){$('modal').innerHTML=html;$('ov').classList.add('on')}
+function closeM(){$('ov').classList.remove('on')}
+function studentsDlg(first){
+ modal(`<div class="head">${first?'Hoş geldiniz!':'Öğrenciler'}</div><div class="body">
+ <p style="margin:0">Bu oyunda kısa sahneler izliyorsunuz ve karakterlerin <b>aklından ne geçtiğini</b> buluyorsunuz. Her sahnede önce kontrol soruları, sonra zihin okuma soruları gelir. Zihin okuma sorularında <b>puan seçime değil, “Neden?” sorusunun cevabına</b> verilir.</p>
+ <p class="note">Öğrenci adlarını yazarsanız sorular sırayla onlara yöneltilir ve gözlem özeti öğrenci bazında tutulur. İsterseniz boş bırakabilirsiniz.</p>
+ <div class="names">${[0,1,2,3,4,5].map(i=>`<input type="text" maxlength="14" placeholder="Öğrenci ${i+1}" value="${esc(students[i]||'')}">`).join('')}</div>
+ <div class="next"><button id="saveS">${first?'Başlayalım':'Kaydet'}</button></div></div>`);
+ $('saveS').onclick=()=>{students=[...$('modal').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);who=0;closeM();go()};
+}
+function report(){
+ const by={};log.forEach(r=>{const o=by[r.ogr]||(by[r.ogr]={k:0,kt:0,z:0,zt:0,g:0});if(r.tur==='kontrol'){o.kt++;if(r.ok)o.k++}else{o.zt++;if(r.ok)o.z++;if(r.gerekce==='yerinde')o.g++}});
+ const rows=Object.entries(by);
+ const txt=['Öğrenci\tKontrol doğru\tZihin okuma doğru\tGerekçe yerinde'].concat(rows.map(([n,o])=>`${n}\t${o.k}/${o.kt}\t${o.z}/${o.zt}\t${o.g}/${o.zt}`)).join('\n')+'\n\nAyrıntı:\n'+log.map(r=>`${r.ogr} | ${r.lv} | ${r.sahne} | ${r.tur==='kontrol'?'Kontrol':'Zihin okuma'} | ${r.ok?'doğru':'yanlış'}${r.gerekce?' | gerekçe: '+r.gerekce:''}`).join('\n');
+ modal(`<div class="head">Gözlem özeti</div><div class="body">
+ ${rows.length?`<table><tr><th>Öğrenci</th><th>Kontrol doğru</th><th>Zihin okuma doğru</th><th>Gerekçe yerinde</th></tr>${rows.map(([n,o])=>`<tr><td><b>${esc(n)}</b></td><td>${o.k}/${o.kt}</td><td>${o.z}/${o.zt}</td><td>${o.g}/${o.zt}</td></tr>`).join('')}</table>
+ <p class="note">Kontrol sorusu yanlış, zihin okuma sorusu da yanlışsa sorun büyük olasılıkla dikkat ya da bellek kaynaklıdır. Kontrol doğru ama zihin okuma yanlışsa bu, zihin kuramı güçlüğüne işaret eder. Doğru seçip gerekçe veremeyen öğrenci tahminle cevaplamış olabilir.</p>`:'<p>Henüz kayıt yok. Soruları cevapladıkça burada öğrenci bazında özet oluşur.</p>'}
+ <div class="row" style="justify-content:flex-end"><button class="ghost" id="cp" style="color:var(--ink)">Metin olarak kopyala</button><button id="cl">Kapat</button></div></div>`);
+ $('cl').onclick=closeM;
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cp').textContent='Kopyalandı ✓'}catch(e){$('cp').textContent='Kopyalanamadı'}};
+}
+$('btnStudents').onclick=()=>studentsDlg(false);
+$('btnReport').onclick=report;
+$('play').onclick=play;$('stop').onclick=stop;
+$('tts').onchange=()=>{if(!$('tts').checked)hush()};
+tabs();go();studentsDlg(true);
+}
+</script>
+</body>
+</html>
