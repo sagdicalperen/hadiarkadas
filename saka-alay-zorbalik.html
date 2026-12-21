@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şaka mı, Alay mı, Zorbalık mı? · Hadi</title>
+<meta name="claude:search" content="Bir sosyal beceri oyunu: ekranda okul ve arkadaşlık hayatından kısa bir olay çıkar, oyuncular bunun dostça şaka mı, alay mı, yoksa zorbalık mı olduğunu işaretler. Ardından dört dedektif ipucu (birlikte gülüyorlar mı, karşıdaki üzülüyor mu, tekrar ediyor mu, güç dengesi var mı) ve ne yapılabileceği gösterilir. Şaka ile zorbalığı ayırt etme oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#202a52;--panel:#2c3769;--ink:#fff8ec;--soft:#c3cbee;--acc:#ffcc29;--sk:#3fcf8e;--al:#ff9a3d;--zo:#ff4b5c;--card:#fff8ec;--cardink:#1f2547}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0%,#33408a,var(--bg) 60%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.story,.verdict{font-family:"Baloo 2",system-ui,sans-serif}
+button{font:800 19px "Baloo 2",system-ui,sans-serif;border:0;border-radius:16px;padding:10px 22px;min-height:50px;cursor:pointer;color:var(--cardink);background:var(--acc);box-shadow:0 5px 0 #b88a00}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#3b4785;color:var(--ink);box-shadow:0 5px 0 #222a57}
+[hidden]{display:none!important}
+main{max-width:1000px;margin:0 auto;padding:16px 18px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+nav.topbar{display:flex;justify-content:space-between;padding:0 0 14px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--acc);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+</style>
+<nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+<style>
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:clamp(30px,5.5vw,48px);line-height:1.05;color:var(--acc)}
+#score{color:var(--soft);font-weight:800}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:18px}
+.legend div{border-radius:14px;padding:8px 14px;font-size:15px;background:var(--panel);border-left:8px solid}
+.legend b{display:block;font-size:17px}
+</style>
+<header>
+  <h1>Şaka mı, Alay mı, Zorbalık mı?</h1>
+  <span id="score"></span>
+</header>
+<div class="legend">
+  <div style="border-color:var(--sk)"><b>Dostça şaka</b>Herkes birlikte gülüyor, kimse üzülmüyor.</div>
+  <div style="border-color:var(--al)"><b>Alay / dalga geçme</b>Biri gülüyor, karşıdaki üzülüyor ya da utanıyor.</div>
+  <div style="border-color:var(--zo)"><b>Zorbalık</b>Tekrar ediyor, birini hedef alıyor, onu incitiyor.</div>
+</div>
+
+<style>
+.card{background:var(--card);color:var(--cardink);border-radius:24px;padding:22px 26px 24px;box-shadow:0 10px 0 #c9bfa8,0 18px 40px #0006;position:relative}
+.card small{font-weight:800;color:#7d7259;font-size:14px}
+.tag{display:inline-block;margin-left:8px;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:#4b5bd6;color:#fff;vertical-align:2px}
+.tag.pair{background:#9a5bd6}
+.story{font-size:clamp(22px,3.6vw,31px);line-height:1.25;font-weight:800;margin:6px 0 0}
+.new{animation:deal .4s ease-out}
+@keyframes deal{from{transform:translateY(22px) rotate(-2deg);opacity:0}}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0 6px}
+.choices button{min-height:72px;font-size:22px;color:#fff;line-height:1.1}
+.choices .sk{background:var(--sk);box-shadow:0 5px 0 #23935f;color:#0d2e20}
+.choices .al{background:var(--al);box-shadow:0 5px 0 #b8631c;color:#3a1e04}
+.choices .zo{background:var(--zo);box-shadow:0 5px 0 #a92635}
+.choices button.dim{opacity:.35}
+.choices button.pick{outline:4px solid #fff;outline-offset:3px}
+.choices button:disabled{cursor:default}
+</style>
+<section>
+  <div id="card" class="card">
+    <small>Olay</small><span id="tag"></span>
+    <p id="story" class="story">“Yeni olay”a basarak başlayın. Olayı birlikte okuyun ve ne olduğuna karar verin!</p>
+  </div>
+  <div class="choices" id="choices">
+    <button class="sk" data-c="s">Dostça şaka</button>
+    <button class="al" data-c="a">Alay / dalga geçme</button>
+    <button class="zo" data-c="z">Zorbalık</button>
+  </div>
+</section>
+
+<style>
+.reveal{background:var(--panel);border-radius:22px;padding:18px 22px;margin-top:16px}
+.verdict{font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.1;margin:0 0 4px}
+.why{margin:0 0 14px;font-size:18px}
+.reveal h2{font-size:20px;margin:0 0 8px;color:var(--acc)}
+.clues{display:grid;gap:8px;margin-bottom:16px}
+.clue{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#24305e;border-radius:12px;padding:8px 12px;opacity:0;transform:translateX(-10px);transition:.35s}
+.clue.show{opacity:1;transform:none}
+.yn{font-weight:800;border-radius:99px;padding:2px 14px;font-size:15px}
+.yn.y{background:var(--zo);color:#fff}.yn.n{background:var(--sk);color:#0d2e20}
+.yn.y.good{background:var(--sk);color:#0d2e20}.yn.n.bad{background:var(--zo);color:#fff}
+.todo{background:var(--card);color:var(--cardink);border-radius:16px;padding:12px 16px;font-weight:800;font-size:18px}
+.todo span{display:block;font-size:14px;color:#7d7259}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+</style>
+<section id="reveal" class="reveal" hidden>
+  <p id="verdict" class="verdict"></p>
+  <p id="why" class="why"></p>
+  <h2>Dedektif ipuçları</h2>
+  <div id="clues" class="clues"></div>
+  <div class="todo"><span>Ne yapabilirsin?</span><div id="todo"></div></div>
+</section>
+
+<div class="btns">
+  <button id="next">Yeni olay</button>
+  <button id="restart" class="ghost">Baştan başla</button>
+</div>
+</main>
+
+<script>
+{
+// [olay, doğru (s/a/z), [birlikte gülüyor, karşıdaki üzülüyor, tekrar ediyor, güç dengesizliği], neden, ne yapabilirsin, etiket, eş]
+const D=[
+["Emre ile en yakın arkadaşı Can buluşuyor. Can, Emre'nin yeni saç kesimini görünce gülerek “Kafana tencere mi geçirdin?” diyor. Emre de gülüp “Seninki daha kötü!” diyor, ikisi kahkaha atıyor.","s",[1,0,0,0],"İki yakın arkadaş birlikte gülüyor ve Emre hiç üzülmüyor. Karşılıklı, eğlenceli bir şaka.","Şakaya şakayla karşılık verebilirsin. İkiniz de eğleniyorsanız sorun yok.","Eşli kart","p1"],
+["Sınıfta herkesin önünde biri Mert'in yeni saç kesimine bakıp “Kafana tencere mi geçirdin?” diye bağırıyor. Herkes gülüyor, Mert kızarıp başını öne eğiyor.","a",[0,1,0,1],"Söz bir önceki kartla aynı ama bu sefer Mert üzülüyor ve gülenler sadece diğerleri. Kimin, nerede söylediği her şeyi değiştirir.","Mert sen olsan: “Bu hoşuma gitmedi” diyebilirsin. Mert'in arkadaşıysan yanında durabilirsin.","Eşli kart","p1"],
+["Her gün teneffüste aynı üç kişi Ali'nin çantasını alıp saklıyor. Ali istedikçe gülüp kaçıyorlar.","z",[0,1,1,1],"Her gün tekrar ediyor, üç kişi bir kişiye karşı ve Ali üzülüyor. Bu zorbalıktır.","Bir öğretmene ya da ailene mutlaka söyle. Zorbalık tek başına çözülmesi gereken bir şey değil."],
+["Arkadaşın Burak maçta topu kaçırdı. Sen “Bugün top seni sevmiyor galiba!” diyorsun. Burak gülüp “Bir dahaki sefere göreceksin!” diyor.","s",[1,0,0,0],"Burak da gülüyor ve kendisi de şakaya katılıyor. Dostça bir takılma.","Karşıdaki de gülüyorsa devam edebilirsin. Yüzünü kontrol etmeyi unutma!"],
+["Derste Zeynep yanlış cevap verdi. Arkasında oturan iki kişi fısıldaşıp güldü ve onun sesini taklit etti.","a",[0,1,0,1],"Zeynep'in hatasıyla dalga geçiyorlar ve iki kişi bir kişiye gülüyor. Zeynep utanıyor.","Zeynep'e “Önemli değil, herkes yanlış yapar” diyebilirsin. Sana yapılırsa “Bunu yapmayın” de."],
+["Bir grup, sınıfın mesajlaşma grubunda Deniz'in fotoğrafını komik yazılarla paylaşıyor. Her hafta yeni bir tane ekliyorlar.","z",[0,1,1,1],"Her hafta tekrar ediyor, bir grup tek bir kişiyi hedef alıyor ve herkes görüyor. İnternette de zorbalık olur.","Cevap verme, ekran görüntüsü al ve bir büyüğe göster."],
+["Sen arkadaşın Efe'nin konuşmasını taklit edip “Şaka yaptım!” dedin. Herkes güldü ama Efe sessizleşti ve yanınızdan gitti.","a",[0,1,0,0],"Sen şaka sandın ama Efe üzüldü. Bir şey ancak karşıdaki de komik bulursa şakadır.","Efe'nin yanına git ve “Seni üzdüysem özür dilerim” de.","Şaka yaptım ama…"],
+["Sabah saçın dağınık uyandın. Kardeşin “Günaydın aslan!” diyor. İkiniz de gülüyorsunuz.","s",[1,0,0,0],"Kimse üzülmüyor, aile içinde sevgiyle yapılan bir takılma.","Sen de ona komik bir “günaydın” diyebilirsin."],
+["Okulda birkaç kişi Selin'e her gün “Bizimle oturamazsın” deyip onu masalarından uzaklaştırıyor.","z",[0,1,1,1],"Selin'i her gün bilerek dışlıyorlar. Kimseye vurulmasa da bu bir zorbalık türü.","Selin'i kendi masana davet edebilir, olanları bir öğretmene anlatabilirsin."],
+["Yeni gözlüklerinle okula geldin. Koridorda biri “Dört göz geldi!” diye bağırdı, arkadaşları güldü.","a",[0,1,0,1],"Görünüşünle dalga geçiliyor ve bir grup gülüyor. Sen utanıyorsun.","Sakin bir sesle “Gözlüğümü seviyorum” deyip yoluna devam edebilirsin. Tekrar ederse bir büyüğe söyle.","Eşli kart","p2"],
+["Yeni gözlüklerini en yakın arkadaşın Kerem görüyor ve gülümseyerek “Profesör gelmiş!” diyor. Sen de gülüp “Evet, derse başlıyorum!” diyorsun.","s",[1,0,0,0],"Bu sefer gözlükle ilgili sözü yakın arkadaşın söylüyor ve ikiniz de eğleniyorsunuz.","Hoşuna gidiyorsa sen de şakaya katılabilirsin. Gitmiyorsa arkadaşına söyleyebilirsin.","Eşli kart","p2"],
+["Arkadaşın Ece'ye “Ne kadar yavaş yürüyorsun, kaplumbağa!” dedin. Ece “Yeter ama, her gün söylüyorsun” dedi.","a",[0,1,1,0],"Ece rahatsız olduğunu açıkça söyledi ve sen bunu sık sık söylüyorsun. Devam edersen zorbalığa dönüşür.","Biri “yeter” dediyse hemen dur ve özür dile.","Şaka yaptım ama…"],
+["Daha büyük sınıflardan biri her sabah okul kapısında Can'dan para istiyor. Vermezse onu itiyor.","z",[0,1,1,1],"Daha güçlü biri her gün Can'ı korkutuyor ve ona zarar veriyor.","Hemen bir öğretmene ve ailene söyle. Bunu gizlemek zorunda değilsin."],
+["Doğum gününde arkadaşın pastadan biraz yüzüne sürdü. Sen kahkaha atıp ona da sürdün. Hepiniz gülüyorsunuz.","s",[1,0,0,0],"Herkes eğleniyor ve karşılıklı. Ama dikkat: bunu herkes sevmez!","Bir arkadaşın sevmediğini söylerse ona yapmazsın."],
+["Çok sevdiğin bir çizgi filmi anlatıyorsun. Bir arkadaşın “Bebek misin, hâlâ bunu mu izliyorsun?” deyip güldü.","a",[0,1,0,0],"Sevdiğin şeyle dalga geçti ve sen kırıldın.","“Ben seviyorum, sen ne izliyorsun?” diyerek sohbeti sürdürebilirsin."],
+["Oyun oynarken arkadaşlar her seferinde aynı çocuğu “Sen beceriksizsin” diyerek oyuna almıyor ve ona lakap takıyorlar.","z",[0,1,1,1],"Her seferinde tekrar ediyor, bir grup tek bir çocuğu dışlıyor ve ona lakap takıyor.","O çocuğu oyuna sen davet edebilirsin. Devam ederse bir büyüğe söyle."],
+["Öğretmen sınıfa girerken kapıya takılıyor ve gülerek “Bugün kapıyla aram iyi değil!” diyor. Herkes gülüyor, öğretmen de.","s",[1,0,0,0],"Öğretmen kendi haline gülüyor ve herkes birlikte gülüyor. Kimse üzülmüyor.","Sen de gülebilirsin, çünkü öğretmen de gülüyor."],
+["Arkadaşın Ayşe yere düştü. Sen gülmeye başladın ama Ayşe ağlıyor.","a",[0,1,0,0],"Birinin canı yandığında gülmek onu daha çok üzer, şaka değildir.","Gülmeyi bırak, “İyi misin?” diye sor ve yardım et.","Şaka yaptım ama…"],
+["Teneffüste biri Oğuz'un konuşma şeklini abartarak taklit ediyor. Oğuz “Yapma” diyor ama o bir kez daha yapıyor.","a",[0,1,0,0],"Oğuz “yapma” dedi ama durmadı. Her gün devam ederse zorbalığa dönüşür.","Oğuz sen olsan: “Ciddiyim, yapma” de ve oradan uzaklaş. Devam ederse bir büyüğe söyle."],
+["Biri her gün internetten Arda'ya “Kimse seni sevmiyor” diye mesaj atıyor.","z",[0,1,1,1],"Her gün tekrar ediyor ve incitmek için yapılıyor. Kimin yazdığı bilinmeyince Arda daha çaresiz hissediyor.","Cevap verme, mesajları sakla ve hemen bir büyüğe göster."],
+["Sunum yaparken sesin titredi. Arkadan biri “Ağlayacak mısın?” deyip güldü.","a",[0,1,0,1],"Zor bir anında seninle dalga geçti ve herkesin önünde utandırdı.","Derin bir nefes al ve devam et. Sonra öğretmenine olanları söyleyebilirsin."],
+["Sen ve en yakın arkadaşın birbirinize her gün komik lakaplar takıyorsunuz. İkiniz de çok eğleniyorsunuz.","s",[1,0,0,0],"Karşılıklı ve ikiniz de eğleniyorsunuz. Tekrar etmesi sorun değil, çünkü kimse üzülmüyor.","Bir gün arkadaşın lakaptan hoşlanmadığını söylerse kullanmayı bırak."],
+["Sınıfta birkaç kişi bir arkadaşınızın sırasına her gün çöp atıyor ve “Senin yerin burası” diyor.","z",[0,1,1,1],"Her gün tekrar ediyor, birkaç kişi bir kişiyi aşağılıyor.","Arkadaşının yanında dur ve olanları hemen bir öğretmene anlat."],
+["Arkadaşının yeni ayakkabısına “Palyaço ayakkabısı!” dedin ve güldün. Arkadaşın gülmedi, ayakkabısına bakıp sustu.","a",[0,1,0,0],"Sen eğlendin ama arkadaşın sustu ve gülmedi, yani üzüldü.","“Aslında güzelmiş, özür dilerim” diyebilirsin.","Şaka yaptım ama…"]
+];
+const CL=["Herkes birlikte gülüyor mu?","Karşıdaki üzülüyor ya da utanıyor mu?","Sürekli tekrar ediyor mu?","Güçlü biri ya da bir grup tek birine mi yapıyor?"];
+const NAME={s:"Dostça şaka",a:"Alay / dalga geçme",z:"Zorbalık"},COL={s:"var(--sk)",a:"var(--al)",z:"var(--zo)"};
+const $=id=>document.getElementById(id);
+let deck=[],cur=null,answered=false,right=0,total=0,ac=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(){
+  const groups={},list=[];
+  D.forEach((d,i)=>{if(d[6]){(groups[d[6]]=groups[d[6]]||[]).push(i)}else list.push([i])});
+  Object.values(groups).forEach(g=>list.push(g));
+  deck=shuffle(list).flat().reverse();
+}
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
+function tone(fs){if(!ac)return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}
+function score(){$('score').textContent=total?`${right} / ${total} doğru`:''}
+function next(){
+  audio();if(!deck.length)build();
+  cur=D[deck.pop()];answered=false;
+  const c=$('card');c.classList.remove('new');void c.offsetWidth;c.classList.add('new');
+  $('story').textContent=cur[0];
+  $('tag').innerHTML=cur[5]?`<span class="tag${cur[6]?' pair':''}"></span>`:'';
+  if(cur[5])$('tag').firstChild.textContent=cur[5];
+  document.querySelectorAll('#choices button').forEach(b=>{b.disabled=false;b.classList.remove('dim','pick')});
+  $('reveal').hidden=true;
+}
+function choose(c){
+  if(!cur||answered)return;answered=true;total++;
+  const ok=c===cur[1];if(ok)right++;score();
+  tone(ok?[660,880,1100]:[440,330]);
+  document.querySelectorAll('#choices button').forEach(b=>{b.disabled=true;const k=b.dataset.c;b.classList.toggle('pick',k===c);b.classList.toggle('dim',k!==cur[1]&&k!==c)});
+  const v=$('verdict');
+  v.textContent=(ok?'Doğru! ':'Bir daha bakalım: ')+'Bu bir '+NAME[cur[1]].toLowerCase()+'.';
+  v.style.color=COL[cur[1]];
+  $('why').textContent=cur[3];
+  $('clues').innerHTML=CL.map((q,i)=>{const y=cur[2][i];const good=i===0;return `<div class="clue"><span>${q}</span><span class="yn ${y?'y':'n'}${good&&y?' good':''}${good&&!y?' bad':''}">${y?'Evet':'Hayır'}</span></div>`}).join('');
+  $('todo').textContent=cur[4];
+  $('reveal').hidden=false;
+  [...$('clues').children].forEach((el,i)=>setTimeout(()=>el.classList.add('show'),150+i*250));
+  $('reveal').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('choices').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.c)};
+$('next').onclick=next;
+$('restart').onclick=()=>{right=total=0;score();build();next()};
+document.querySelectorAll('#choices button').forEach(b=>b.disabled=true);
+build();
+}
+</script>
+</body>
+</html>
