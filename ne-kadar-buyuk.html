@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ne Kadar Büyük?</title>
+<meta name="claude:search" content="Bir grup oyunu: ekranda günlük bir sorun ve bir çocuğun o soruna verdiği tepki çıkar. Oyuncular önce sorunun büyüklüğünü 1–5 arası seçer ve yanardağ o kadar patlar, sonra tepkinin büyüklüğünü seçer ve karakterin yüzü kızarır. Sonunda sorun ile tepki karşılaştırılır ve uygun tepki konuşulur. Sorunun büyüklüğü – tepkinin büyüklüğü oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1430;--panel:#2a2047;--ink:#fff6ea;--soft:#c8bfe0;--lava:#ff6a2b;--hot:#ffcc29;--calm:#3fcf8e;--card:#fff6ea;--cardink:#22193a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(#251a45,var(--bg) 60%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.sit,.big{font-family:"Baloo 2",system-ui,sans-serif}
+button{font:800 18px "Baloo 2",system-ui,sans-serif;border:0;border-radius:14px;padding:10px 22px;min-height:48px;cursor:pointer;color:var(--cardink);background:var(--hot);box-shadow:0 4px 0 #b88a00}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a00}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#3d3166;color:var(--ink);box-shadow:0 4px 0 #261d45}
+button[hidden],[hidden]{display:none!important}
+main{max-width:1100px;margin:0 auto;padding:16px 18px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+nav.topbar{display:flex;justify-content:space-between;padding:0 0 14px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--hot);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+</style>
+<nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{margin:0;font-size:clamp(32px,5.5vw,48px);line-height:1.05;color:var(--hot)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{font-size:14px;font-weight:800;padding:5px 12px;border-radius:99px;background:#3d3166;color:var(--soft)}
+.steps span.on{background:var(--hot);color:var(--cardink)}
+.sitcard{background:var(--card);color:var(--cardink);border-radius:20px;padding:16px 22px;box-shadow:0 8px 0 #cbbfa6;text-align:center;margin-bottom:22px}
+.sitcard small{display:block;font-weight:800;color:#8a7c60;font-size:14px}
+.sit{font-size:clamp(24px,4vw,36px);line-height:1.15;font-weight:800;margin:2px 0 0}
+.new{animation:deal .35s ease-out}
+@keyframes deal{from{transform:translateY(24px) rotate(-3deg);opacity:0}}
+</style>
+<header>
+  <h1>Ne Kadar Büyük?</h1>
+  <div class="steps"><span id="s1" class="on">1. Sorun</span><span id="s2">2. Tepki</span><span id="s3">3. Karşılaştır</span></div>
+</header>
+<div id="sitcard" class="sitcard">
+  <small>Durum</small>
+  <p id="sit" class="sit">“Yeni durum”a basarak başlayın!</p>
+</div>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.side{background:var(--panel);border-radius:22px;padding:16px 18px 18px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.side h2{margin:0;font-size:24px;line-height:1.1}
+.side .hint{margin:2px 0 6px;color:var(--soft);font-size:15px}
+.vis{width:100%;max-width:320px;height:auto;overflow:visible}
+.scale{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.scale button{width:56px;padding:6px 0;font-size:24px;background:#4a3d7a;color:var(--ink);box-shadow:0 4px 0 #2d2452}
+.scale button.sel{background:var(--hot);color:var(--cardink);box-shadow:0 4px 0 #b88a00}
+.scale button:disabled{opacity:.4;cursor:default}
+.lvl{min-height:28px;font-weight:800;color:var(--hot);margin-top:6px}
+.react{background:#fff6ea;color:var(--cardink);border-radius:16px;padding:10px 14px;font-weight:800;font-size:19px;line-height:1.3;margin:6px 0 4px;position:relative;width:100%}
+.react::after{content:"";position:absolute;left:50%;bottom:-10px;border:10px solid transparent;border-top-color:#fff6ea;border-bottom:0;transform:translateX(-50%)}
+.react.hide{background:#3d3166;color:var(--soft);font-weight:700}
+.react.hide::after{border-top-color:#3d3166}
+/* volcano */
+.lavaFill{transition:transform 1.2s cubic-bezier(.3,1.4,.5,1);transform-origin:160px 250px}
+.blob{animation:fly var(--d,1.2s) ease-out forwards;transform-box:fill-box}
+@keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+.smoke{animation:rise 3s ease-out infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:.6}100%{transform:translateY(-70px) scale(1.4);opacity:0}}
+#volc.shake{animation:shake .12s 8}
+@keyframes shake{50%{transform:translate(3px,-2px)}}
+/* face */
+#face{transition:fill .8s}
+#faceG.shake{animation:shake .14s infinite}
+.steam{opacity:0;transition:opacity .4s}
+.steam.on{opacity:1;animation:puff 1s ease-in-out infinite alternate}
+@keyframes puff{to{transform:translateY(-8px)}}
+</style>
+<div class="duo">
+  <section class="side">
+    <h2>Sorunun büyüklüğü</h2>
+    <p class="hint">Bu sorun gerçekten ne kadar büyük?</p>
+    <svg id="volc" class="vis" viewBox="0 0 320 250" aria-label="Yanardağ">
+      <g id="smokeG"></g>
+      <g id="blobs"></g>
+      <clipPath id="crater"><path d="M120 120 L200 120 L300 245 L20 245Z"/></clipPath>
+      <path d="M120 120 L200 120 L300 245 L20 245Z" fill="#5b3a2e"/>
+      <g clip-path="url(#crater)">
+        <rect id="lava" class="lavaFill" x="0" y="120" width="320" height="130" fill="var(--lava)" style="transform:scaleY(0)"/>
+      </g>
+      <path d="M120 120 L200 120 L300 245 L20 245Z" fill="none" stroke="#3a241c" stroke-width="4"/>
+      <path d="M60 200 L95 160 M250 205 L220 165 M150 230 L160 190" stroke="#3a241c" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+      <ellipse cx="160" cy="120" rx="42" ry="9" fill="#2b1912"/>
+      <rect x="0" y="240" width="320" height="10" rx="5" fill="#2f7a4f"/>
+    </svg>
+    <div class="scale" id="pScale"></div>
+    <div class="lvl" id="pLvl"></div>
+  </section>
+
+  <section class="side">
+    <h2>Tepkinin büyüklüğü</h2>
+    <p class="hint">Çocuk bu soruna nasıl tepki verdi?</p>
+    <div id="react" class="react hide">Önce sorunun büyüklüğünü seçin</div>
+    <svg class="vis" viewBox="0 -25 320 225" aria-label="Tepki gösteren yüz" style="max-width:240px">
+      <g id="faceG">
+        <path class="steam" id="st1" d="M100 45 q-12 -15 0 -30 q12 -15 0 -30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <path class="steam" id="st2" d="M220 45 q12 -15 0 -30 q-12 -15 0 -30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <circle id="face" cx="160" cy="115" r="78" fill="#ffd8a8"/>
+        <path id="b1" d="M112 88 L142 88" stroke="#22193a" stroke-width="8" stroke-linecap="round"/>
+        <path id="b2" d="M178 88 L208 88" stroke="#22193a" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="127" cy="108" r="9" fill="#22193a"/><circle cx="193" cy="108" r="9" fill="#22193a"/>
+        <path id="mouth" d="M128 150 Q160 168 192 150" fill="none" stroke="#22193a" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="scale" id="rScale"></div>
+    <div class="lvl" id="rLvl"></div>
+  </section>
+</div>
+
+<style>
+.result{margin-top:22px;background:var(--panel);border-radius:22px;padding:18px 20px;text-align:center}
+.bars{display:grid;gap:10px;max-width:560px;margin:4px auto 12px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:10px;align-items:center;text-align:start;font-weight:800}
+.track{height:22px;background:#3d3166;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;width:0;transition:width .9s ease-out}
+.big{font-size:clamp(26px,4.5vw,38px);font-weight:800;line-height:1.1;margin:4px 0 6px}
+.ok{background:var(--calm);color:#0e2b1f;border-radius:16px;padding:12px 16px;font-weight:800;font-size:19px;max-width:640px;margin:12px auto 0}
+.talk{color:var(--soft);margin:4px 0 10px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+</style>
+<section class="result" id="result" hidden>
+  <div class="bars">
+    <div class="bar"><span>Sorun</span><div class="track"><div class="fill" id="fp" style="background:var(--lava)"></div></div><span id="np"></span></div>
+    <div class="bar"><span>Tepki</span><div class="track"><div class="fill" id="fr" style="background:#ff4b6e"></div></div><span id="nr"></span></div>
+  </div>
+  <p class="big" id="verdict"></p>
+  <p class="talk" id="talk"></p>
+  <button id="showOk" class="ghost">Uygun tepki ne olurdu?</button>
+  <div class="ok" id="ok" hidden></div>
+</section>
+
+<div class="btns">
+  <button id="next">Yeni durum</button>
+  <button id="reset" class="ghost" hidden>Bu durumu baştan oyna</button>
+</div>
+</main>
+
+<script>
+{
+const D=[
+["Kalemin kırıldı.","Kalemi yere fırlatıp “Bu okul berbat!” diye bağırıyor.","Kalemimi açarım ya da arkadaşımdan ödünç isterim."],
+["Arkadaşın mesajına 1 saattir cevap vermedi.","Bir daha onunla hiç konuşmayacağına yemin ediyor.","Belki meşguldür. Biraz beklerim, sonra tekrar yazarım."],
+["Bilgisayar oyununda kaybettin.","Kumandayı fırlatıyor ve kimseyle konuşmuyor.","Biraz sinirlenirim, sonra “Bir daha oynayalım” derim."],
+["Annen en sevdiğin yemeği yapmamış.","Masadan kalkıp kapıyı çarpıyor.","“Yarın yapabilir misin?” diye sorarım."],
+["Hafta sonu arkadaşların senin istemediğin bir yere gitmek istiyor.","“Ya benim dediğim yere gideriz ya da ben gelmiyorum!” diyor.","Fikrimi söylerim. Bu sefer onların dediği yere gideriz, bir dahaki sefere benimkine."],
+["Telefonunun şarjı bitti.","Evdeki herkese bağırıyor.","Şarja takarım, beklerken başka bir şey yaparım."],
+["Öğretmen ödevini düzeltmeni istedi.","“Ben aptalım, hiçbir şeyi yapamıyorum!” diyor.","Biraz üzülürüm ama neyi düzelteceğimi sorarım."],
+["Sınıfta biri yanlışlıkla ayağına bastı.","Ona vurup bağırıyor.","“Dikkat et lütfen” derim."],
+["Yağmur yağdı, parka gidemedin.","Bütün gün surat asıp kimseyle konuşmuyor.","Evde yapacak başka güzel bir şey bulurum."],
+["İnternet 10 dakika kesildi.","Modemi tekmeliyor.","Beklerim, bu arada kitap okurum ya da sohbet ederim."],
+["Arkadaşın şaka yapıp saçını karıştırdı.","“Benimle dalga geçiyorsun!” diye bağırıp ağlıyor.","Hoşuma gitmediğini sakin bir sesle söylerim."],
+["Kardeşin izin almadan odana girdi.","Kardeşini itip eşyalarını fırlatıyor.","“Odama girmeden önce sor lütfen” derim."],
+["Otobüsü kaçırdın.","Durakta bağırıp çantasını yere atıyor.","Bir sonrakini beklerim, geç kalacaksam haber veririm."],
+["Bir yarışmada ikinci oldun.","“Ben birinci olmalıydım, ödülümü istiyorum!” diye diretiyor.","Birinciyi tebrik ederim. İkincilik de güzel bir başarı."],
+["Arkadaşın doğum gününü unuttu.","Ona “Sen benim arkadaşım değilsin!” diyor.","Biraz üzüldüğümü söylerim, belki sonra birlikte kutlarız."],
+["Ödevini evde unuttun.","Ağlayıp hemen eve dönmek istiyor.","Öğretmenime söylerim, yarın getiririm."],
+["Yemeğinde sevmediğin bir sebze var.","Tabağı itip “Ben bunu yemem!” diye bağırıyor.","“Bunu sevmiyorum, kenara koyabilir miyim?” derim."],
+["Maçta arkadaşın sana pas vermedi.","Oyunu bırakıp gidiyor.","“Bana da pas verir misin?” derim."],
+["Saçın kötü kesildi.","Bir hafta okula gitmeyeceğini söylüyor.","Biraz üzülürüm ama saç uzar, bir dahakine farklı kestiririm."],
+["Yanlış bir şey söyledin, arkadaşların güldü.","Kızıp “Bir daha hiç konuşmayacağım!” diyor.","Ben de gülerim ya da “Karıştırdım” derim."],
+["Bisikletten düştün, dizin kanıyor.","Bir büyüğüne gidip yardım istiyor.","Bu gayet uygun bir tepki: yardım istemek doğru olan."],
+["En sevdiğin bardak kırıldı.","“Çok üzüldüm” deyip kırıkları toplamak için yardım istiyor.","Bu uygun bir tepki: üzüldüğünü söylemek ve yardım istemek."],
+["Sıra beklerken biri önüne geçti.","Onu itip kavga çıkarıyor.","“Afedersin, sıra bendeydi” derim."],
+["Ders arasında oyun oynamak istedin ama süre bitti.","Ağlayıp derse girmiyor.","Sonraki teneffüste devam ederim."]
+];
+const L=["","Minicik","Küçük","Orta","Büyük","Çok büyük"];
+const $=id=>document.getElementById(id);
+let deck=[],cur=null,p=0,r=0,ac=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
+function rumble(lv){if(!ac)return;const n=ac.sampleRate*(.4+lv*.3),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=200+lv*150;g.gain.value=.15+lv*.15;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start()}
+function scale(el,fn){el.innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} - ${L[n]}">${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)fn(+b.dataset.n)}}
+function mark(el,n,lock){el.querySelectorAll('button').forEach(b=>{b.classList.toggle('sel',+b.dataset.n===n);b.disabled=!!lock})}
+function steps(k){[1,2,3].forEach(i=>$('s'+i).classList.toggle('on',i===k))}
+function volcano(lv){
+  $('lava').style.transform=`scaleY(${lv?Math.min(1,.12+lv*.18):0})`;
+  const g=$('blobs');g.innerHTML='';const sm=$('smokeG');sm.innerHTML='';
+  if(!lv)return;
+  const n=[0,3,7,14,26,45][lv],spread=20+lv*28,h=20+lv*30;
+  let s='';for(let i=0;i<n;i++){const x=(Math.random()*2-1)*spread,y=-(Math.random()*.6+.4)*h-10,rad=3+Math.random()*(2+lv*1.5),c=Math.random()<.3?'#ffcc29':'#ff6a2b';s+=`<circle class="blob" cx="160" cy="118" r="${rad.toFixed(1)}" fill="${c}" style="--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--d:${(.8+Math.random()*.9).toFixed(2)}s;animation-delay:${(Math.random()*.5).toFixed(2)}s"/>`}
+  g.innerHTML=s;
+  sm.innerHTML=Array.from({length:lv},(_,i)=>`<circle class="smoke" cx="${150+i*6}" cy="100" r="${10+lv*3}" fill="#9a90b5" style="animation-delay:${i*.5}s"/>`).join('');
+  if(lv>=4){const v=$('volc');v.classList.remove('shake');void v.offsetWidth;v.classList.add('shake')}
+  rumble(lv);
+}
+function face(lv){
+  const cols=['#ffd8a8','#ffd8a8','#ffc48a','#ff9b6a','#ff6f56','#ff3b3b'];
+  $('face').setAttribute('fill',cols[lv]);
+  const a=[0,0,4,9,14,18][lv];
+  $('b1').setAttribute('d',`M112 ${88-a/2} L142 ${88+a/2}`);$('b2').setAttribute('d',`M178 ${88+a/2} L208 ${88-a/2}`);
+  const m=[18,18,8,-2,-12,-20][lv];
+  $('mouth').setAttribute('d',lv>=5?'M128 158 Q160 128 192 158 Q160 172 128 158':`M128 152 Q160 ${152+m} 192 152`);
+  $('st1').classList.toggle('on',lv>=4);$('st2').classList.toggle('on',lv>=4);
+  $('faceG').classList.toggle('shake',lv>=5);
+  if(lv)beep(220+lv*90);
+}
+function beep(f){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.linearRampToValueAtTime(f*1.5,ac.currentTime+.25);g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.3);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}
+function setup(){
+  p=r=0;volcano(0);face(0);
+  mark($('pScale'),0,!cur);mark($('rScale'),0,true);
+  $('pLvl').textContent='';$('rLvl').textContent='';
+  const rc=$('react');rc.className='react hide';rc.textContent='Önce sorunun büyüklüğünü seçin';
+  $('result').hidden=true;$('ok').hidden=true;$('showOk').hidden=false;
+  $('fp').style.width='0';$('fr').style.width='0';
+  $('reset').hidden=!cur;steps(1);
+}
+function choosePro(n){
+  audio();p=n;mark($('pScale'),n,true);$('pLvl').textContent=n+' · '+L[n];volcano(n);
+  const rc=$('react');rc.className='react new';rc.textContent=cur[1];
+  mark($('rScale'),0,false);steps(2);
+}
+function chooseRe(n){
+  audio();r=n;mark($('rScale'),n,true);$('rLvl').textContent=n+' · '+L[n];face(n);steps(3);
+  setTimeout(()=>{
+    $('result').hidden=false;
+    $('np').textContent=p;$('nr').textContent=r;
+    requestAnimationFrame(()=>{$('fp').style.width=p*20+'%';$('fr').style.width=r*20+'%'});
+    const d=r-p;
+    $('verdict').textContent=d===0?'Tepki sorunun büyüklüğüne uygun!':d>0?(d>=2?'Tepki sorundan çok daha büyük!':'Tepki sorundan biraz büyük.'):'Tepki sorundan küçük.';
+    $('verdict').style.color=d===0?'var(--calm)':d>0?'#ff6f56':'var(--hot)';
+    $('talk').textContent=d===0?'Neden uygun? Siz olsanız ne yapardınız?':d>0?'Bu tepki kimi nasıl etkiler? Sorunun büyüklüğüne uyan tepki ne olurdu?':'Bu sorun için ne yapmak daha iyi olurdu?';
+    $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  },700);
+}
+scale($('pScale'),choosePro);scale($('rScale'),chooseRe);
+$('showOk').onclick=()=>{$('ok').textContent=cur[2];$('ok').hidden=false;$('showOk').hidden=true};
+$('next').onclick=()=>{audio();if(!deck.length)deck=shuffle([...D]);cur=deck.pop();const c=$('sitcard');c.classList.remove('new');void c.offsetWidth;c.classList.add('new');$('sit').textContent=cur[0];setup()};
+$('reset').onclick=setup;
+setup();
+}
+</script>
+</body>
+</html>
