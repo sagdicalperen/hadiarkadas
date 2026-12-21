@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sohbet Çarkı · Hadi</title>
+<meta name="claude:search" content="Bir grup sohbet oyunu: renkli bir çark çevrilir ve hava durumu, futbol, hayvanlar, sinema gibi 36 konudan birinde durur. Çıkan konu büyük yazıyla, sohbeti başlatacak örnek sorularla ve isteğe bağlı bir sohbet sayacıyla gösterilir. Çarkıfelek tarzı bir konuşma oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#0f5c73;--ink:#fffaf0;--card:#fffaf0;--cardink:#173042;--acc:#ffcc29;--soft:#cfe8ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 30% 20%,#1b7f9a,var(--bg) 65%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.topic{font-family:"Baloo 2",system-ui,sans-serif}
+button{font:800 20px "Baloo 2",system-ui,sans-serif;border:0;border-radius:16px;padding:12px 26px;min-height:52px;cursor:pointer;color:var(--cardink);background:var(--acc);box-shadow:0 5px 0 #b88a00}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#0b4556;color:var(--ink);box-shadow:0 5px 0 #062f3b}
+main{max-width:1150px;margin:0 auto;padding:16px 18px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+nav.topbar{display:flex;justify-content:space-between;padding:0 0 14px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--acc);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+</style>
+<nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h1{margin:0;font-size:clamp(32px,5.5vw,50px);line-height:1.05;color:var(--acc)}
+header p{margin:0;color:var(--soft);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:center}
+.wheelBox{position:relative;max-width:560px;width:100%;margin:0 auto}
+#wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 18px #0006)}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:44px;height:auto;z-index:2;filter:drop-shadow(0 3px 2px #0005)}
+.spinRow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+label.opt{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:15px;min-height:44px}
+label.opt input{width:20px;height:20px}
+</style>
+<header>
+  <h1>Sohbet Çarkı</h1>
+  <p>Çarkı çevir, çıkan konu hakkında sohbet edin!</p>
+</header>
+<div class="grid">
+  <div>
+    <div class="wheelBox">
+      <svg class="pointer" viewBox="0 0 44 54"><path d="M4 4 H40 L22 50Z" fill="#ff4b3e" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+      <svg id="wheel" viewBox="0 0 400 400" aria-label="Sohbet çarkı"><g id="rot"></g><circle cx="200" cy="200" r="30" fill="#fffaf0" stroke="#173042" stroke-width="5"/><circle cx="200" cy="200" r="10" fill="#ff4b3e"/></svg>
+    </div>
+    <div class="spinRow">
+      <button id="spin">Çarkı çevir</button>
+      <label class="opt"><input type="checkbox" id="noRepeat" checked> Çıkan konu tekrar gelmesin</label>
+    </div>
+  </div>
+
+<style>
+.panel{background:var(--card);color:var(--cardink);border-radius:24px;padding:22px 24px;box-shadow:0 10px 0 #c8bea6,0 18px 40px #0005}
+.panel small{display:block;font-weight:800;color:#7c7058;font-size:14px}
+.topic{font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:800;margin:2px 0 12px}
+.panel h2{font-size:19px;margin:0 0 6px}
+.qs{margin:0 0 14px;padding-left:22px}
+.qs li{margin:4px 0;font-weight:700}
+.rule{background:#e9f4f6;border-radius:14px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+.timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#time{font:800 34px "Baloo 2",sans-serif;min-width:3.2em}
+#time.end{color:#e0352b}
+.timer button{font-size:17px;padding:8px 18px;min-height:44px}
+.new{animation:deal .4s ease-out}
+@keyframes deal{from{transform:translateY(20px) scale(.96);opacity:0}}
+#left{color:var(--soft);font-size:14px;text-align:center;margin-top:8px}
+</style>
+  <div>
+    <div id="panel" class="panel">
+      <small>Konu</small>
+      <p id="topic" class="topic">Hazır mısınız?</p>
+      <h2>Sohbeti başlatmak için</h2>
+      <ul id="qs" class="qs"><li>Çarkı çevirin, çıkan konuyla ilgili sohbet edin.</li></ul>
+      <div class="rule">Sırayla konuşun: biri bir şey anlatır ya da sorar, diğeri <b>ona bağlı</b> bir cevap verir ve bir soru sorar.</div>
+      <div class="timer">
+        <span id="time">2:00</span>
+        <button id="tStart" class="ghost">Sohbet süresini başlat</button>
+        <button id="tReset" class="ghost">Sıfırla</button>
+      </div>
+    </div>
+    <p id="left"></p>
+  </div>
+</div>
+</main>
+
+<script>
+{
+const T=[
+["Hava durumu","Bugün hava nasıl?","Hangi havayı daha çok seversin?","Yağmurda ne yapmayı seversin?"],
+["Şehirler","Hangi şehirde yaşıyorsun?","Gitmek istediğin bir şehir var mı?","Şehrinde en sevdiğin yer neresi?"],
+["Futbol","Hangi takımı tutuyorsun?","En sevdiğin futbolcu kim?","Hiç stadyuma gittin mi?"],
+["Hayvanlar","En sevdiğin hayvan hangisi?","Hangi hayvandan korkarsın?","Hayvanat bahçesine gittin mi?"],
+["Okul","En sevdiğin ders hangisi?","Teneffüste ne yaparsın?","Okulda en sevdiğin yer neresi?"],
+["Aile hayatı","Evde akşamları ne yaparsınız?","Ailenle birlikte ne yapmayı seversin?","Evde hangi işlere yardım ediyorsun?"],
+["Sinema","En son hangi filmi izledin?","Sinemada ne yemeyi seversin?","Komedi mi seversin, macera mı?"],
+["Lunapark","En sevdiğin oyuncak hangisi?","Hız treni mi, dönme dolap mı?","Lunaparka en son ne zaman gittin?"],
+["Bilgisayar oyunları","Şu an hangi oyunu oynuyorsun?","Oyunu kiminle oynamayı seversin?","Bir oyun tasarlasan nasıl olurdu?"],
+["Sporlar","Hangi sporu yapmayı seversin?","Hangi sporu izlemeyi seversin?","Denemek istediğin bir spor var mı?"],
+["Aile bireyleri","Kardeşin var mı?","Ailende en çok kime benziyorsun?","Kuzenlerinle ne yaparsınız?"],
+["Yemekler","En sevdiğin yemek ne?","Hiç sevmediğin bir yemek var mı?","Kendin yemek yapabiliyor musun?"],
+["Tatil","En güzel tatilin hangisiydi?","Deniz mi seversin, dağ mı?","Bir sonraki tatilde nereye gitmek istersin?"],
+["Müzik","En sevdiğin şarkıcı kim?","Müzik dinlerken ne yaparsın?","Bir enstrüman çalıyor musun?"],
+["Arkadaşlar","Arkadaşlarınla ne yapmayı seversin?","Bir arkadaşta en önemli özellik ne?","Arkadaşınla yaptığın en eğlenceli şey neydi?"],
+["Hafta sonu","Geçen hafta sonu ne yaptın?","Bu hafta sonu planın ne?","Hafta sonu kaçta uyanırsın?"],
+["Doğum günleri","Doğum günün ne zaman?","En sevdiğin pasta hangisi?","Aldığın en güzel hediye neydi?"],
+["Diziler","Şu an hangi diziyi izliyorsun?","Küçükken en sevdiğin çizgi film hangisiydi?","Bir dizide oynasan kim olurdun?"],
+["Kitaplar","En son hangi kitabı okudun?","En sevdiğin kitap karakteri kim?","Kitap mı okursun, dinler misin?"],
+["Telefonlar","Telefonda en çok hangi uygulamayı kullanırsın?","Günde kaç saat telefona bakarsın?","Telefonun olmasa ne yapardın?"],
+["Arabalar","En sevdiğin araba hangisi?","Büyüyünce nasıl bir araba almak istersin?","Uzun yolculukta ne yaparsın?"],
+["Uzay","Uzaya gitmek ister misin?","Hangi gezegeni merak ediyorsun?","Sence uzaylılar var mı?"],
+["Deniz ve plaj","Yüzme biliyor musun?","Plajda ne yapmayı seversin?","Denizde gördüğün en ilginç şey neydi?"],
+["Mevsimler","En sevdiğin mevsim hangisi?","Kışın ne yapmayı seversin?","Yazın en sevdiğin şey ne?"],
+["Bayramlar","Bayramda neler yaparsınız?","Bayramda kimleri ziyaret edersiniz?","En sevdiğin bayram tatlısı ne?"],
+["Alışveriş","En çok nereden alışveriş yaparsın?","Son aldığın şey neydi?","Alışverişi sever misin?"],
+["Meslekler","Büyüyünce ne olmak istiyorsun?","Ailen ne iş yapıyor?","Bir gün başka bir meslekte çalışsan ne olurdu?"],
+["Hobiler","Boş zamanında ne yaparsın?","Yeni bir hobi denemek ister misin?","Hobini kimden öğrendin?"],
+["Kahvaltı","Kahvaltıda ne yemeyi seversin?","Hafta sonu kahvaltısı nasıl olur?","Kahvaltı mı, akşam yemeği mi?"],
+["Tatlılar","En sevdiğin tatlı ne?","Çikolata mı, dondurma mı?","Hiç tatlı yaptın mı?"],
+["Ülkeler","Hangi ülkeyi görmek istersin?","Başka bir ülkeye gittin mi?","Hangi ülkenin yemeğini merak ediyorsun?"],
+["Doğa ve kamp","Hiç kampa gittin mi?","Ormanda mı, sahilde mi kamp yapardın?","Doğada yaptığın en güzel şey neydi?"],
+["Toplu taşıma","Okula nasıl gidiyorsun?","Otobüs mü, metro mu?","Yolculukta ne yaparsın?"],
+["Süper kahramanlar","En sevdiğin süper kahraman kim?","Bir süper gücün olsa ne olurdu?","Kahraman mı olurdun, kötü karakter mi?"],
+["YouTube","En çok hangi videoları izlersin?","Bir kanalın olsa ne çekerdin?","En son izlediğin komik video neydi?"],
+["Bilim ve icatlar","Bir şey icat etsen ne olurdu?","En faydalı icat sence hangisi?","Robotlar sence ne işe yarar?"]
+];
+const C=["#ff4b3e","#ffcc29","#3fcf8e","#4aa8ff","#b36bff","#ff8a3d"];
+const N=T.length,A=360/N,$=id=>document.getElementById(id);
+let rot=0,spinning=false,used=new Set(),ac=null;
+const P=(a,r)=>[200+r*Math.sin(a*Math.PI/180),200-r*Math.cos(a*Math.PI/180)];
+function drawWheel(){
+  $('rot').innerHTML=T.map((t,i)=>{
+    const a0=i*A,a1=a0+A,[x0,y0]=P(a0,190),[x1,y1]=P(a1,190),mid=a0+A/2,[tx,ty]=P(mid,181);
+    const dim=used.has(i)&&$('noRepeat').checked;
+    const fill=dim?'#5d7c86':C[i%C.length];
+    const ink=(C[i%C.length]==='#ffcc29'&&!dim)?'#173042':'#fff';
+    const name=t[0];
+    return `<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A190 190 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}" stroke="#173042" stroke-width="1.5"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="${ink}" font-family="Nunito,sans-serif" font-weight="800" font-size="10" text-anchor="end" dominant-baseline="middle" transform="rotate(${(mid-90).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})">${name}</text>`
+  }).join('')+'<circle cx="200" cy="200" r="190" fill="none" stroke="#fffaf0" stroke-width="8"/>';
+  $('rot').setAttribute('transform',`rotate(${rot} 200 200)`);
+  const left=N-used.size;$('left').textContent=$('noRepeat').checked&&used.size?`${left} konu kaldı`:'';
+}
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
+function tick(f=1200,d=.03,v=.05){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function spin(){
+  if(spinning)return;audio();
+  if($('noRepeat').checked&&used.size>=N)used.clear();
+  const pool=[...Array(N).keys()].filter(i=>!($('noRepeat').checked&&used.has(i)));
+  const k=pool[Math.random()*pool.length|0];
+  const target=k*A+A/2+(Math.random()-.5)*A*.6;
+  const cur=((rot%360)+360)%360;
+  let delta=(360-target)-cur;delta=((delta%360)+360)%360;
+  const total=delta+360*(5+(Math.random()*3|0)),start=rot,dur=4200+Math.random()*1200,t0=performance.now();
+  let lastSeg=Math.floor(start/A);spinning=true;$('spin').disabled=true;
+  (function f(t){
+    const x=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-x,4);
+    rot=start+total*e;$('rot').setAttribute('transform',`rotate(${rot} 200 200)`);
+    const seg=Math.floor(rot/A);if(seg!==lastSeg){tick();lastSeg=seg}
+    if(x<1)requestAnimationFrame(f);else done(k)
+  })(t0);
+}
+function done(k){
+  spinning=false;$('spin').disabled=false;used.add(k);
+  tick(660,.15,.1);setTimeout(()=>tick(990,.25,.1),140);
+  const t=T[k],p=$('panel');p.classList.remove('new');void p.offsetWidth;p.classList.add('new');
+  $('topic').textContent=t[0];$('topic').style.color=C[k%C.length]==='#ffcc29'?'#b88a00':C[k%C.length];
+  $('qs').innerHTML='';t.slice(1).forEach(q=>{const li=document.createElement('li');li.textContent=q;$('qs').appendChild(li)});
+  resetT();drawWheel();
+}
+let tl=120,ti=0;
+const show=()=>{$('time').textContent=Math.floor(tl/60)+':'+String(tl%60).padStart(2,'0');$('time').classList.toggle('end',tl<=10)};
+function resetT(){clearInterval(ti);ti=0;tl=120;show();$('tStart').textContent='Sohbet süresini başlat'}
+$('tStart').onclick=()=>{audio();if(ti){clearInterval(ti);ti=0;$('tStart').textContent='Devam';return}
+  $('tStart').textContent='Duraklat';ti=setInterval(()=>{tl--;show();if(tl<=0){clearInterval(ti);ti=0;tick(520,.6,.15);$('tStart').textContent='Süre bitti';}},1000)};
+$('tReset').onclick=resetT;
+$('spin').onclick=spin;
+$('noRepeat').onchange=drawWheel;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();spin()}});
+drawWheel();show();
+}
+</script>
+</body>
+</html>
