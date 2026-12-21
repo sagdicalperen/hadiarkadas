@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bomba Soru · Hadi</title>
+<meta name="claude:search" content="Bir grup sohbet oyunu: ekranda fitili yanan bir bomba ve altında eğlenceli bir soru var. Oyuncular soruyu cevaplayıp bombayı başka birine atar, bomba rastgele bir anda patlar ve bir ceza kartı çıkar. Sıcak patates tarzı bir parti oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14172b;--panel:#1f2442;--ink:#fff7e8;--soft:#b9bddb;--acc:#ffcc29;--red:#ff4b3e;--card:#fff7e8;--cardink:#1b1d33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#2a2f5a,var(--bg) 70%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center}
+h1,button,.q,.pen{font-family:"Baloo 2",system-ui,sans-serif}
+button{font:800 20px "Baloo 2",system-ui,sans-serif;border:0;border-radius:16px;padding:12px 26px;min-height:52px;cursor:pointer;color:var(--cardink);background:var(--acc);box-shadow:0 5px 0 #b88a00;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#3a4070;color:var(--ink);box-shadow:0 5px 0 #262a4d}
+button[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav.topbar{width:100%;max-width:900px;display:flex;justify-content:space-between;padding:14px 20px 0;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--acc);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+header{width:100%;max-width:900px;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;color:var(--acc)}
+header p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+<header>
+  <h1>Bomba Soru</h1>
+  <p>Cevapla, birine soru sor, bombayı at!</p>
+</header>
+
+<style>
+#stage{position:relative;width:100%;max-width:900px;display:flex;justify-content:center;padding:10px 20px 0}
+#bomb{width:min(62vw,330px);height:auto;overflow:visible}
+#bomb.shake{animation:shake .25s infinite}
+#bomb.pulse .body{animation:pulse .9s ease-in-out infinite;transform-origin:150px 205px}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-4px,2px) rotate(-2deg)}75%{transform:translate(4px,-2px) rotate(2deg)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.spark{animation:spark .18s infinite alternate}
+@keyframes spark{to{transform:scale(1.35) rotate(25deg);opacity:.75}}
+#boom{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle,#fff6a8,#ffb300 30%,#ff4b3e 60%,#5a0d12);z-index:5;animation:flash .6s ease-out}
+#boom.on{display:flex}
+#boom.soft{background:radial-gradient(circle,#3a4070,#1f2442 70%);animation:fade .4s ease-out}
+#boom.soft span{font-size:clamp(48px,11vw,96px);text-shadow:none;color:var(--acc);animation:none}
+@keyframes fade{from{opacity:0}}
+#boom span{font:800 clamp(70px,18vw,170px)/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 6px 0 #9a1b12;animation:pop .5s cubic-bezier(.2,2,.4,1)}
+@keyframes flash{from{opacity:0}20%{opacity:1}}
+@keyframes pop{from{transform:scale(.2)}}
+</style>
+<div id="stage">
+<svg id="bomb" viewBox="0 0 300 320" aria-label="Bomba">
+  <defs>
+    <radialGradient id="g" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#5a6188"/><stop offset=".45" stop-color="#2a2f4f"/><stop offset="1" stop-color="#0c0e1c"/></radialGradient>
+  </defs>
+  <path id="fuse" d="M188 92 C205 60 230 55 240 35 C248 20 262 18 270 12" fill="none" stroke="#c9a16a" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <g class="body">
+    <circle cx="150" cy="205" r="105" fill="url(#g)"/>
+    <rect x="163" y="86" width="42" height="34" rx="6" transform="rotate(30 184 103)" fill="#3a4070" stroke="#151830" stroke-width="4"/>
+    <ellipse cx="112" cy="160" rx="26" ry="16" fill="#fff" opacity=".18" transform="rotate(-35 112 160)"/>
+    <circle cx="118" cy="205" r="11" fill="#fff"/><circle cx="182" cy="205" r="11" fill="#fff"/>
+    <circle id="e1" cx="121" cy="207" r="5" fill="#14172b"/><circle id="e2" cx="185" cy="207" r="5" fill="#14172b"/>
+    <path id="mouth" d="M128 240 Q150 256 172 240" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g id="sparkG" transform="translate(270 12)" style="display:none">
+    <g class="spark">
+      <path d="M0-18 L5-5 18 0 5 5 0 18 -5 5 -18 0 -5-5Z" fill="#ffcc29"/>
+      <circle r="6" fill="#fff"/>
+    </g>
+  </g>
+</svg>
+</div>
+<div id="boom"><span>BUM!</span></div>
+
+<style>
+#cardWrap{width:100%;max-width:760px;padding:6px 20px 0}
+.cardx{background:var(--card);color:var(--cardink);border-radius:22px;padding:22px 24px;box-shadow:0 10px 0 #c9bfa8,0 18px 40px #0007;text-align:center;transform:rotate(-1deg)}
+.cardx small{display:block;font-weight:700;color:#7a6f57;font-size:14px;margin-bottom:4px}
+.q{font-size:clamp(24px,4.4vw,36px);line-height:1.15;font-weight:800;margin:0}
+.cardx.pen{background:var(--red);color:#fff;box-shadow:0 10px 0 #a3241b,0 18px 40px #0007;transform:rotate(1deg)}
+.cardx.pen small{color:#ffd9d4}
+.cardx.new{animation:deal .35s ease-out}
+@keyframes deal{from{transform:translateY(30px) rotate(-6deg);opacity:0}}
+</style>
+<div id="cardWrap">
+  <div id="card" class="cardx">
+    <small id="label">Hazır mısınız?</small>
+    <p id="q" class="q" aria-live="polite">“Başlat”a basın, bomba yanmaya başlasın!</p>
+  </div>
+</div>
+
+<style>
+#controls{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:28px 20px 10px}
+#settings{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;color:var(--soft);font-size:15px;padding:6px 20px 30px}
+#settings label{display:flex;gap:8px;align-items:center}
+#settings select{font:16px Nunito,sans-serif;background:#2a2f55;color:var(--ink);border:1px solid #4a5088;border-radius:10px;padding:8px 10px;min-height:44px}
+#count{color:var(--acc);font-weight:700}
+</style>
+<div id="controls">
+  <button id="start">Başlat</button>
+  <button id="next" hidden>Yeni soru → bombayı at</button>
+  <button id="pause" class="ghost" hidden>Duraklat</button>
+  <button id="again" hidden>Yeni tur</button>
+</div>
+<div id="settings">
+  <label>Patlama süresi
+    <select id="range">
+      <option value="20-45">Kısa (20–45 sn)</option>
+      <option value="30-90" selected>Normal (30–90 sn)</option>
+      <option value="60-150">Uzun (1–2,5 dk)</option>
+    </select>
+  </label>
+  <label>Patlama
+    <select id="fx"><option value="soft" selected>Yumuşak</option><option value="big">Güçlü</option></select>
+  </label>
+  <label>Tik tak sesi
+    <select id="sound"><option value="1" selected>Açık</option><option value="0">Kapalı</option></select>
+  </label>
+  <span id="count"></span>
+</div>
+
+<script>
+{
+const Q=[
+"En sevdiğin yemek ne?","Kedi mi seversin, köpek mi?","En sevdiğin renk hangisi?","Pizza mı, hamburger mi?","Yaz mı seversin, kış mı?","En sevdiğin içecek ne?","Bugün kahvaltıda ne yedin?","En sevdiğin hayvan hangisi?","Deniz mi, havuz mu?","En sevdiğin oyun hangisi?","Sabahları erken mi kalkarsın, geç mi?","Çikolata mı, dondurma mı?","Hafta sonu en çok ne yapmayı seversin?","En sevdiğin ders hangisi?","Hangi meyveyi hiç sevmezsin?","Bir hayvan olsan hangisi olurdun?","En sevdiğin mevsim hangisi?","Sinemaya mı gitmeyi seversin, parka mı?","Evde en sevdiğin yer neresi?","En sevdiğin spor hangisi?","Bugün hava nasıl, hoşuna gidiyor mu?","Tatlı mı seversin, tuzlu mu?","Bir süper gücün olsa ne olurdu?","Akşam yemeğinde en çok ne yemek istersin?","Uçağa hiç bindin mi?","En sevdiğin kıyafetin hangisi?","Kar yağınca ne yapmayı seversin?","Doğum gününde ne hediye istersin?","Bugün yaptığın güzel bir şey ne?","Arkadaşlarınla ne yapmaktan hoşlanırsın?"
+];
+const P=[
+"10 saniye robot gibi konuş!",
+"Grubun seçtiği bir hayvanın sesini çıkar!",
+"Bir sonraki cevabını fısıldayarak ver!",
+"Kameraya en komik suratını yap!",
+"Bir sonraki turda cümlene “Sayın jüri…” diye başla!",
+"5 saniye boyunca dans et!",
+"Bir arkadaşına samimi bir iltifat et!",
+"Adını tersten söylemeye çalış!",
+"Bir sonraki cevabını haber spikeri gibi ver!",
+"Gruptaki herkesin adını hızlıca say!",
+"Bir masal kahramanı gibi kendini tanıt!",
+"10 saniye gülmeden kameraya bak!"
+];
+const $=id=>document.getElementById(id);
+const bomb=$('bomb'),sparkG=$('sparkG'),card=$('card'),q=$('q'),label=$('label');
+let deck=[],pdeck=[],state='idle',left=0,last=0,raf=0,tickAt=0,asked=0,ac=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const draw=()=>{if(!deck.length)deck=shuffle([...Q]);return deck.pop()};
+const drawP=()=>{if(!pdeck.length)pdeck=shuffle([...P]);return pdeck.pop()};
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
+function beep(f,d,type='square',vol=.08){if(!ac||$('sound').value==='0')return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function boomSound(){if(!ac)return;const n=ac.sampleRate*1.2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=900;g.gain.value=.9;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start()}
+function showQ(text,lab,cls){card.className='cardx';void card.offsetWidth;card.className='cardx new'+(cls?' '+cls:'');label.textContent=lab;q.textContent=text}
+function setButtons(){ $('start').hidden=state!=='idle'; $('next').hidden=!(state==='run'||state==='pause'); $('pause').hidden=!(state==='run'||state==='pause'); $('pause').textContent=state==='pause'?'Devam':'Duraklat'; $('again').hidden=state!=='boom'; $('count').textContent=asked?asked+' soru soruldu':'' }
+function start(){
+  audio();
+  const [a,b]=$('range').value.split('-').map(Number);
+  left=(a+Math.random()*(b-a))*1000; asked=1;
+  state='run'; last=performance.now(); tickAt=0;
+  sparkG.style.display=''; bomb.classList.add('pulse'); bomb.classList.remove('shake');
+  showQ(draw(),'Soru');
+  setButtons(); raf=requestAnimationFrame(loop);
+}
+function loop(t){
+  if(state!=='run')return;
+  const dt=t-last;last=t;left-=dt;tickAt-=dt;
+  if(tickAt<=0){const fast=left<6000;beep(fast?1400:900,.05);tickAt=fast?260:520;if(fast)bomb.classList.add('shake')}
+  if(left<=0){explode();return}
+  raf=requestAnimationFrame(loop);
+}
+function explode(){
+  state='boom';
+  const soft=$('fx').value==='soft', bm=$('boom');
+  bm.querySelector('span').textContent=soft?'Süre doldu!':'BUM!';
+  bm.classList.toggle('soft',soft);
+  if(soft){beep(660,.18,'sine',.1);setTimeout(()=>beep(440,.3,'sine',.1),180)}else if($('sound').value!=='0')boomSound();
+  bm.classList.add('on');
+  bomb.classList.remove('pulse','shake'); sparkG.style.display='none';
+  setTimeout(()=>{bm.classList.remove('on');showQ(drawP(),'💥 Bomba kimdeyse — görev!','pen')},1300);
+  setButtons();
+}
+$('start').onclick=start;
+$('again').onclick=()=>{state='idle';start()};
+$('next').onclick=()=>{if(state==='pause'){state='run';last=performance.now();raf=requestAnimationFrame(loop)}asked++;showQ(draw(),'Soru');beep(600,.08,'triangle',.12);setButtons()};
+$('pause').onclick=()=>{if(state==='run'){state='pause';cancelAnimationFrame(raf);bomb.classList.remove('shake')}else if(state==='pause'){state='run';last=performance.now();raf=requestAnimationFrame(loop)}setButtons()};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='SELECT'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(state==='idle')start();else if(state==='run')$('next').click();else if(state==='boom')$('again').click()}});
+setButtons();
+}
+</script>
+</body>
+</html>
