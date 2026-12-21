@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duygu Milyoneri · Hadi</title>
+<meta name="claude:search" content="Bilgi yarışması tarzında bir duygu tanıma oyunu. Yarışmacı, bir arkadaşın davranışını anlatan sorularda dört şıktan doğru duyguyu ya da en uygun tepkiyi seçer; yarı yarıya, ipucu ve gruba danış jokerleri, baraj puanları olan 12 basamaklı ödül merdiveni vardır. Koyu sahne, ışıklı şık butonları. Milyoner tarzı sosyal beceri yarışması, duygu dedektifi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2423;--stage:#0f3331;--ink:#f2f7f5;--soft:#a9c3be;--opt:#16413e;--line:#2f6b64;--sun:#ffd23f;--coral:#ff6b4a;--ok:#2ec27e;--bad:#e5322d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d5a55 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--opt);padding:8px 16px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+button:disabled{opacity:.35;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:16px 20px 0}
+header .in{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,46px)}
+header h1 span{color:var(--sun)}
+.jok{display:flex;gap:8px;flex-wrap:wrap}
+.jok button{border-radius:99px;border-color:var(--sun);color:var(--sun);background:transparent}
+.jok button.used{text-decoration:line-through}
+</style>
+<style>
+nav.topbar{max-width:1180px;margin:auto;display:flex;justify-content:space-between;padding:0 0 10px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--sun);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+</style>
+<header><nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav><div class="in">
+  <h1>Duygu <span>Milyoneri</span></h1>
+  <div class="jok" id="jokers">
+    <button id="j50">Yarı yarıya</button>
+    <button id="jhint">İpucu</button>
+    <button id="jgrp">Gruba danış</button>
+  </div>
+</div></header>
+
+<style>
+main{max-width:1180px;margin:auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.ladder{order:2}}
+.q{background:var(--stage);border:2px solid var(--line);border-radius:28px;padding:22px 24px;text-align:center;margin-bottom:16px;box-shadow:0 0 40px rgba(46,194,126,.12)}
+.q small{color:var(--soft);font-weight:800;font-size:14px}
+.q h2{font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
+.o{display:flex;gap:12px;align-items:center;text-align:start;min-height:76px;padding:12px 18px;border-radius:40px;font-size:18px;line-height:1.25;transition:background .25s,border-color .25s}
+.o b{color:var(--sun);font-family:"Baloo 2",sans-serif;font-size:22px;flex:none}
+.o:hover:not(:disabled){border-color:var(--sun)}
+.o.lock{background:var(--coral);border-color:var(--coral);color:#1a0d08;animation:pulse .5s infinite alternate}
+.o.lock b{color:#1a0d08}
+.o.ok{background:var(--ok);border-color:var(--ok);color:#06200f}
+.o.ok b{color:#06200f}
+.o.bad{background:var(--bad);border-color:var(--bad)}
+.o.gone{visibility:hidden}
+.o:disabled{opacity:1;cursor:default}
+@keyframes pulse{to{filter:brightness(1.15)}}
+.info{margin-top:16px;border-radius:20px;padding:16px 20px;background:var(--stage);border:2px solid var(--line);font-size:18px}
+.info.ok{border-color:var(--ok)}.info.bad{border-color:var(--bad)}.info.hint{border-color:var(--sun)}
+.info strong{font-family:"Baloo 2",sans-serif;font-size:24px;display:block;line-height:1.1;margin-bottom:4px}
+.timer{font-family:"Baloo 2",sans-serif;font-size:48px;color:var(--sun);line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.go{background:var(--sun);border-color:var(--sun);color:#1b1a08}
+.ghost{background:transparent}
+</style>
+<section>
+  <div class="q"><small id="qn"></small><h2 id="qt"></h2></div>
+  <div class="opts" id="opts"></div>
+  <div id="info" aria-live="polite"></div>
+  <div class="row" id="ctl"></div>
+</section>
+
+<style>
+.ladder{background:var(--stage);border:2px solid var(--line);border-radius:24px;padding:12px;display:flex;flex-direction:column-reverse;gap:3px;align-self:start}
+.ladder div{display:flex;justify-content:space-between;padding:6px 12px;border-radius:99px;font-weight:800;font-size:15px;color:var(--soft)}
+.ladder div.safe{color:var(--ink)}
+.ladder div.done{color:var(--ok)}
+.ladder div.now{background:var(--sun);color:#1b1a08}
+.ladder i{font-style:normal}
+</style>
+<aside class="ladder" id="ladder" aria-label="Ödül merdiveni"></aside>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(5,18,17,.88);display:grid;place-items:center;padding:20px;z-index:5}
+.ov[hidden]{display:none}
+.ov .card{background:var(--stage);border:2px solid var(--sun);border-radius:28px;padding:28px;max-width:560px;width:100%;text-align:center}
+.ov h2{font-size:clamp(30px,5vw,44px);color:var(--sun);margin-bottom:8px}
+.ov input{width:100%;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);margin:12px 0;text-align:center}
+.ov p{font-size:18px}
+</style>
+<div class="ov" id="ov"><div class="card" id="ovc"></div></div>
+
+<script>
+{
+const LAD=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,1000000],SAFE=[3,7];
+const fmt=n=>n.toLocaleString('tr-TR');
+// [soru, doğru, yanlış1, yanlış2, yanlış3, açıklama, ipucu]
+const EASY=[
+['Arkadaşın sınav sonucunu görünce yumruğunu havaya kaldırıp "Evet!" diye bağırdı. Ne hissediyor?','Sevinç','Öfke','Korku','Utanç','Yumruğu havaya kaldırıp "Evet!" demek bir başarının sevincini gösterir.','Kollarına ve sesine bak.'],
+['Arkadaşının gözleri dolmuş, başı önde, sessizce oturuyor. Ne hissediyor?','Üzgün','Heyecanlı','Sıkılmış','Gururlu','Dolu gözler, öne eğik baş ve sessizlik genelde üzüntü işaretidir.','Gözleri ne anlatıyor?'],
+['Arkadaşın kaşlarını çatmış, dişlerini sıkıyor, sesi giderek yükseliyor. Ne hissediyor?','Kızgın','Mutlu','Utangaç','Şaşkın','Çatık kaşlar, sıkılan dişler ve yükselen ses öfkenin işaretleridir.','Kaşlar ve ses birlikte ne söylüyor?'],
+['Arkadaşın sahneye çıkmadan önce elleri titriyor ve sürekli aynı şeyi soruyor. Ne hissediyor?','Gergin, kaygılı','Kızgın','Sıkılmış','Kıskanç','Titreyen eller ve tekrar tekrar sormak kaygının işaretleri olabilir.','Sahneye çıkmak birçok kişiye ne hissettirir?'],
+['Arkadaşına hiç beklemediği bir sürpriz parti yapıldı; ağzı açık kaldı, gözleri büyüdü. Ne hissediyor?','Şaşkın','Sıkılmış','Üzgün','Kızgın','Açık ağız ve büyüyen gözler şaşkınlığı gösterir.','Partiyi bekliyor muydu?'],
+['Arkadaşın derste yanlış cevap verince birkaç kişi güldü. Yüzü kızardı, yere bakıyor. Ne hissediyor?','Utanmış','Gururlu','Mutlu','Rahat','Kızaran yüz ve yere bakmak utanmanın işaretidir.','Herkes sana gülse ne hissederdin?'],
+['Arkadaşın uzun bir toplantıda oturuyor; esniyor, sandalyede kıpırdanıyor, saate bakıyor. Ne hissediyor?','Sıkılmış','Korkmuş','Çok heyecanlı','Kızgın','Esnemek, kıpırdanmak ve saate bakmak sıkıldığını gösterir.','Saate neden bakar insan?'],
+['Arkadaşının yaptığı resim okul panosuna asıldı, herkese gösteriyor. Ne hissediyor?','Gururlu','Utanmış','Korkmuş','Üzgün','Emeğini herkese göstermek isteyen biri gurur duyuyordur.','Başarısını neden herkese gösteriyor?'],
+['Arkadaşın karanlık bir sokakta arkasından ses duyunca hızlandı, sürekli etrafına bakıyor. Ne hissediyor?','Korkmuş','Sıkılmış','Gururlu','Mutlu','Hızlanmak ve etrafı kontrol etmek korkunun işaretidir.','Karanlık ve beklenmedik bir ses...'],
+['Arkadaşın bir şey anlatırken sen sürekli telefonuna baktın. O da yarıda kesip "Boş ver" dedi. Ne hissediyor olabilir?','Dinlenmediğini hissedip kırılmış','Çok mutlu','Heyecanlı','Rahatlamış','"Boş ver" demek çoğu zaman "Beni dinlemiyorsun, kırıldım" demektir.','Sen telefondayken o ne düşündü?']
+];
+const MED=[
+['Arkadaşın "Çok güzel, harika!" dedi ama sesi düz, yüzü asık, gözlerini devirdi. Gerçekte ne düşünüyor?','Beğenmedi, iğneleme yapıyor','Çok beğendi','Çok heyecanlı','Korkuyor','Sözler olumlu ama ses ve yüz olumsuz. Buna iğneleme (ironi) denir. Sözlerden çok yüze ve sese bak.','Sözlerine değil, gözlerine ve sesine bak.'],
+['En yakın arkadaşın başka şehre taşınıyor. "Yeni evim çok büyük!" diyor ama sesi titriyor. Ne hissediyor?','Hem heyecanlı hem üzgün','Sadece mutlu','Sadece kızgın','Hiçbir şey hissetmiyor','İnsan aynı anda iki duyguyu birden hissedebilir.','Tek bir duygu mu olmak zorunda?'],
+['Yeni oyun konsolunu anlatırken arkadaşın "Hıı, iyi" deyip konuyu değiştirdi. Onun da çok istediğini ama alamadığını biliyorsun. Ne hissediyor olabilir?','Biraz kıskanmış ya da üzülmüş','Çok sevinmiş','Korkmuş','Gururlanmış','Kendi alamadığı bir şeyi dinlemek ona zor gelmiş olabilir.','O da aynı şeyi istiyordu.'],
+['Arkadaşın bugün her şeye kısa cevap veriyor. Sabah annesiyle tartıştığını söylemişti. Neden böyle olabilir?','Sabahki tartışma yüzünden hâlâ keyifsiz','Kesin sana kızgın','Çok mutlu','Seni tanımıyor','Bir arkadaşın keyifsizliği her zaman bizimle ilgili değildir.','Sabah ne olmuştu?'],
+['Biri arkadaşına şaka yaptı. Arkadaşın gülüyor ama elleri yumruk, sesi gergin. Ne hissediyor?','Şaka onu kırdı ama belli etmemeye çalışıyor','Şakaya bayıldı','Uykusu geldi','Heyecanlandı','Gülümseme bazen maskedir. Yumruk eller ve gergin ses başka bir şey anlatıyor.','Yüzü ile elleri aynı şeyi mi söylüyor?'],
+['15 dakikadır en sevdiğin konuyu anlatıyorsun. Arkadaşın saatine bakıyor, ayağını sallıyor, sadece "Hı hı" diyor. Ne hissediyor?','Sıkılmış, konu değiştirmek ya da gitmek istiyor','Çok merak ediyor','Kızgın','Üzgün','Saate bakmak ve kısa cevaplar "Sıra bende olsun" işaretidir. Ona bir soru sorup sözü verebilirsin.','"Hı hı" ne kadar ilgili bir cevap?'],
+['Arkadaşın beden dersinde takıma seçilen son kişi oldu. Ne hissediyor olabilir?','Dışlanmış ve üzgün','Gururlu','Rahatlamış','Heyecanlı','Son seçilmek insana istenmiyormuş gibi hissettirebilir.','En son seçilmek nasıl bir duygu?'],
+['Arkadaşına "Nasılsın?" diye sordun. "İyiyim" dedi ama gözleri kırmızı, sesi kısık. En iyi ne yapabilirsin?','"Emin misin? Konuşmak istersen buradayım" demek','"Tamam" deyip kendi konunu anlatmak','"Yalan söylüyorsun" demek','Herkese onun ağladığını söylemek','Söz ile görünüş uyuşmuyorsa nazikçe kapıyı açık bırakmak iyi bir yoldur.','Sözleri ile gözleri aynı şeyi söylüyor mu?'],
+['Arkadaşın haftalardır hazırlandığı yarışmayı kazanamadı ama "Zaten umurumda değildi" diyor. Aslında ne hissediyor olabilir?','Hayal kırıklığı','Gerçekten umursamıyor','Çok mutlu','Rahatlamış','Haftalarca hazırlanmak umursadığını gösterir. "Umurumda değil" demek üzüntüyü saklamanın bir yolu olabilir.','Haftalarca neden hazırlandı?'],
+['Arkadaş grubunda senin önerin seçildi. Bir arkadaşın kollarını kavuşturup sessizleşti. Ne hissediyor olabilir?','Kendi önerisi seçilmediği için hayal kırıklığı','Çok mutlu','Uykulu','Aç','Kavuşturulmuş kollar ve sessizlik hoşnutsuzluk işareti olabilir. Ona da söz vermek iyi olur.','Onun da bir önerisi var mıydı?']
+];
+const HARD=[
+['Arkadaşın yeni saç kesimini gösterdi; sen "Eskisi daha iyiydi" dedin. Yüzü düştü ve "Neyse" dedi. Ne hissetti, sen ne yapabilirsin?','Kırıldı; "Bu da çok yakışmış" diyerek düzeltmek','Hiçbir şey hissetmedi; konuşmaya devam etmek','Kızdı; ondan uzak durmak','Mutlu oldu; aynı şeyi tekrar söylemek','Düşen yüz ve "Neyse" kırıldığını gösterir. Fark edip düzeltmek arkadaşlığı korur.','"Neyse" demek ne anlatıyor?'],
+['Normalde çok konuşkan bir arkadaşın bir haftadır mesajlara geç cevap veriyor, buluşmalara gelmiyor. En iyi adım hangisi?','"Son zamanlarda farklısın, iyi misin?" diye sormak','Seni sevmediğine karar verip onu silmek','Kesin sana kızgın; sen de ona yazmamak','Herkese onun tuhaflaştığını anlatmak','Bir davranış birden değiştiyse altında bir sorun olabilir. Önce sormak en iyisidir.','Bu değişiklik ne zaman başladı?'],
+['Kardeşinin oyuncağını yanlışlıkla kırdın. Sana bağırdı, sonra ağlamaya başladı. Bağırmasının altındaki duygu neydi?','Üzüntü; oyuncak onun için değerliydi','Sevinç','Sıkılma','Gurur','Öfkenin altında çoğu zaman üzüntü ya da korku vardır.','Bağırdıktan sonra ne yaptı?'],
+['Arkadaşın sınıf başkanı seçildi ama "Ya beceremezsem?" diyor. Ne hissediyor?','Hem gururlu hem kaygılı','Sadece kızgın','Sadece sıkılmış','Hiç umursamıyor','Güzel bir haber de kaygı getirebilir. İki duygu bir arada olabilir.','"Ya beceremezsem?" ne duygusu?'],
+['Planı kendi istediğin gibi yapmak için diretiyorsun. Arkadaşların birbirine bakıp susuyor. Ne hissediyor olabilirler?','Bıkmış ya da rahatsız; söylemeye çekiniyorlar','Fikrine bayılmışlar','Çok heyecanlılar','Uykuları var','Susmak her zaman "evet" demek değildir. Birbirine bakmak çoğu zaman rahatsızlık işaretidir.','Neden birbirlerine bakıyorlar?'],
+['Arkadaşın sana "Sen hep kendi bildiğini okuyorsun!" diye bağırdı. Onun duygusunu anlamak için en iyi cevap hangisi?','"Seni ne zaman böyle hissettirdim?"','"Sen de öylesin!"','"Bağırma bana!"','"Neyse, boş ver."','Soru sormak, karşılık vermekten daha çok şey öğretir ve kavgayı büyütmez.','Hangi cevap konuşmayı sürdürür?'],
+['Bir arkadaşın son zamanlarda başkalarına kaba davranıyor ve çabuk sinirleniyor. Bunun altında ne olabilir?','Başka bir şey yüzünden stresli ya da mutsuz olabilir','Kesinlikle kötü biridir','Çok mutludur','Sinirlenmeyi seviyordur','Davranışın altında başka duygular olabilir. Bu kaba davranışı haklı çıkarmaz ama anlamamıza yardım eder.','Sinirin altında başka bir duygu olabilir mi?'],
+['Arkadaşın sana sürpriz yaptı ama sen sürprizlerden hoşlanmazsın ve gerildin. Ne yapmak en uygun?','"Teşekkürler, sürprizler beni biraz geriyor ama düşünmen çok güzel" demek','Ona bağırmak','Teşekkür etmeden gitmek','Ona küsmek','Arkadaşın seni mutlu etmek istiyordu. Hem teşekkür edip hem de kendi duygunu nazikçe söyleyebilirsin.','Arkadaşın bu sürprizi neden yaptı?'],
+['Herkes bir şakaya gülüyor ama bir arkadaşın gülmüyor, telefonuna bakıyor. Şaka onun sevdiği bir şey hakkındaydı. Ne hissediyor?','Kırılmış ya da dışlanmış','Çok eğleniyor','Şakayı hiç duymadı','Uykusu geldi','Şaka onun sevdiği bir şey hakkındaysa, gülmemesi kırıldığını gösterebilir.','Şaka kimin sevdiği bir şey hakkındaydı?'],
+['Arkadaşın bir gün çok neşeli, ertesi gün çok sessiz. En uygun davranış hangisi?','Duygular değişebilir; nazikçe nasıl olduğunu sormak','Neden değiştiğini zorla anlatmasını istemek','"Çok tuhafsın" demek','Onu görmezden gelmek','Herkesin duyguları gün içinde değişebilir. Nazikçe sormak ve zorlamamak en iyisidir.','Zorlamak mı, sormak mı?']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=q=>{const o=shuffle([0,1,2,3]);return{t:q[0],o:o.map(i=>q[1+i]),c:o.indexOf(0),e:q[5],h:q[6]}};
+let S,tm=null;
+function newGame(name){
+  S={name:name||'',qs:[...shuffle(EASY).slice(0,4),...shuffle(MED).slice(0,4),...shuffle(HARD).slice(0,4)].map(mk),i:0,phase:'ask',pick:null,gone:[],j:{f:0,h:0,g:0},info:null,over:null};
+}
+const won=()=>S.i>0?LAD[S.i-1]:0;
+const safeWon=()=>{let v=0;for(const s of SAFE)if(S.i>s)v=LAD[s];return v};
+function render(){
+  const q=S.qs[S.i];
+  $('qn').textContent=`${S.name?S.name+' · ':''}Soru ${S.i+1} / 12 · ${fmt(LAD[S.i])} puan`;
+  $('qt').textContent=q.t;
+  $('opts').innerHTML=q.o.map((t,k)=>{
+    let c='';if(S.gone.includes(k))c='gone';
+    if(S.pick===k&&S.phase==='lock')c='lock';
+    if(S.phase==='show'){if(k===q.c)c='ok';else if(k===S.pick)c='bad'}
+    return `<button class="o ${c}" data-k="${k}" ${S.phase!=='ask'||c==='gone'?'disabled':''}><b>${'ABCD'[k]}</b><span>${esc(t)}</span></button>`}).join('');
+  const inf=S.info;
+  $('info').innerHTML=inf?`<div class="info ${inf.c}">${inf.html}</div>`:'';
+  $('ctl').innerHTML=S.phase==='show'
+    ?(S.pick===q.c?(S.i<11?`<button class="go" id="nx">Sonraki soru</button>`:`<button class="go" id="fin">Büyük ödül!</button>`):`<button class="go" id="end">Sonucu gör</button>`)
+    :S.phase==='ask'&&S.i>0?`<button class="ghost" id="walk">Çekil (${fmt(won())} puanla)</button>`:'';
+  $('j50').disabled=S.j.f||S.phase!=='ask';$('j50').classList.toggle('used',!!S.j.f);
+  $('jhint').disabled=S.j.h||S.phase!=='ask';$('jhint').classList.toggle('used',!!S.j.h);
+  $('jgrp').disabled=S.j.g||S.phase!=='ask';$('jgrp').classList.toggle('used',!!S.j.g);
+  $('ladder').innerHTML=LAD.map((v,k)=>`<div class="${k===S.i?'now':k<S.i?'done':''} ${SAFE.includes(k)?'safe':''}"><i>${k+1}</i><span>${fmt(v)}${SAFE.includes(k)?' · baraj':''}</span></div>`).join('');
+  overlay();
+}
+function overlay(){
+  const ov=$('ov'),c=$('ovc');
+  if(S.over===null&&S.started){ov.hidden=true;return}
+  ov.hidden=false;
+  if(!S.started){c.innerHTML=`<h2>Duygu Milyoneri</h2><p>12 soru, 3 joker. Arkadaşın ne hissediyor? Doğru şıkkı bul, merdiveni tırman!</p><input id="nm" placeholder="Yarışmacının adı (isteğe bağlı)" value="${esc(S.name)}" aria-label="Yarışmacının adı"><button class="go" id="startb">Yarışmaya başla</button>`;return}
+  const t=S.over;
+  c.innerHTML=`<h2>${t.w?'Duygu Milyoneri!':t.walk?'Akıllıca bir karar':'Yarışma bitti'}</h2><p>${S.name?esc(S.name)+', ':''}${fmt(t.pts)} puan kazandın.</p><p style="color:var(--soft)">${t.w?'12 sorunun hepsinde duyguyu doğru okudun.':'Hangi soru en zordu? Neden?'}</p><button class="go" id="again">Yeni yarışmacı</button>`;
+}
+function answer(k){
+  const q=S.qs[S.i];S.pick=k;S.phase='lock';S.info={c:'',html:'<strong>Son kararın mı?</strong>Cevap kilitlendi…'};render();
+  clearInterval(tm);tm=setTimeout(()=>{
+    S.phase='show';const ok=k===q.c;
+    S.info={c:ok?'ok':'bad',html:`<strong>${ok?'Doğru!':'Maalesef yanlış'}</strong>${ok?'':`Doğru cevap: ${esc(q.o[q.c])}. `}${esc(q.e)}`};
+    render();
+  },1600);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.classList.contains('o')){answer(+b.dataset.k);return}
+  const q=S.qs?.[S.i];
+  switch(b.id){
+    case 'startb':S.name=($('nm').value||'').trim();S.started=1;render();break;
+    case 'again':newGame(S.name);render();break;
+    case 'nx':clearInterval(tm);S.i++;S.phase='ask';S.pick=null;S.gone=[];S.info=null;render();break;
+    case 'fin':S.i=12;S.over={w:1,pts:LAD[11]};render();break;
+    case 'end':S.over={pts:safeWon()};render();break;
+    case 'walk':S.over={walk:1,pts:won()};render();break;
+    case 'j50':{S.j.f=1;S.gone=shuffle([0,1,2,3].filter(k=>k!==q.c)).slice(0,2);S.info={c:'hint',html:'<strong>Yarı yarıya</strong>İki yanlış şık kaldırıldı.'};render();break}
+    case 'jhint':S.j.h=1;S.info={c:'hint',html:`<strong>İpucu</strong>${esc(q.h)}`};render();break;
+    case 'jgrp':{S.j.g=1;let s=30;const draw=()=>{S.info={c:'hint',html:`<strong>Gruba danış</strong>Grup birlikte tartışsın, karar yarışmacının.<div class="timer">${s}</div>`};render()};draw();clearInterval(tm);tm=setInterval(()=>{s--;if(s<0||S.phase!=='ask'){clearInterval(tm);return}draw()},1000);break}
+  }
+});
+function start(d){if(d&&d.qs){S=d;if(S.phase==='lock')S.phase='ask',S.pick=null}else newGame('');render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
