@@ -101,6 +101,11 @@ main{max-width:1180px;margin:auto;padding:18px 16px 40px;display:grid;grid-templ
 
 <script>
 {
+/* daha önce çıkanları bu tarayıcıda hatırlar, önce görülmeyenleri getirir */
+const memo=k=>{let s=[];try{s=JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){}if(!Array.isArray(s))s=[];
+  const id=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  return{saw(t){const i=id(t);s=s.filter(x=>x!==i);s.push(i);try{localStorage.setItem('hadi-'+k,JSON.stringify(s))}catch(e){}},
+    order(a,f=x=>x){const w=new Map(a.map(x=>{const r=s.indexOf(id(f(x)));return[x,r<0?Math.random():1+r/s.length+Math.random()*.4]}));return[...a].sort((x,y)=>w.get(x)-w.get(y))}}};
 const LAD=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,1000000],SAFE=[3,7];
 const fmt=n=>n.toLocaleString('tr-TR');
 // [soru, doğru, yanlış1, yanlış2, yanlış3, açıklama, ipucu]
@@ -114,7 +119,17 @@ const EASY=[
 ['Arkadaşın uzun bir toplantıda oturuyor; esniyor, sandalyede kıpırdanıyor, saate bakıyor. Ne hissediyor?','Sıkılmış','Korkmuş','Çok heyecanlı','Kızgın','Esnemek, kıpırdanmak ve saate bakmak sıkıldığını gösterir.','Saate neden bakar insan?'],
 ['Arkadaşının yaptığı resim okul panosuna asıldı, herkese gösteriyor. Ne hissediyor?','Gururlu','Utanmış','Korkmuş','Üzgün','Emeğini herkese göstermek isteyen biri gurur duyuyordur.','Başarısını neden herkese gösteriyor?'],
 ['Arkadaşın karanlık bir sokakta arkasından ses duyunca hızlandı, sürekli etrafına bakıyor. Ne hissediyor?','Korkmuş','Sıkılmış','Gururlu','Mutlu','Hızlanmak ve etrafı kontrol etmek korkunun işaretidir.','Karanlık ve beklenmedik bir ses...'],
-['Arkadaşın bir şey anlatırken sen sürekli telefonuna baktın. O da yarıda kesip "Boş ver" dedi. Ne hissediyor olabilir?','Dinlenmediğini hissedip kırılmış','Çok mutlu','Heyecanlı','Rahatlamış','"Boş ver" demek çoğu zaman "Beni dinlemiyorsun, kırıldım" demektir.','Sen telefondayken o ne düşündü?']
+['Arkadaşın bir şey anlatırken sen sürekli telefonuna baktın. O da yarıda kesip "Boş ver" dedi. Ne hissediyor olabilir?','Dinlenmediğini hissedip kırılmış','Çok mutlu','Heyecanlı','Rahatlamış','"Boş ver" demek çoğu zaman "Beni dinlemiyorsun, kırıldım" demektir.','Sen telefondayken o ne düşündü?'],
+['Arkadaşın yarın tatile gidiyor. Yerinde duramıyor, sürekli bavulunu açıp kapatıyor. Ne hissediyor?','Heyecanlı','Üzgün','Sıkılmış','Kızgın','Yerinde duramamak ve hazırlığı tekrar tekrar kontrol etmek heyecanı gösterir.','Yarın ne olacak?'],
+['Arkadaşın bir yudum süt içti, yüzünü buruşturup bardağı hemen itti. Ne hissediyor?','Tiksinmiş','Gururlu','Korkmuş','Heyecanlı','Buruşan yüz ve bardağı itmek tadın hiç hoşuna gitmediğini gösterir.','Süt bozuk olabilir mi?'],
+['Arkadaşın gece geç yattı. Gözlerini ovuşturuyor, başını sıraya koyuyor. Nasıl hissediyor?','Yorgun','Kızgın','Şaşkın','Kıskanç','Göz ovuşturmak ve başını koymak yorgunluğun işaretleridir.','Dün gece ne olmuş?'],
+['Arkadaşın kaybolan kedisini bulunca derin bir "Oh!" çekti, omuzları gevşedi. Ne hissediyor?','Rahatlamış','Sıkılmış','Kızgın','Utanmış','Derin bir "Oh!" ve gevşeyen omuzlar rahatlamayı gösterir.','Kedi bulunmadan önce ne hissediyordu?'],
+['Arkadaşın matematik sorusuna bakıyor, kaşını kaldırıp başını kaşıyor. Ne hissediyor?','Kafası karışmış','Çok mutlu','Korkmuş','Gururlu','Kalkan kaş ve baş kaşımak çoğu zaman "Bunu anlamadım" demektir.','Soruyu anlamış gibi mi görünüyor?'],
+['Arkadaşına hasta olduğu gün çorba götürdün. Gülümsedi ve elini kalbine koydu. Ne hissediyor?','Minnettar','Kızgın','Korkmuş','Sıkılmış','Gülümseyip elini kalbine koymak "Çok teşekkür ederim" demenin bir yoludur.','Ona iyi bir şey yaptın.'],
+['Yeni okulunda ilk günü. Arkadaşın teneffüste tek başına bankta oturuyor, diğerlerine bakıyor. Ne hissediyor olabilir?','Yalnız','Çok neşeli','Kızgın','Gururlu','Kimseyi tanımayan biri diğerlerine bakıyorsa yanlarında olmak istiyor olabilir.','Yanında kimse var mı?'],
+['Arkadaşın sırada beklerken ayağını hızlı hızlı yere vuruyor ve "Hadi ama!" diyor. Ne hissediyor?','Sabırsız','Üzgün','Utanmış','Korkmuş','Ayağını vurmak ve "Hadi ama!" demek beklemekten yorulduğunu gösterir.','Beklemeyi seviyor mu?'],
+['Arkadaşın ormanda hiç görmediği bir böcek buldu. Eğilip bakıyor, peş peşe soru soruyor. Ne hissediyor?','Meraklı','Sıkılmış','Kızgın','Üzgün','Yaklaşıp bakmak ve soru sormak merakın işaretidir.','Sorular neden soruluyor?'],
+['Arkadaşının dedesi hastanede. Telefon her çaldığında irkiliyor, ellerini ovuşturuyor. Ne hissediyor?','Endişeli','Mutlu','Sıkılmış','Gururlu','Sevdiği biri için endişelenen insan her telefonda kötü haber almaktan korkabilir.','Telefondan ne bekliyor?']
 ];
 const MED=[
 ['Arkadaşın "Çok güzel, harika!" dedi ama sesi düz, yüzü asık, gözlerini devirdi. Gerçekte ne düşünüyor?','Beğenmedi, iğneleme yapıyor','Çok beğendi','Çok heyecanlı','Korkuyor','Sözler olumlu ama ses ve yüz olumsuz. Buna iğneleme (ironi) denir. Sözlerden çok yüze ve sese bak.','Sözlerine değil, gözlerine ve sesine bak.'],
@@ -126,7 +141,17 @@ const MED=[
 ['Arkadaşın beden dersinde takıma seçilen son kişi oldu. Ne hissediyor olabilir?','Dışlanmış ve üzgün','Gururlu','Rahatlamış','Heyecanlı','Son seçilmek insana istenmiyormuş gibi hissettirebilir.','En son seçilmek nasıl bir duygu?'],
 ['Arkadaşına "Nasılsın?" diye sordun. "İyiyim" dedi ama gözleri kırmızı, sesi kısık. En iyi ne yapabilirsin?','"Emin misin? Konuşmak istersen buradayım" demek','"Tamam" deyip kendi konunu anlatmak','"Yalan söylüyorsun" demek','Herkese onun ağladığını söylemek','Söz ile görünüş uyuşmuyorsa nazikçe kapıyı açık bırakmak iyi bir yoldur.','Sözleri ile gözleri aynı şeyi söylüyor mu?'],
 ['Arkadaşın haftalardır hazırlandığı yarışmayı kazanamadı ama "Zaten umurumda değildi" diyor. Aslında ne hissediyor olabilir?','Hayal kırıklığı','Gerçekten umursamıyor','Çok mutlu','Rahatlamış','Haftalarca hazırlanmak umursadığını gösterir. "Umurumda değil" demek üzüntüyü saklamanın bir yolu olabilir.','Haftalarca neden hazırlandı?'],
-['Arkadaş grubunda senin önerin seçildi. Bir arkadaşın kollarını kavuşturup sessizleşti. Ne hissediyor olabilir?','Kendi önerisi seçilmediği için hayal kırıklığı','Çok mutlu','Uykulu','Aç','Kavuşturulmuş kollar ve sessizlik hoşnutsuzluk işareti olabilir. Ona da söz vermek iyi olur.','Onun da bir önerisi var mıydı?']
+['Arkadaş grubunda senin önerin seçildi. Bir arkadaşın kollarını kavuşturup sessizleşti. Ne hissediyor olabilir?','Kendi önerisi seçilmediği için hayal kırıklığı','Çok mutlu','Uykulu','Aç','Kavuşturulmuş kollar ve sessizlik hoşnutsuzluk işareti olabilir. Ona da söz vermek iyi olur.','Onun da bir önerisi var mıydı?'],
+['Arkadaşına en sevdiği oyunu sordun. Gözleri parladı, eğildi, hızlı hızlı anlatmaya başladı. Bu ne demek?','Konuyu çok seviyor, konuşmak istiyor','Bir an önce gitmek istiyor','Sana kızmış durumda','Konudan sıkılmış durumda','Parlayan gözler ve hızlanan konuşma ilgiyi gösterir. Bir takip sorusu onu mutlu eder.','Gözleri ve hızı ne anlatıyor?'],
+['Arkadaşın "Olur, gelirim" dedi ama cevabı çok uzun düşündü ve sesi kısıktı. Ne hissediyor olabilir?','Gelmek konusunda kararsız','Gelmek için çok hevesli','Sana çok kızgın','Seni hiç duymamış','Uzun duraksama ve kısık ses kararsızlık işareti olabilir. "İstemezsen sorun değil" diyebilirsin.','Cevabı neden geç geldi?'],
+['Arkadaşına "Gözlüğün mü değişti?" dedin. Hemen eliyle gözlüğünü kapattı. Ne hissediyor olabilir?','Gözlüğünden çekiniyor','Gözlüğünü göstermek istiyor','Seni tanıyamıyor','Uykusu gelmiş','Bir şeyi eliyle kapatmak çoğu zaman o konuda çekindiğini gösterir. "Yakışmış" demek iyi gelebilir.','İnsan neyi saklamak ister?'],
+['Arkadaşın sana hediye verdi ve yüzüne dikkatle bakıyor. Ne bekliyor?','Beğenip beğenmediğini merak ediyor','Hediyeyi geri almak istiyor','Bir an önce gitmek istiyor','Seninle kavga etmek istiyor','Hediye veren kişi tepkini merak eder. Teşekkür edip bir şey söylemek onu mutlu eder.','Hediyeyi neden seçti?'],
+['İki arkadaşın fısıldaşıyordu. Sen gelince sustular ve gülümsediler. Yarın senin doğum günün. Ne oluyor olabilir?','Sana sürpriz hazırlıyor olabilirler','Seni kesinlikle sevmiyorlar','Seninle küsmüşler','Seni hiç görmediler','Susmak her zaman kötü bir şey demek değildir. İpuçlarına birlikte bakmak gerekir.','Yarın hangi gün?'],
+['Arkadaşın sana kızgın bir sesle "Neredeydin? Seni çok aradım!" dedi. Kızgınlığın altında ne olabilir?','Senin için endişelenmiş','Seni hiç merak etmemiş','Çok eğlenmiş','Kendisiyle gurur duymuş','Merak eden insan bazen kızgın gibi konuşur. "Haber vermeliydim" demek onu rahatlatır.','Seni neden aradı?'],
+['Ödevine yardım ettiğin arkadaşın "Neyse, ben kendim yaparım" deyip kâğıdı çekti. Ne hissediyor olabilir?','Kendi başına yapabilmek istiyor','Sana hediye vermek istiyor','Çok korkmuş','Çok neşeli','Bazen yardım fazla gelebilir. "İstersen sor, buradayım" demek yeterlidir.','Kâğıdı neden kendine çekti?'],
+['Arkadaşın yeni arkadaşlarının yanında sana hiç bakmadı, sen gidince arkandan baktı. Ne hissediyor olabilir?','Çekindi ama aklı sende kaldı','Seni tamamen unuttu','Çok eğlendi','Seni tanımadı','Arkandan bakması seni önemsediğini gösterebilir. Sonra ikiniz yalnızken sorabilirsin.','Sen gidince ne yaptı?'],
+['Öğretmen "Kim anlatmak ister?" dedi. Arkadaşın hemen yere baktı ve kitabını karıştırmaya başladı. Ne hissediyor?','Seçilmek istemiyor, çekiniyor','Anlatmak için can atıyor','Öğretmene kızgın','Çok gururlu','Göz temasından kaçmak "Beni seçme" demenin sessiz bir yoludur.','Neden öğretmene bakmıyor?'],
+['Arkadaşın filmin sonunda gülümsüyordu ama gözlerinden yaş geliyordu. Ne hissediyor olabilir?','Çok duygulanmış','Çok kızmış','Çok sıkılmış','Çok korkmuş','Gözyaşı her zaman üzüntü demek değildir. İnsan mutlu ya da duygulanmış olduğunda da ağlayabilir.','Gözyaşı sadece üzülünce mi gelir?']
 ];
 const HARD=[
 ['Arkadaşın yeni saç kesimini gösterdi; sen "Eskisi daha iyiydi" dedin. Yüzü düştü ve "Neyse" dedi. Ne hissetti, sen ne yapabilirsin?','Kırıldı; "Bu da çok yakışmış" diyerek düzeltmek','Hiçbir şey hissetmedi; konuşmaya devam etmek','Kızdı; ondan uzak durmak','Mutlu oldu; aynı şeyi tekrar söylemek','Düşen yüz ve "Neyse" kırıldığını gösterir. Fark edip düzeltmek arkadaşlığı korur.','"Neyse" demek ne anlatıyor?'],
@@ -138,15 +163,26 @@ const HARD=[
 ['Bir arkadaşın son zamanlarda başkalarına kaba davranıyor ve çabuk sinirleniyor. Bunun altında ne olabilir?','Başka bir şey yüzünden stresli ya da mutsuz olabilir','Kesinlikle kötü biridir','Çok mutludur','Sinirlenmeyi seviyordur','Davranışın altında başka duygular olabilir. Bu kaba davranışı haklı çıkarmaz ama anlamamıza yardım eder.','Sinirin altında başka bir duygu olabilir mi?'],
 ['Arkadaşın sana sürpriz yaptı ama sen sürprizlerden hoşlanmazsın ve gerildin. Ne yapmak en uygun?','"Teşekkürler, sürprizler beni biraz geriyor ama düşünmen çok güzel" demek','Ona bağırmak','Teşekkür etmeden gitmek','Ona küsmek','Arkadaşın seni mutlu etmek istiyordu. Hem teşekkür edip hem de kendi duygunu nazikçe söyleyebilirsin.','Arkadaşın bu sürprizi neden yaptı?'],
 ['Herkes bir şakaya gülüyor ama bir arkadaşın gülmüyor, telefonuna bakıyor. Şaka onun sevdiği bir şey hakkındaydı. Ne hissediyor?','Kırılmış ya da dışlanmış','Çok eğleniyor','Şakayı hiç duymadı','Uykusu geldi','Şaka onun sevdiği bir şey hakkındaysa, gülmemesi kırıldığını gösterebilir.','Şaka kimin sevdiği bir şey hakkındaydı?'],
-['Arkadaşın bir gün çok neşeli, ertesi gün çok sessiz. En uygun davranış hangisi?','Duygular değişebilir; nazikçe nasıl olduğunu sormak','Neden değiştiğini zorla anlatmasını istemek','"Çok tuhafsın" demek','Onu görmezden gelmek','Herkesin duyguları gün içinde değişebilir. Nazikçe sormak ve zorlamamak en iyisidir.','Zorlamak mı, sormak mı?']
+['Arkadaşın bir gün çok neşeli, ertesi gün çok sessiz. En uygun davranış hangisi?','Duygular değişebilir; nazikçe nasıl olduğunu sormak','Neden değiştiğini zorla anlatmasını istemek','"Çok tuhafsın" demek','Onu görmezden gelmek','Herkesin duyguları gün içinde değişebilir. Nazikçe sormak ve zorlamamak en iyisidir.','Zorlamak mı, sormak mı?'],
+['Arkadaşın sana "Dürüst ol, resmim nasıl?" dedi. Pek beğenmedin. En uygun cevap hangisi?','"Renkleri sevdim. Yüzü biraz daha büyük olabilir"','"Çok kötü olmuş, baştan yap"','"Hayatımda gördüğüm en güzel resim"','"Bilmem, bana sorma"','Önce beğendiğin bir yanı, sonra bir öneriyi söylemek hem dürüst hem naziktir.','Hem dürüst hem nazik olan hangisi?'],
+['Arkadaşın sınavdan 60 aldı ve üzgün. Sen 95 aldın. Sana notunu sordu. En uygun cevap hangisi?','"95 aldım. Senin için zor muydu, birlikte bakalım mı?"','"95 aldım, çok kolaydı zaten"','"Söylemem, sen üzülürsün"','"Senden çok daha iyi aldım"','Doğruyu söylerken onun duygusunu da düşünmüş olursun.','Doğruyu söyleyip onu da düşünen hangisi?'],
+['Bir arkadaşın "Kimse beni anlamıyor" dedi. En iyi ilk cevap hangisi?','"Bu zor olmalı. Anlatmak ister misin?"','"Saçmalama, herkes anlıyor"','"Beni de kimse anlamıyor, dinle bak..."','"Sen de kendini anlatmıyorsun"','Önce duygusunu kabul edip dinlemek, çözüm ya da kendi hikâyeni anlatmaktan önce gelir.','Hangisi onu dinlemeye başlar?'],
+['Arkadaşın sana çok kızdı ama nedenini bilmiyorsun. En uygun adım hangisi?','"Seni kırdım galiba, ne oldu?" diye sormak','Nedenini bilmeden ondan uzaklaşmak','Diğer arkadaşlara onu şikâyet etmek','Sen de ona aynı şekilde kızmak','Bilmediğin zaman sormak en kısa yoldur. Tahmin etmek zorunda değilsin.','Nedenini en iyi kim bilir?'],
+['Arkadaşının köpeği öldü. "Üzülme, yenisini alırsınız" dedin ve daha çok ağladı. Neden?','Köpeğinin yeri kolay dolmaz; üzüntüsü küçümsenmiş gibi geldi','Yeni bir köpek almaktan çok korktu','Senin köpeğini kıskandı','Söylediğini hiç duymadı','İyi niyetle söylenen söz de kırabilir. "Çok üzüldüm, onu çok seviyordun" demek daha iyi gelir.','Köpeği onun için ne demekti?'],
+['Arkadaşın seni son dakikada ekti ve "Annem izin vermedi" dedi. Sonra parkta fotoğrafını gördün. En uygun adım hangisi?','"Fotoğrafını gördüm, kafam karıştı. Ne oldu?" diye sormak','Fotoğrafın altına "Yalancı!" yazmak','Hiçbir şey sormadan arkadaşlığı bitirmek','Annesini arayıp şikâyet etmek','Fotoğraf eski olabilir ya da söyleyemediği bir şey vardır. Önce sormak gerçeği öğrenmeni sağlar.','Fotoğrafın ne zaman çekildiğini biliyor musun?'],
+['Yeni gelen öğrenci sana hep kısa cevap veriyor. Arkadaşın "Kendini beğenmiş" dedi. Başka ne olabilir?','Utangaç olabilir ya da ortama alışmaya çalışıyordur','Kesinlikle seni sevmiyordur','Mutlaka çok kızgındır','Kimseyle hiç konuşmak istemiyordur','Aynı davranışın birçok nedeni olabilir. Hemen karar vermek yerine zaman tanımak iyidir.','Sen yeni bir okulda nasıl davranırdın?'],
+['Arkadaşın gururla şiirini okudu ama iki kişi güldü. Sana bakıp zorla gülümsedi. Ondan ne anlıyorsun?','Utandı ve senden destek bekliyor','Çok eğlendi ve yine okumak istiyor','Sana kızdı ve gitmeni istiyor','Şiirini unuttu ve hatırlamaya çalışıyor','Zor bir anda birine bakmak yardım istemek olabilir. Alkışlamak ya da "Ben beğendim" demek ona güç verir.','Neden tam o anda sana baktı?'],
+['Arkadaşın "Sen git, ben yalnız iyiyim" dedi ama yavaşça yürüyor ve arkasına bakıyor. En uygun davranış hangisi?','"Yanında yürüyebilirim, ister misin?" diye sormak','"Tamam" deyip koşarak gitmek','Hiç sormadan kolundan tutmak','"Karar ver artık!" demek','Sözü ile davranışı farklı. Bir kez daha nazikçe sormak iyi olur. Yine hayır derse saygı duyarsın.','Neden arkasına bakıyor?'],
+['Grupta biri sürekli şaka yapıyor. Bugün hiç şaka yapmadı ve herkes "Ne oldu sana?" diye güldü. Ne hissediyor olabilir?','Üzgün olduğunu fark etmelerini istiyor olabilir','Çok neşeli ve bunu saklıyor olabilir','Arkadaşlarını hiç tanımıyor olabilir','Yeni bir şaka hazırlıyor olmalı','Hep neşeli görünen insanlar da üzülür. Yalnızken "Bugün nasılsın?" diye sormak iyi gelir.','Komik insanlar hiç üzülmez mi?']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mk=q=>{const o=shuffle([0,1,2,3]);return{t:q[0],o:o.map(i=>q[1+i]),c:o.indexOf(0),e:q[5],h:q[6]}};
+const M=memo('duygu'),pick=a=>M.order(a,q=>q[0]).slice(0,4);
 let S,tm=null;
 function newGame(name){
-  S={name:name||'',qs:[...shuffle(EASY).slice(0,4),...shuffle(MED).slice(0,4),...shuffle(HARD).slice(0,4)].map(mk),i:0,phase:'ask',pick:null,gone:[],j:{f:0,h:0,g:0},info:null,over:null};
+  S={name:name||'',qs:[...pick(EASY),...pick(MED),...pick(HARD)].map(mk),i:0,phase:'ask',pick:null,gone:[],j:{f:0,h:0,g:0},info:null,over:null};
 }
 const won=()=>S.i>0?LAD[S.i-1]:0;
 const safeWon=()=>{let v=0;for(const s of SAFE)if(S.i>s)v=LAD[s];return v};
@@ -191,10 +227,10 @@ document.addEventListener('click',e=>{
   if(b.classList.contains('o')){answer(+b.dataset.k);return}
   const q=S.qs?.[S.i];
   switch(b.id){
-    case 'startb':S.name=($('nm').value||'').trim();S.started=1;render();break;
+    case 'startb':S.name=($('nm').value||'').trim();S.started=1;M.saw(S.qs[0].t);render();break;
     case 'again':newGame(S.name);render();break;
-    case 'nx':clearInterval(tm);S.i++;S.phase='ask';S.pick=null;S.gone=[];S.info=null;render();break;
-    case 'fin':S.i=12;S.over={w:1,pts:LAD[11]};render();break;
+    case 'nx':clearInterval(tm);S.i++;M.saw(S.qs[S.i].t);S.phase='ask';S.pick=null;S.gone=[];S.info=null;render();break;
+    case 'fin':S.over={w:1,pts:LAD[11]};render();break;
     case 'end':S.over={pts:safeWon()};render();break;
     case 'walk':S.over={walk:1,pts:won()};render();break;
     case 'j50':{S.j.f=1;S.gone=shuffle([0,1,2,3].filter(k=>k!==q.c)).slice(0,2);S.info={c:'hint',html:'<strong>Yarı yarıya</strong>İki yanlış şık kaldırıldı.'};render();break}

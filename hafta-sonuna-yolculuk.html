@@ -112,6 +112,11 @@ button.small{font-size:15px;min-height:38px;padding:6px 14px;border-radius:11px}
 
 <script>
 {
+/* daha önce çıkanları bu tarayıcıda hatırlar, önce görülmeyenleri getirir */
+const memo=k=>{let s=[];try{s=JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){}if(!Array.isArray(s))s=[];
+  const id=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  return{saw(t){const i=id(t);s=s.filter(x=>x!==i);s.push(i);try{localStorage.setItem('hadi-'+k,JSON.stringify(s))}catch(e){}},
+    order(a,f=x=>x){const w=new Map(a.map(x=>{const r=s.indexOf(id(f(x)));return[x,r<0?Math.random():1+r/s.length+Math.random()*.4]}));return[...a].sort((x,y)=>w.get(x)-w.get(y))}}};
 const DECKS={
  mavi:{ad:'Kendimi Tanıyorum',kisa:'Ben',kart:[
   ['Anlat','İyi olduğun bir şey ne? Bunu nereden biliyorsun?'],
@@ -179,6 +184,75 @@ const DECKS={
   ['Seç','Bir şeyi yapmayı unuttun. Bahane mi bulursun, “Unuttum, şimdi yapıyorum” mu dersin?'],
   ['Canlandır','Bir arkadaşına “Bugün biraz yalnız kalmak istiyorum” de, onu kırmadan.']]}
 };
+/* ikinci kart takımı */
+const EK={
+ mavi:[
+  ['Anlat','Seni en çok heyecanlandıran konu ne? Neden?'],
+  ['Seç','Yeni bir yere giderken: önceden bilgi mi istersin, sürpriz mi olsun?'],
+  ['Anlat','Hangi ses, ışık ya da koku seni rahatsız eder? Böyle olunca sana ne iyi gelir?'],
+  ['Çöz','“Telefonunun ekranı çatladı.” Bu sorun 1–5 arası kaç puan? Tepkin kaç puan olmalı?'],
+  ['Anlat','Eskiden zor bulduğun ama artık yapabildiğin bir şey.'],
+  ['Seç','Yorulduğunda: sessiz bir köşe mi, sevdiğin bir müzik mi?'],
+  ['Anlat','Bugünkü enerjin 1–10 arası kaç? Onu bir puan artıracak şey ne?'],
+  ['Çöz','“Yarınki gezi iptal oldu.” İçinden geçen ilk düşünce ne? Daha sakin bir düşünce bul.'],
+  ['Anlat','Birinin sana yardım etmesini istediğin bir konu.'],
+  ['Seç','Hata yapınca kendine ne dersin: “Beceremedim” mi, “Tekrar denerim” mi?'],
+  ['Anlat','Heyecanlandığında vücudunda neler değişir?'],
+  ['Anlat','Bir yıl sonraki kendine bir cümle söyle.']],
+ kirmizi:[
+  ['Canlandır','Sadece yüzünle “şaşırdım” göster. Grup tahmin etsin.'],
+  ['Canlandır','“Tamam.” de: bir kez kızgın, bir kez neşeli, bir kez üzgün.'],
+  ['Çöz','Arkadaşın sen konuşurken ayaklarını kapıya çevirdi. Ne istiyor olabilir?'],
+  ['Canlandır','Yorgun birinin odaya girişini göster.'],
+  ['Seç','Arkadaşın üzgün: hemen sarılır mısın, “Sarılmamı ister misin?” diye sorar mısın?'],
+  ['Çöz','Öğretmen konuşmayı kesip sınıfa sessizce bakıyor. Ne demek istiyor?'],
+  ['Canlandır','Sözsüz bir şekilde “Bilmiyorum” ve “Harika!” de.'],
+  ['Anlat','Biriyle konuşurken göz teması senin için nasıl? Zorsa yerine ne yapabilirsin?'],
+  ['Canlandır','“Merhaba”yı çok sessiz, çok yüksek, sonra tam ayarında söyle.'],
+  ['Çöz','Arkadaşın “Komikmiş” dedi ama hiç gülmedi. Ne düşünüyor olabilir?'],
+  ['Canlandır','Sabırsız birini göster, grup bulsun.'],
+  ['Seç','Kütüphanede arkadaşını gördün: seslenir misin, el mi sallarsın?']],
+ yesil:[
+  ['Canlandır','Birine “Bugün nasılsın?” diye sor ve cevabına göre ikinci bir soru sor.'],
+  ['Çöz','Arkadaşın “Dün sinemaya gittim” dedi. Sorabileceğin üç soru söyle.'],
+  ['Seç','Arkadaşın çok konuştu, sen de bir şey söylemek istiyorsun: sözünü keser misin, bir duraklama mı beklersin?'],
+  ['Canlandır','Telefonda arkadaşını ara, buluşmayı teklif et ve kapat.'],
+  ['Anlat','Birinin seni gerçekten dinlediğini nereden anlarsın?'],
+  ['Çöz','Arkadaşının söylediği bir kelimeyi anlamadın. Ne dersin?'],
+  ['Canlandır','Konudan konuya geç: “Bu bana şunu hatırlattı…” diye başla.'],
+  ['Seç','Grupta herkes futbol konuşuyor, sen bilmiyorsun: susar mısın, bir soru mu sorarsın?'],
+  ['Canlandır','Yanındakinin söylediği son cümleyi kendi cümlenle tekrar et: “Yani sen…”'],
+  ['Çöz','Mesajına “hmm” cevabı geldi. Şimdi ne yazarsın?'],
+  ['Canlandır','Yeni tanıştığın birine sorabileceğin bir soruyu gruptan birine sor.'],
+  ['Anlat','Sohbet etmesi en kolay konu senin için hangisi? Karşındaki sevmezse ne yaparsın?']],
+ mor:[
+  ['Çöz','İki arkadaşın kavga etti, ikisi de seni kendi tarafında istiyor. Ne yaparsın?'],
+  ['Canlandır','Oyunu kazanan arkadaşını içten bir şekilde tebrik et.'],
+  ['Anlat','Arkadaşınla ortak bir yönün ve farklı bir yönün.'],
+  ['Seç','Arkadaşın yanlış bir bilgi söyledi: herkesin içinde mi düzeltirsin, sonra mı söylersin?'],
+  ['Çöz','Arkadaşın hasta, bir haftadır yok. Ona nasıl destek olursun?'],
+  ['Canlandır','Yalnız oturan birini oyuna çağır.'],
+  ['Anlat','Bir arkadaşın sana güvenebileceğini nereden anlar?'],
+  ['Çöz','Arkadaşın senden, öğretmene yalan söylemeni istiyor. Ne dersin?'],
+  ['Canlandır','Arkadaşına onu neden sevdiğini bir cümleyle söyle.'],
+  ['Seç','Arkadaşın bugün konuşmak istemiyor: ısrar mı edersin, biraz zaman mı verirsin?'],
+  ['Çöz','Bir arkadaşının şakası seni kırdı ama o fark etmedi. Ne yaparsın?'],
+  ['Anlat','Yeni bir arkadaş edinmek için atılabilecek ilk küçük adım ne?']],
+ turuncu:[
+  ['Canlandır','Oyunda sıranın sana gelmediğini kibarca söyle.'],
+  ['Canlandır','“Şu an çok yoruldum, beş dakika mola verebilir miyim?” cümlesini kendi sözlerinle söyle.'],
+  ['Çöz','Biri senden izinsiz fotoğrafını çekti. Ne dersin?'],
+  ['Seç','Bir işi tek başına yapamıyorsun: bırakır mısın, yardım mı istersin?'],
+  ['Canlandır','Sana sarılmak isteyen birine kibarca “Sarılmayalım, el sallayalım” de.'],
+  ['Çöz','Berber saçını istediğinden kısa kesiyor. O anda ne söylersin?'],
+  ['Canlandır','Bir duyguyu “Ben … hissettim, çünkü …” kalıbıyla söyle.'],
+  ['Seç','Arkadaşların tehlikeli bir şey yapmak istiyor: onlara uyar mısın, “Ben yokum” mu dersin?'],
+  ['Canlandır','Mağazada görevliye aradığın şeyi sor.'],
+  ['Çöz','Öğretmen seni yanlışlıkla başkasının yaptığı bir şey için uyardı. Nasıl açıklarsın?'],
+  ['Canlandır','Bir arkadaşının önerisine kibarca “Hayır, teşekkürler” de ve başka bir öneri sun.'],
+  ['Anlat','Fikrini söylemekte zorlandığın bir yer ya da an var mı? Orada ne işini kolaylaştırır?']]
+};
+for(const k in EK)DECKS[k].kart.push(...EK[k]);
 const COL={mavi:'var(--mavi)',kirmizi:'var(--kirmizi)',yesil:'var(--yesil)',mor:'var(--mor)',turuncu:'var(--turuncu)',surpriz:'var(--surpriz)',yardim:'var(--yardim)'};
 const SURPRIZ=[
  {t:'Arkadaşın seni sinemaya davet etti!',d:'Davete nasıl yanıt vereceğini söyle.',m:2},
@@ -194,7 +268,21 @@ const SURPRIZ=[
  {t:'Teşekkür zamanı.',d:'Bu oyunda sana yardım eden birine teşekkür et.'},
  {t:'Değiş tokuş!',d:'Sıradaki oyuncuyla yer değiştir ve ona “İyi şanslar” de.',swap:true},
  {t:'Arkadaşların seni bekliyor.',d:'Neden geç kaldığını kibarca açıkla.',m:1},
- {t:'Aradığın şey kaybolmuş.',d:'Sakinleşmek için ne yaparsın? Bir arkadaşından yardım iste.'}
+ {t:'Aradığın şey kaybolmuş.',d:'Sakinleşmek için ne yaparsın? Bir arkadaşından yardım iste.'},
+ {t:'Kantinde son kurabiyeyi sen aldın.',d:'Arkadaşın da istiyormuş. Ne yaparsın, söyle.',m:1},
+ {t:'Ayakkabının bağı çözüldü.',d:'Dur, bağla ve arkadaşlarından seni beklemelerini kibarca iste.',m:-1},
+ {t:'Sınıfa yeni bir öğrenci geldi.',d:'Ona okulu tanıtan iki cümle söyle.'},
+ {t:'Aynı anda iki davet aldın!',d:'Birini kabul et, diğerini kibarca reddet.'},
+ {t:'Ortam çok gürültülü oldu.',d:'Neye ihtiyacın olduğunu gruba bir cümleyle söyle.'},
+ {t:'Grup fotoğrafı!',d:'Herkes kameraya mutlu bir yüz yapsın. Sonra şaşkın bir yüz!'},
+ {t:'Kaybolan kalemin bulundu.',d:'Onu bulan oyuncuyu seç ve teşekkür et.',m:1},
+ {t:'Arkadaşın sana bir sır vermek istiyor.',d:'Hangi sırların bir yetişkine söylenmesi gerektiğini anlat.'},
+ {t:'Yanlış sınıfa girdin!',d:'Herkes sana bakıyor. Ne dersin?',m:-1},
+ {t:'Bugün iltifat günü.',d:'Solundaki ya da listede senden önceki oyuncuya içten bir iltifat et.'},
+ {t:'Elektrikler kesildi.',d:'Grupla birlikte ekransız yapılabilecek üç şey bulun.'},
+ {t:'Arkadaşın yarışmada birinci oldu!',d:'Onu tebrik et ve ona bir soru sor.',m:2},
+ {t:'Yer değiştirme zamanı!',d:'Sıradaki oyuncuyla yer değiştir ve ona hafta sonu ne yapacağını sor.',swap:true},
+ {t:'Planladığından erken bitirdin.',d:'Boş kalan yarım saatte ne yaparsın? Birini davet et.',m:1}
 ];
 const ASK=['Sen olsan ne yapardın?','Ona ne söylemek istersin?','Sen de buna benzer bir şey yaşadın mı?','Sence o an ne hissetti?'];
 const PCOL=['#ffcc29','#5fd3e6','#ff8fb1','#9cf27a','#ffb36b','#c9b4ff'];
@@ -214,6 +302,7 @@ function pos(i){if(i<=7)return[8,8-i];if(i<=14)return[8-(i-7),1];if(i<=21)return
 
 const $=id=>document.getElementById(id);
 const board=$('board'),ov=$('ov'),modal=$('modal');
+const M=memo('hafta');
 let players=[],cur=0,total=0,goal=25,busy=false,enabled=[],stacks={},sStack=[],goalShown=false,timerId=0,lastCell=-1;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -265,8 +354,8 @@ function guideAward(){return players.some(p=>p.done)?[['Rehber ipucu verdi',1]]:
 
 function drawCard(color){
   let c=color;if(!enabled.includes(c))c=enabled[Math.random()*enabled.length|0];
-  if(!stacks[c]||!stacks[c].length)stacks[c]=shuffle(DECKS[c].kart.map((k,i)=>({k,i})));
-  return {c,card:stacks[c].pop()};
+  if(!stacks[c]||!stacks[c].length)stacks[c]=M.order(DECKS[c].kart.map((k,i)=>({k,i})),x=>x.k[1]).reverse();
+  const card=stacks[c].pop();M.saw(card.k[1]);return {c,card};
 }
 
 async function land(i){
@@ -276,7 +365,7 @@ async function land(i){
     open(cardShell(COL[c],DECKS[c].ad,card.k[0]+' · Kart '+(card.i+1),`<p class="ttl">${esc(card.k[1])}</p><p class="note">${esc(p.name)} görevi yapıyor. Zorlanırsa bir arkadaşından örnek isteyip kendi cümlesiyle tekrar deneyebilir.</p>${askLine()}`,
       [['Görev tamam',1],['Söz alan yanıt verdi',1],['Yardım isteyip tekrar denedi',1],...guideAward()]));
   }else if(cell.t==='surpriz'){
-    if(!sStack.length)sStack=shuffle([...SURPRIZ]);const s=sStack.pop();
+    if(!sStack.length)sStack=M.order(SURPRIZ,x=>x.t).reverse();const s=sStack.pop();M.saw(s.t);
     let eff='';if(s.m)eff=s.m>0?`${s.m} kare ilerle.`:`${-s.m} kare geri git.`;if(s.swap)eff='Sıradaki oyuncuyla yer değiştir.';
     open(cardShell(COL.surpriz,'Sürpriz!','',`<p class="ttl">${esc(s.t)}</p><p class="note">${esc(s.d)}${eff?' <b>'+eff+'</b>':''}</p><p class="note">Aksilikte bile tepkisini söyleyen jeton kazanır.</p>`,[['Yaptı / tepkisini söyledi',1],...guideAward()]));
     after=()=>{if(s.m){p.pos=Math.max(0,Math.min(27,p.pos+s.m));if(p.pos===27)p.done=true}if(s.swap){const n=nextIdx(cur);if(n!==cur){const q=players[n];[p.pos,q.pos]=[q.pos,p.pos]}}};

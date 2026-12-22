@@ -151,6 +151,11 @@ h1{margin:0;font-size:clamp(32px,5.5vw,48px);line-height:1.05;color:var(--hot)}
 
 <script>
 {
+/* daha önce çıkanları bu tarayıcıda hatırlar, önce görülmeyenleri getirir */
+const memo=k=>{let s=[];try{s=JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){}if(!Array.isArray(s))s=[];
+  const id=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  return{saw(t){const i=id(t);s=s.filter(x=>x!==i);s.push(i);try{localStorage.setItem('hadi-'+k,JSON.stringify(s))}catch(e){}},
+    order(a,f=x=>x){const w=new Map(a.map(x=>{const r=s.indexOf(id(f(x)));return[x,r<0?Math.random():1+r/s.length+Math.random()*.4]}));return[...a].sort((x,y)=>w.get(x)-w.get(y))}}};
 const D=[
 ["Kalemin kırıldı.","Kalemi yere fırlatıp “Bu okul berbat!” diye bağırıyor.","Kalemimi açarım ya da arkadaşımdan ödünç isterim."],
 ["Arkadaşın mesajına 1 saattir cevap vermedi.","Bir daha onunla hiç konuşmayacağına yemin ediyor.","Belki meşguldür. Biraz beklerim, sonra tekrar yazarım."],
@@ -175,12 +180,36 @@ const D=[
 ["Bisikletten düştün, dizin kanıyor.","Bir büyüğüne gidip yardım istiyor.","Bu gayet uygun bir tepki: yardım istemek doğru olan."],
 ["En sevdiğin bardak kırıldı.","“Çok üzüldüm” deyip kırıkları toplamak için yardım istiyor.","Bu uygun bir tepki: üzüldüğünü söylemek ve yardım istemek."],
 ["Sıra beklerken biri önüne geçti.","Onu itip kavga çıkarıyor.","“Afedersin, sıra bendeydi” derim."],
-["Ders arasında oyun oynamak istedin ama süre bitti.","Ağlayıp derse girmiyor.","Sonraki teneffüste devam ederim."]
+["Ders arasında oyun oynamak istedin ama süre bitti.","Ağlayıp derse girmiyor.","Sonraki teneffüste devam ederim."],
+["Resim yaparken boyan taştı.","Kâğıdı buruşturup “Hiç resim yapmayacağım!” diye bağırıyor.","Taşan yeri başka bir şeye dönüştürürüm ya da yeni bir kâğıt alırım."],
+["Asansör bozuk, üç kat merdiven çıkman gerekiyor.","Yere oturup “Çıkmıyorum!” diye ağlıyor.","Yavaş yavaş çıkarım, yorulursam dinlenirim."],
+["Arkadaşın selamına karşılık vermedi.","Bütün gün “Benden nefret ediyor” diye düşünüyor.","Belki duymamıştır. Bir daha selam veririm."],
+["Yanlış numara arayan biri seni uyandırdı.","Arayan kişiye bağırıp hakaret ediyor.","“Yanlış numara” der, kapatırım."],
+["En sevdiğin tişört kirlide.","Dolaptaki bütün kıyafetleri yere atıyor.","Bugün başka bir tişört giyerim."],
+["Dondurman yere düştü.","“Üzüldüm” deyip peçeteyle yeri siliyor.","Bu uygun bir tepki: üzülmek ve sonra ne yapılacağına bakmak."],
+["Kütüphanede aradığın kitap başkasındaymış.","Görevliye “O kitabı hemen geri alın!” diye bağırıyor.","Sıraya adımı yazdırırım, bu arada başka bir kitap alırım."],
+["Dişçide sıra 20 dakika gecikti.","Kapıya vurup “Artık benim sıram!” diye bağırıyor.","Beklerken müzik dinlerim ya da oyun oynarım."],
+["Oyunda kurallar senin bildiğin gibi değil.","“Doğrusu benimki!” deyip taşları deviriyor.","Hangi kuralla oynayacağımızı birlikte seçeriz."],
+["Ayakkabının bağcığı koptu.","Eğilip kalan parçayla idare edecek bir düğüm atıyor.","Bu uygun bir tepki: küçük soruna küçük bir çözüm."],
+["Biri her gün okul çıkışında seni takip ediyor.","“Boş ver, önemli değil” deyip kimseye söylemiyor.","Bu büyük bir sorun. Hemen aileme ve öğretmenime söylerim."],
+["Mutfaktan yanık kokusu ve duman geliyor.","Kulaklığını takıp oyununa devam ediyor.","Bu çok büyük bir sorun. Hemen bir yetişkine haber verir, dumandan uzaklaşırım."],
+["Arkadaşın düştü, kolunu oynatamıyor ve ağlıyor.","“Bir şey olmaz” deyip oyuna dönüyor.","Kolunu oynatmadan yanında kalır, hemen bir yetişkin çağırırım."],
+["İnternette biri sana sürekli korkutucu mesajlar yazıyor.","Mesajları silip kimseye anlatmıyor.","Silmeden ekran görüntüsü alır, bir yetişkine gösteririm."],
+["Birkaç gündür karnın çok ağrıyor.","“Geçer herhalde” deyip ailesinden saklıyor.","Aileme söylerim. Ağrı sürüyorsa doktora gitmek gerekir."],
+["Yeni aldığın balon patladı.","Mağazaya dönüp yere yatıyor ve ağlıyor.","Biraz üzülürüm, balonlar bazen patlar."],
+["Arkadaşın senin sevdiğin takımla ilgili şaka yaptı.","Onu telefonundan siliyor.","Ben de onun takımıyla ilgili hafif bir şaka yaparım ya da gülüp geçerim."],
+["Sınav takvimi değişti, sınav bir gün öne alındı.","“Bittim ben!” deyip kitabını çöpe atıyor.","Biraz gerilirim. Önce en önemli konulara çalışırım."],
+["Misafirler geldi, odanda oynadığın oyunu bırakman gerekti.","“Merhaba” deyip oyununu kaydediyor, sonra devam edeceğini söylüyor.","Bu uygun bir tepki: hem selam vermek hem oyunu kaydetmek."],
+["Fotoğrafta gözlerin kapalı çıktı.","Herkesten fotoğrafı silmesini isteyip ağlıyor.","“Bir tane daha çekelim mi?” derim."],
+["Çok sevdiğin öğretmenin başka bir okula gidiyor.","“Umurumda değil” deyip sonra gizlice ağlıyor.","Üzülmek çok normal. Ona bir veda mektubu yazar, üzüldüğümü birine anlatırım."],
+["Yemek siparişin yanlış geldi.","Garsona “Aptal mısınız?” diye bağırıyor.","“Ben başka bir şey istemiştim, değiştirebilir misiniz?” derim."],
+["Evcil hayvanın hastalandı.","Ailesine söyleyip birlikte veterinere gitmek istiyor.","Bu uygun bir tepki: önemli bir sorunda hemen yardım istemek."],
+["Sevdiğin video çok uzun reklamla başladı.","Tableti koltuğa fırlatıyor.","Reklam bitene kadar beklerim ya da su almaya giderim."]
 ];
 const L=["","Minicik","Küçük","Orta","Büyük","Çok büyük"];
 const $=id=>document.getElementById(id);
+const M=memo('buyuk');
 let deck=[],cur=null,p=0,r=0,ac=null;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
 function rumble(lv){if(!ac)return;const n=ac.sampleRate*(.4+lv*.3),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=200+lv*150;g.gain.value=.15+lv*.15;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start()}
 function scale(el,fn){el.innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} - ${L[n]}">${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)fn(+b.dataset.n)}}
@@ -238,7 +267,7 @@ function chooseRe(n){
 }
 scale($('pScale'),choosePro);scale($('rScale'),chooseRe);
 $('showOk').onclick=()=>{$('ok').textContent=cur[2];$('ok').hidden=false;$('showOk').hidden=true};
-$('next').onclick=()=>{audio();if(!deck.length)deck=shuffle([...D]);cur=deck.pop();const c=$('sitcard');c.classList.remove('new');void c.offsetWidth;c.classList.add('new');$('sit').textContent=cur[0];setup()};
+$('next').onclick=()=>{audio();if(!deck.length)deck=M.order(D,d=>d[0]).reverse();cur=deck.pop();M.saw(cur[0]);const c=$('sitcard');c.classList.remove('new');void c.offsetWidth;c.classList.add('new');$('sit').textContent=cur[0];setup()};
 $('reset').onclick=setup;
 setup();
 }

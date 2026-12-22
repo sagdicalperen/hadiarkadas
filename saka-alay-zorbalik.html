@@ -107,6 +107,11 @@ h1{margin:0;font-size:clamp(30px,5.5vw,48px);line-height:1.05;color:var(--acc)}
 
 <script>
 {
+/* daha önce çıkanları bu tarayıcıda hatırlar, önce görülmeyenleri getirir */
+const memo=k=>{let s=[];try{s=JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){}if(!Array.isArray(s))s=[];
+  const id=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  return{saw(t){const i=id(t);s=s.filter(x=>x!==i);s.push(i);try{localStorage.setItem('hadi-'+k,JSON.stringify(s))}catch(e){}},
+    order(a,f=x=>x){const w=new Map(a.map(x=>{const r=s.indexOf(id(f(x)));return[x,r<0?Math.random():1+r/s.length+Math.random()*.4]}));return[...a].sort((x,y)=>w.get(x)-w.get(y))}}};
 // [olay, doğru (s/a/z), [birlikte gülüyor, karşıdaki üzülüyor, tekrar ediyor, güç dengesizliği], neden, ne yapabilirsin, etiket, eş]
 const D=[
 ["Emre ile en yakın arkadaşı Can buluşuyor. Can, Emre'nin yeni saç kesimini görünce gülerek “Kafana tencere mi geçirdin?” diyor. Emre de gülüp “Seninki daha kötü!” diyor, ikisi kahkaha atıyor.","s",[1,0,0,0],"İki yakın arkadaş birlikte gülüyor ve Emre hiç üzülmüyor. Karşılıklı, eğlenceli bir şaka.","Şakaya şakayla karşılık verebilirsin. İkiniz de eğleniyorsanız sorun yok.","Eşli kart","p1"],
@@ -132,25 +137,49 @@ const D=[
 ["Sunum yaparken sesin titredi. Arkadan biri “Ağlayacak mısın?” deyip güldü.","a",[0,1,0,1],"Zor bir anında seninle dalga geçti ve herkesin önünde utandırdı.","Derin bir nefes al ve devam et. Sonra öğretmenine olanları söyleyebilirsin."],
 ["Sen ve en yakın arkadaşın birbirinize her gün komik lakaplar takıyorsunuz. İkiniz de çok eğleniyorsunuz.","s",[1,0,0,0],"Karşılıklı ve ikiniz de eğleniyorsunuz. Tekrar etmesi sorun değil, çünkü kimse üzülmüyor.","Bir gün arkadaşın lakaptan hoşlanmadığını söylerse kullanmayı bırak."],
 ["Sınıfta birkaç kişi bir arkadaşınızın sırasına her gün çöp atıyor ve “Senin yerin burası” diyor.","z",[0,1,1,1],"Her gün tekrar ediyor, birkaç kişi bir kişiyi aşağılıyor.","Arkadaşının yanında dur ve olanları hemen bir öğretmene anlat."],
-["Arkadaşının yeni ayakkabısına “Palyaço ayakkabısı!” dedin ve güldün. Arkadaşın gülmedi, ayakkabısına bakıp sustu.","a",[0,1,0,0],"Sen eğlendin ama arkadaşın sustu ve gülmedi, yani üzüldü.","“Aslında güzelmiş, özür dilerim” diyebilirsin.","Şaka yaptım ama…"]
+["Arkadaşının yeni ayakkabısına “Palyaço ayakkabısı!” dedin ve güldün. Arkadaşın gülmedi, ayakkabısına bakıp sustu.","a",[0,1,0,0],"Sen eğlendin ama arkadaşın sustu ve gülmedi, yani üzüldü.","“Aslında güzelmiş, özür dilerim” diyebilirsin.","Şaka yaptım ama…"],
+["Kuzenin seni görünce boyunu ölçer gibi yapıp “Zürafa olmuşsun!” diyor. Sen de “Yukarıda hava çok güzel!” diyorsun, birlikte gülüyorsunuz.","s",[1,0,0,0],"Kuzeninle aranız iyi, sen de şakayı sürdürüyorsun ve ikiniz de gülüyorsunuz.","Hoşuna gidiyorsa şakayı sürdürebilirsin.","Eşli kart","p3"],
+["Sınıftan üç kişi uzun boylu Nehir'i her gördüğünde “Zürafa geldi!” diye bağırıyor. Nehir artık koridordan geçmek istemiyor.","z",[0,1,1,1],"Kelime bir önceki kartla aynı. Ama üç kişi, her gün, tek bir kişiye yapıyor ve Nehir koridordan kaçıyor.","Nehir'in yanında yürüyebilir, olanları bir öğretmene birlikte anlatabilirsiniz.","Eşli kart","p3"],
+["Arkadaşların Kaan ile Umut yemekte. Kaan ikinci tabağı alınca Umut “Miden kara delik galiba!” diyor. Kaan “Evet, seninkini de yutarım!” deyip gülüyor.","s",[1,0,0,0],"Kaan da şakaya katılıyor ve ikisi birlikte gülüyor.","Yemek ve kilo herkes için rahat bir konu olmayabilir. Karşındakinin yüzüne bak.","Eşli kart","p4"],
+["Kantinde biri, tost alan İpek'e “Yine mi yiyorsun?” diye bağırıyor. Yanındakiler gülüyor. İpek tostunu bırakıp gidiyor.","a",[0,1,0,1],"Yine yemekle ilgili bir söz. Ama İpek gülmüyor, utanıp gidiyor. Gülenler sadece diğerleri.","İpek'in yanına gidip “Gel, birlikte yiyelim” diyebilirsin.","Eşli kart","p4"],
+["Arkadaşın telefonunda komik bir filtre açıp önce kendini, sonra izin isteyip seni çekiyor. İkiniz fotoğrafa bakıp kahkaha atıyorsunuz.","s",[1,0,0,0],"Önce izin istedi, kendisiyle de eğlendi ve ikiniz de gülüyorsunuz.","Fotoğrafı başkasına göndermeden önce yine birbirinize sorun."],
+["Arkadaşın uyurken fotoğrafını çektin ve sormadan gruba attın. Herkes güldü. Arkadaşın “Bunu neden yaptın?” diye yazdı.","a",[0,1,0,0],"İzin almadan paylaştın ve arkadaşın rahatsız oldu. Diğerlerinin gülmesi bunu şaka yapmaz.","Fotoğrafı hemen sil, gruptan da silmelerini iste ve özür dile.","Şaka yaptım ama…"],
+["Sınıftaki bir grup, Tuna'nın bilmediği gizli bir sohbet açmış. Her gün oraya Tuna ile ilgili kötü şeyler yazıp ona gösteriyorlar.","z",[0,1,1,1],"Bir grup, her gün, tek bir kişiyi hedef alıyor. Bilerek üzmek için yapıyorlar.","Tuna'ya destek ol. O sohbeti görürsen yazma, bir yetişkine göster."],
+["Baban çorabını ters giymiş. Sen “Yeni moda mı bu?” diyorsun. Baban gülüp öbür çorabını da ters çeviriyor.","s",[1,0,0,0],"Baban da eğleniyor, şakaya kendisi de katılıyor.","Sevdiğin insanlarla böyle küçük şakalar yapabilirsin. Gülüyor mu diye bakmayı unutma."],
+["Rüya sınıfta kitap okurken bir kelimede takıldı. Biri “Birinci sınıfa geri dön!” dedi, birkaç kişi güldü. Rüya okumayı bıraktı.","a",[0,1,0,1],"Zorlandığı bir anda herkesin önünde dalga geçildi. Rüya okumayı bıraktı, yani üzüldü.","“Acele etme, dinliyoruz” diyerek Rüya'ya destek olabilirsin."],
+["Bir öğrenci her beden dersinde Barış'ın ayakkabısını saklıyor. Barış her seferinde derse geç kalıyor ve azar işitiyor.","z",[0,1,1,1],"Her derste tekrar ediyor ve Barış'ın başı derde giriyor. Barış tek başına durduramıyor.","Barış sen olsan: öğretmenine neden geç kaldığını açıkça anlat. Gördüysen sen de söyle."],
+["Oyunda takım arkadaşın yanlışlıkla kendi kalesine gol attı. Kendisi “Rakip takım bana maaş ödüyor!” dedi, hepiniz güldünüz.","s",[1,0,0,0],"Şakayı kendisi yaptı ve herkesle birlikte gülüyor.","Birlikte gülebilirsin. Ama o gülmeyi bıraktıktan sonra sen de uzatma.","Eşli kart","p5"],
+["Geçen hafta kendi kalesine gol atan arkadaşına o golü her gün hatırlatıyorsun. Bugün gülmedi ve “Artık kapatalım mı bu konuyu?” dedi. Sen yine güldün.","a",[0,1,1,0],"İlk gün komikti ama artık değil. “Kapatalım” dediği hâlde sürdürmek onu üzer.","“Haklısın, uzattım” deyip konuyu değiştir.","Eşli kart","p5"],
+["Yeni gelen öğrenci Elçin'in farklı bir şivesi var. Biri konuştuğu her cümleyi aynı şekilde tekrar ediyor, etrafındakiler gülüyor. Elçin susuyor.","a",[0,1,0,1],"Konuşma şekliyle dalga geçiliyor ve bir grup gülüyor. Elçin yeni geldiği için daha da yalnız hissedebilir.","Elçin'le normal bir sohbet başlat. Taklit edene “Yapma” diyebilirsin."],
+["En yakın arkadaşın sana her zaman “Kaptan” diyor, sen de ona “Şef” diyorsun. İkiniz de bu isimleri seviyorsunuz.","s",[1,0,0,0],"İkiniz de seviyorsunuz. Hoşa giden bir takma ad alay değildir.","Bir gün sevmediğinizi hissederseniz bunu birbirinize söyleyebilirsiniz."],
+["Sınıfta bir grup, Doruk'a herkesin içinde her gün sevmediği bir lakapla sesleniyor. Doruk “Benim adım Doruk” dese de durmuyorlar.","z",[0,1,1,1],"Her gün oluyor, bir grup yapıyor ve Doruk istemediğini söylediği hâlde durmuyorlar.","Ona hep adıyla seslen. Olanları birlikte bir öğretmene anlatın."],
+["Arkadaşına “Kapının önünde kargon var” dedin. Koşup baktı, yoktu. Dönünce ikiniz de güldünüz, sonra o da sana küçük bir şaka yaptı.","s",[1,0,0,0],"Küçük, zararsız bir şaka. İkiniz de gülüyorsunuz ve karşılıklı.","Korkutan ya da bir şeyini kaybettiren şakalardan uzak dur. Bunlar eğlenceli olmaz."],
+["Arkadaşının yılandan çok korktuğunu biliyorsun. Çantasına oyuncak yılan koydun. Çığlık attı ve ağlamaya başladı.","a",[0,1,0,0],"Korktuğunu bilerek yaptın. Sen gülsen de arkadaşın gerçekten korktu ve ağladı.","Yılanı hemen kaldır, özür dile ve sakinleşene kadar yanında kal.","Şaka yaptım ama…"],
+["Serviste iki büyük öğrenci her sabah Ada'nın yerine oturup “Sen ayakta git” diyor. Ada bir şey söyleyemiyor.","z",[0,1,1,1],"Her sabah oluyor. İki büyük öğrenci, kendinden küçük birine yapıyor ve Ada karşı çıkamıyor.","Ada'yı yanına çağırabilir, servis görevlisine ve bir öğretmene söyleyebilirsin."],
+["Grup sohbetinde sen bir kelimeyi yanlış yazdın. Biri “Yeni bir dil mi bu?” yazdı. Sen de “Evet, kursu da var!” yazdın. Gülen yüzler geldi.","s",[1,0,0,0],"Sen de şakaya katıldın ve rahatsız olmadın.","Yazıda ses tonu duyulmaz. Kırıldıysan “Buna biraz bozuldum” diye yazabilirsin."],
+["Grup sohbetinde Meriç bir soru sordu. Biri “Bunu bilmeyen kaldı mı?” yazdı, üç kişi gülen yüz attı. Meriç gruptan çıktı.","a",[0,1,0,1],"Soru sorduğu için küçümsendi. Meriç gruptan çıktı, yani kırıldı.","Meriç'e özelden yazıp sorusunu cevaplayabilirsin. “İyi ki sordun” demek de iyi gelir."],
+["Biri, Defne'nin adını kullanarak sahte bir hesap açmış. Haftalardır oradan herkese kötü mesajlar yazıyor.","z",[0,1,1,1],"Haftalardır sürüyor ve Defne'yi zor durumda bırakmak için yapılıyor. İnternette yapılması onu hafifletmez.","Mesajların ekran görüntüsünü al, hesabı şikâyet et ve bir yetişkine göster."],
+["Kardeşin yeni öğrendiği dansı gösteriyordu. Sen gülüp “Penguen gibisin” dedin. Dansı bıraktı ve odasına gitti.","a",[0,1,0,0],"Sen şirin bulmuş olabilirsin ama kardeşin küçümsendiğini hissetti ve gitti.","“Kırmak istemedim. Bana yine gösterir misin?” diyebilirsin.","Şaka yaptım ama…"],
+["Birkaç kişi grup çalışmasında hep Ege'yi dışarıda bırakıyor. Ege sorunca her hafta “Grup dolu” diyorlar, sonra başkasını alıyorlar.","z",[0,1,1,1],"Her hafta bilerek dışlıyorlar. Bağırma ya da vurma olmasa da sürekli dışlamak zorbalıktır.","Ege'yi kendi grubuna çağır. Öğretmene olanları anlat."],
+["Arkadaşın yeni montunu görünce “Kutup kâşifi!” dedi. Sen de “Penguenlere selam söyleyeyim!” dedin, güldünüz. Sonra “Mont şakası bu kadar yeter” dedin. Arkadaşın hemen bıraktı.","s",[1,0,0,0],"Birlikte güldünüz ve “yeter” deyince arkadaşın hemen durdu. İyi bir arkadaş “dur” denince durur.","Bir şaka uzarsa sen de böyle sakin bir cümleyle durdurabilirsin."]
 ];
 const CL=["Herkes birlikte gülüyor mu?","Karşıdaki üzülüyor ya da utanıyor mu?","Sürekli tekrar ediyor mu?","Güçlü biri ya da bir grup tek birine mi yapıyor?"];
 const NAME={s:"Dostça şaka",a:"Alay / dalga geçme",z:"Zorbalık"},COL={s:"var(--sk)",a:"var(--al)",z:"var(--zo)"};
 const $=id=>document.getElementById(id);
+const M=memo('saka');
 let deck=[],cur=null,answered=false,right=0,total=0,ac=null;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function build(){
   const groups={},list=[];
   D.forEach((d,i)=>{if(d[6]){(groups[d[6]]=groups[d[6]]||[]).push(i)}else list.push([i])});
   Object.values(groups).forEach(g=>list.push(g));
-  deck=shuffle(list).flat().reverse();
+  deck=M.order(list,g=>D[g[0]][0]).flat().reverse();
 }
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
 function tone(fs){if(!ac)return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}
 function score(){$('score').textContent=total?`${right} / ${total} doğru`:''}
 function next(){
   audio();if(!deck.length)build();
-  cur=D[deck.pop()];answered=false;
+  cur=D[deck.pop()];M.saw(cur[0]);answered=false;
   const c=$('card');c.classList.remove('new');void c.offsetWidth;c.classList.add('new');
   $('story').textContent=cur[0];
   $('tag').innerHTML=cur[5]?`<span class="tag${cur[6]?' pair':''}"></span>`:'';

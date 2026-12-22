@@ -126,8 +126,14 @@ header p{margin:0;color:var(--soft);font-size:15px}
 <p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 24px;padding:0 16px;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
 <script>
 {
+/* daha önce çıkanları bu tarayıcıda hatırlar, önce görülmeyenleri getirir */
+const memo=k=>{let s=[];try{s=JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){}if(!Array.isArray(s))s=[];
+  const id=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  return{saw(t){const i=id(t);s=s.filter(x=>x!==i);s.push(i);try{localStorage.setItem('hadi-'+k,JSON.stringify(s))}catch(e){}},
+    order(a,f=x=>x){const w=new Map(a.map(x=>{const r=s.indexOf(id(f(x)));return[x,r<0?Math.random():1+r/s.length+Math.random()*.4]}));return[...a].sort((x,y)=>w.get(x)-w.get(y))}}};
 const Q=[
-"En sevdiğin yemek ne?","Kedi mi seversin, köpek mi?","En sevdiğin renk hangisi?","Pizza mı, hamburger mi?","Yaz mı seversin, kış mı?","En sevdiğin içecek ne?","Bugün kahvaltıda ne yedin?","En sevdiğin hayvan hangisi?","Deniz mi, havuz mu?","En sevdiğin oyun hangisi?","Sabahları erken mi kalkarsın, geç mi?","Çikolata mı, dondurma mı?","Hafta sonu en çok ne yapmayı seversin?","En sevdiğin ders hangisi?","Hangi meyveyi hiç sevmezsin?","Bir hayvan olsan hangisi olurdun?","En sevdiğin mevsim hangisi?","Sinemaya mı gitmeyi seversin, parka mı?","Evde en sevdiğin yer neresi?","En sevdiğin spor hangisi?","Bugün hava nasıl, hoşuna gidiyor mu?","Tatlı mı seversin, tuzlu mu?","Bir süper gücün olsa ne olurdu?","Akşam yemeğinde en çok ne yemek istersin?","Uçağa hiç bindin mi?","En sevdiğin kıyafetin hangisi?","Kar yağınca ne yapmayı seversin?","Doğum gününde ne hediye istersin?","Bugün yaptığın güzel bir şey ne?","Arkadaşlarınla ne yapmaktan hoşlanırsın?"
+"En sevdiğin yemek ne?","Kedi mi seversin, köpek mi?","En sevdiğin renk hangisi?","Pizza mı, hamburger mi?","Yaz mı seversin, kış mı?","En sevdiğin içecek ne?","Bugün kahvaltıda ne yedin?","En sevdiğin hayvan hangisi?","Deniz mi, havuz mu?","En sevdiğin oyun hangisi?","Sabahları erken mi kalkarsın, geç mi?","Çikolata mı, dondurma mı?","Hafta sonu en çok ne yapmayı seversin?","En sevdiğin ders hangisi?","Hangi meyveyi hiç sevmezsin?","Bir hayvan olsan hangisi olurdun?","En sevdiğin mevsim hangisi?","Sinemaya mı gitmeyi seversin, parka mı?","Evde en sevdiğin yer neresi?","En sevdiğin spor hangisi?","Bugün hava nasıl, hoşuna gidiyor mu?","Tatlı mı seversin, tuzlu mu?","Bir süper gücün olsa ne olurdu?","Akşam yemeğinde en çok ne yemek istersin?","Uçağa hiç bindin mi?","En sevdiğin kıyafetin hangisi?","Kar yağınca ne yapmayı seversin?","Doğum gününde ne hediye istersin?","Bugün yaptığın güzel bir şey ne?","Arkadaşlarınla ne yapmaktan hoşlanırsın?",
+"En sevdiğin çizgi film karakteri kim?","Otobüste cam kenarı mı, koridor mu?","Dondurmanın en güzel tadı hangisi?","Bir robotun olsa ona ilk ne yaptırırdın?","Seni en çok ne güldürür?","En sevdiğin meyve hangisi?","Dinozorlarla mı tanışmak isterdin, uzaylılarla mı?","En son ne zaman çok güldün?","Çorba mı, makarna mı?","Bir günlüğüne görünmez olsan ne yapardın?","En sevdiğin koku ne?","Resim yapmak mı, müzik dinlemek mi?","Issız bir adaya hangi üç şeyi götürürdün?","Bir saatliğine öğretmen olsan ne öğretirdin?","En sevdiğin sayı kaç?","Hangi hayvan konuşabilse çok komik olurdu?","Ağaç ev mi, denizaltı mı?","Sinemada mısır mı, cips mi?","Çok merak ettiğin bir şey ne?","Seni sakinleştiren şey ne?","Hangi ülkeyi görmek isterdin?","Bir kitabın içine girsen hangisi olurdu?","Asansör mü, merdiven mi?","Yağmurda yürümeyi sever misin?","En sevdiğin çorap nasıl?","Evde en çok hangi sesi duyarsın?","Bugün kime teşekkür etmek istersin?","Yeni bir bayram icat etsen adı ne olurdu?","En rahat olduğun yer neresi?","Bu hafta öğrendiğin bir şey ne?"
 ];
 const P=[
 "10 saniye robot gibi konuş!",
@@ -141,14 +147,26 @@ const P=[
 "Bir sonraki cevabını haber spikeri gibi ver!",
 "Gruptaki herkesin adını hızlıca say!",
 "Bir masal kahramanı gibi kendini tanıt!",
-"10 saniye gülmeden kameraya bak!"
+"10 saniye gülmeden kameraya bak!",
+"Yüzünle “şaşkın” göster, grup tahmin etsin!",
+"Bir arkadaşına merak ettiğin bir şey sor!",
+"Yavaş çekimde el salla!",
+"Bir futbol maçı anlatıcısı gibi odanı anlat!",
+"Bir nesneyi adını söylemeden anlat, grup bulsun!",
+"Bir sonraki cevabını şarkı söyler gibi ver!",
+"Bugün gruptan duyduğun güzel bir şeyi tekrar et!",
+"Üç kelimeyle bugününü anlat!",
+"Yakınındaki bir eşyayı kameraya gösterip reklamını yap!",
+"Sesini kullanmadan “merhaba” ve “teşekkürler” de!",
+"Gruptan biriyle ortak bir yönünü bul!",
+"Herkese hafta için güzel bir dilek söyle!"
 ];
 const $=id=>document.getElementById(id);
 const bomb=$('bomb'),sparkG=$('sparkG'),card=$('card'),q=$('q'),label=$('label');
 let deck=[],pdeck=[],state='idle',left=0,last=0,raf=0,tickAt=0,asked=0,ac=null;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const draw=()=>{if(!deck.length)deck=shuffle([...Q]);return deck.pop()};
-const drawP=()=>{if(!pdeck.length)pdeck=shuffle([...P]);return pdeck.pop()};
+const MQ=memo('bomba'),MP=memo('bomba-gorev');
+const draw=()=>{if(!deck.length)deck=MQ.order(Q).reverse();const x=deck.pop();MQ.saw(x);return x};
+const drawP=()=>{if(!pdeck.length)pdeck=MP.order(P).reverse();const x=pdeck.pop();MP.saw(x);return x};
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
 function beep(f,d,type='square',vol=.08){if(!ac||$('sound').value==='0')return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 function boomSound(){if(!ac)return;const n=ac.sampleRate*1.2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=900;g.gain.value=.9;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start()}

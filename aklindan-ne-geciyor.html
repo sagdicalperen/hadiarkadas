@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aklından Ne Geçiyor? · Hadi</title>
-<meta name="claude:search" content="Kısa animasyonlu sahnelerle zihin okuma ve bakış açısı alma oyunu: grup kimin neyi gördüğünü izler, karakterlerin aklından ne geçtiğini bulur ve nedenini açıklar. Altı sahne, üç seviye ve bir canlı tur içerir.">
+<meta name="claude:search" content="Kısa animasyonlu sahnelerle zihin okuma ve bakış açısı alma oyunu: grup kimin neyi gördüğünü izler, karakterlerin aklından ne geçtiğini bulur ve nedenini açıklar. On iki sahne, üç seviye ve bir canlı tur içerir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -77,6 +77,7 @@ th{font-size:13px;color:#5d5670}
 .steps li{margin:5px 0}
 .secret{font:800 22px/1.25 "Baloo 2",sans-serif;background:#efe8d6;border-radius:14px;padding:12px 14px;margin:10px 0}
 nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none;padding:4px 0}nav.topbar a:first-child{color:var(--acc);font:800 22px "Baloo 2",system-ui,sans-serif}nav.topbar a:hover{color:var(--ink)}
+@media (max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.tabs button{flex:none}}
 /* svg */
 .cap rect{fill:#14172be6}
 .cap text{fill:#fff7e8;font:800 19px Nunito,sans-serif}
@@ -413,6 +414,148 @@ LEVELS[1].scenes[0].init=({addChar})=>{addChar('ali',260);addChar('deniz',400);a
 LEVELS[1].scenes[1].init=({addChar,P,setP})=>{addChar('mert',260);addChar('selin',500);addChar('ece',880);setP(P.hediye,292,345)};
 LEVELS[2].scenes[1].init=({addChar,P,setP,pose})=>{const e=addChar('ela',400,'sad');pose(e,'down');addChar('yusuf',-120);setP(P.tas,440,400)};
 
+/* ---------- ikinci sahne takımı ---------- */
+CH.ogretmen={ad:'Öğretmen',shirt:'#0f766e',hair:'#5b3a1e',long:true};
+Object.assign(PROPS,{
+ top:()=>{prop('top',0,0,g=>{el('circle',{cx:0,cy:0,r:13,fill:'#ef4444'},g);el('path',{d:'M-13 0 Q0 -9 13 0 M-13 0 Q0 9 13 0',stroke:'#fff','stroke-width':3,fill:'none'},g)})},
+ sepet:()=>{prop('sepet',690,398,g=>{el('path',{d:'M-32 -38 L32 -38 L24 0 L-24 0Z',fill:'#b7793f',stroke:'#7d5530','stroke-width':3},g);el('path',{d:'M-29 -25 H29 M-26 -12 H26',stroke:'#7d5530','stroke-width':2},g)});label(690,425,'Sepet')},
+ suyu:()=>{prop('suyu',385,328,g=>{el('path',{d:'M5 -44 L9 -62 L18 -65',stroke:'#ef4444','stroke-width':4,fill:'none'},g);el('rect',{x:-15,y:-46,width:30,height:46,rx:3,fill:'#fb923c',stroke:'#c2410c','stroke-width':2},g);el('circle',{cx:0,cy:-20,r:8,fill:'#fde047'},g)})},
+ ciko:()=>{prop('ciko',0,0,g=>{el('rect',{x:-16,y:-9,width:32,height:18,rx:3,fill:'#6b3a1e'},g);el('rect',{x:-16,y:-9,width:18,height:18,rx:3,fill:'#e11d48'},g)})},
+ vazo:()=>{prop('vazo',385,328,g=>{el('path',{d:'M0 -42 V-70 M-3 -42 L-14 -64 M3 -42 L14 -64',stroke:'#2f855a','stroke-width':3},g);[[0,-73],[-15,-66],[15,-66]].forEach(([cx,cy])=>el('circle',{cx,cy,r:7,fill:'#f472b6'},g));el('path',{d:'M-9 -44 H9 Q8 -34 15 -22 Q18 -6 9 0 H-9 Q-18 -6 -15 -22 Q-8 -34 -9 -44Z',fill:'#60a5fa',stroke:'#1d4ed8','stroke-width':2},g)});
+   prop('kirik',385,388,g=>{el('path',{d:'M-34 0 L-26 -14 L-14 0Z M-10 0 L0 -18 L10 0Z M14 0 L28 -11 L34 0Z',fill:'#60a5fa',stroke:'#1d4ed8','stroke-width':2},g);el('circle',{cx:-20,cy:-16,r:6,fill:'#f472b6'},g);el('circle',{cx:20,cy:-14,r:6,fill:'#f472b6'},g)});vis(P.kirik,false)},
+ kupa:()=>{prop('kupa',0,0,g=>{el('path',{d:'M-12 -36 H12 Q12 -14 0 -12 Q-12 -14 -12 -36Z',fill:'#fbbf24',stroke:'#b45309','stroke-width':2},g);el('path',{d:'M-12 -32 q-11 2 -3 12 M12 -32 q11 2 3 12',stroke:'#b45309','stroke-width':3,fill:'none'},g);el('path',{d:'M0 -12 V-4 M-10 0 H10',stroke:'#b45309','stroke-width':6},g)})},
+ kopek:()=>{prop('kopek',0,0,g=>{[-24,-12,14,26].forEach(x=>el('rect',{x:x-3,y:-20,width:7,height:20,rx:3,fill:'#a16207'},g));el('rect',{x:-30,y:-42,width:62,height:27,rx:13,fill:'#ca8a04'},g);el('path',{d:'M30 -36 Q46 -48 42 -60',stroke:'#ca8a04','stroke-width':7,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:-34,cy:-52,r:17,fill:'#ca8a04'},g);el('ellipse',{cx:-24,cy:-54,rx:6,ry:14,fill:'#854d0e'},g);el('circle',{cx:-39,cy:-56,r:3,fill:'#1b1d33'},g);el('circle',{cx:-50,cy:-49,r:4,fill:'#1b1d33'},g);el('path',{d:'M-24 -38 L-34 -34',stroke:'#dc2626','stroke-width':5},g)})}
+});
+LEVELS[0].scenes.push(
+ {ad:'Top Nerede?',bg:'park',props:['sepet','top'],
+  init:({addChar,P,setP})=>{addChar('elif',250);addChar('bora',420);setP(P.top,290,387)},
+  run:async s=>{const {A,P}=s;
+   await s.cap('Elif ve Bora parkta oynuyor.',1300);
+   await s.say(A.elif,'Topumu ağacın yanına bırakıyorum. Su içip geleceğim!');
+   await s.moveP(P.top,140,387,700);
+   await s.cap('Elif su içmeye gitti.');await s.walk(A.elif,880);
+   await s.walk(A.bora,190);
+   await s.say(A.bora,'Top burada kaybolmasın, sepete koyayım.');
+   await Promise.all([s.walk(A.bora,600,1500),s.moveP(P.top,642,350,1500)]);
+   await s.cap('Elif geri dönüyordu ve Bora’ya baktı.');
+   await s.walk(A.elif,770,900);
+   await s.moveP(P.top,690,345,500);s.vis(P.top,false);
+   await s.cap('Elif, topun sepete girdiğini gördü.',1700);
+   await s.walk(A.bora,430);
+   await s.cap('Elif şimdi topuyla oynamak istiyor.',1200)},
+  q:[
+   {k:'kontrol',q:'Top şu an nerede?',o:['Sepette','Ağacın yanında'],c:0},
+   {k:'kontrol',q:'Elif, topun sepete konduğunu gördü mü?',o:['Evet, gördü','Hayır, görmedi'],c:0},
+   {k:'zk',q:'Elif topunu almak için ilk nereye bakar?',o:['Sepete','Ağacın yanına'],c:0,why:'Elif bu kez değişikliği kendi gözüyle gördü. Bu yüzden topun yeni yerini biliyor.',bub:{who:'elif',x:770,text:'Topum sepette.'}},
+   {k:'acik',q:'Elif geri dönerken Bora’ya bakmasaydı ne olurdu? İlk nereye giderdi?'},
+   {k:'gercek',q:'Birine bir şey anlatmaya başlayıp onun zaten bildiğini fark ettiğin oldu mu?'}]},
+ {ad:'Meyve Suyu',bg:'oda',props:['masa','suyu'],
+  init:({addChar})=>{addChar('can',250);addChar('selin',880)},
+  run:async s=>{const {A,P}=s;
+   await s.cap('Masada bir meyve suyu kutusu var.',1300);
+   await s.walk(A.can,300,500);
+   await s.moveP(P.suyu,335,318,500);
+   await s.say(A.can,'Oh, çok susamıştım! Hepsini içtim.');
+   await s.moveP(P.suyu,385,328,500);
+   await s.cap('Can boş kutuyu masaya geri koydu. Kutu dışarıdan dolu gibi görünüyor.',2300);
+   await s.cap('Can odadan çıktı.');await s.walk(A.can,-120);
+   await s.cap('Selin geldi. Can’ın meyve suyunu içtiğini görmedi.');
+   await s.walk(A.selin,490);
+   await s.say(A.selin,'Aa, meyve suyu! Ben de çok susadım.');await s.wait(300)},
+  q:[
+   {k:'kontrol',q:'Kutunun içinde şu an ne var?',o:['Hiçbir şey, boş','Meyve suyu'],c:0},
+   {k:'kontrol',q:'Selin, Can’ın meyve suyunu içtiğini gördü mü?',o:['Hayır, görmedi','Evet, gördü'],c:0},
+   {k:'zk',q:'Selin kutuyu eline almadan önce ne düşünüyor?',o:['Kutunun dolu olduğunu','Kutunun boş olduğunu'],c:0,why:'Selin, Can’ın içtiğini görmedi. Kutu da dışarıdan dolu gibi duruyor.',bub:{who:'selin',x:490,text:'Kutu dolu, birazdan içeceğim!'}},
+   {k:'acik',q:'Selin kutunun boş olduğunu nasıl anlar? O an ne hisseder? Can ne yapsaydı daha iyi olurdu?'},
+   {k:'gercek',q:'Birinin senin yaptığın bir şeyden haberi olmadığı için şaşırdığı oldu mu?'}]});
+LEVELS[1].scenes.push(
+ {ad:'Çikolata Nerede?',bg:'oda',props:['masa','canta','cekmece','ciko'],
+  init:({addChar,P,setP})=>{addChar('mert',150);addChar('selin',510);setP(P.ciko,545,335)},
+  run:async s=>{const {A,P}=s;
+   await s.say(A.selin,'Çikolatamı çekmeceye koyuyorum. Sonra yiyeceğim.');
+   await s.moveP(P.drawer,0,12,350);await s.moveP(P.ciko,610,308,500);s.vis(P.ciko,false);await s.moveP(P.drawer,0,0,350);
+   await s.cap('Selin odadan çıktı.');await s.walk(A.selin,880);
+   await s.walk(A.mert,510);
+   await s.say(A.mert,'Selin’e şaka yapayım. Çikolatayı çantaya saklayayım!');
+   await s.moveP(P.drawer,0,12,350);s.vis(P.ciko,true);await s.moveP(P.ciko,550,330,500);await s.moveP(P.drawer,0,0,350);
+   await Promise.all([s.walk(A.mert,270,1100),s.moveP(P.ciko,312,325,1100)]);
+   await s.cap('Selin kapıdan gizlice baktı. Mert onu fark etmedi.');
+   await s.walk(A.selin,755,600);s.face(A.selin,'wow');
+   await s.moveP(P.ciko,359,310,700);s.vis(P.ciko,false);
+   await s.cap('Selin, çikolatanın çantaya konduğunu gördü.',1800);
+   await s.walk(A.selin,880,600);s.face(A.selin,'smile');
+   await s.say(A.mert,'Harika, kimse görmedi!');
+   await s.cap('Biraz sonra Selin odaya girdi.');await s.walk(A.selin,520)},
+  q:[
+   {k:'kontrol',q:'Çikolata şimdi nerede?',o:['Çantada','Çekmecede'],c:0},
+   {k:'kontrol',q:'Mert, Selin’in kapıdan baktığını fark etti mi?',o:['Hayır, fark etmedi','Evet, fark etti'],c:0},
+   {k:'zk',q:'Mert’e göre Selin, çikolatanın nerede olduğunu düşünüyor?',o:['Çekmecede','Çantada'],c:0,why:'Mert, Selin’in onu gördüğünü bilmiyor. Mert’in kafasında Selin hâlâ “çekmecede” diye düşünüyor.',bub:{who:'mert',x:270,nest:'selin',text:'Çikolatam çekmecede.'}},
+   {k:'zk',q:'Selin gerçekte nereye bakar?',o:['Çantaya','Çekmeceye'],c:0,why:'Selin kapıdan her şeyi gördü. Mert’in düşündüğü ile Selin’in bildiği farklı.',bub:{who:'selin',x:520,text:'Çikolatam çantada. Mert bildiğimi bilmiyor!'}},
+   {k:'acik',q:'Selin doğrudan çantaya giderse Mert ne hisseder? Bu şaka ne zaman eğlenceli, ne zaman kırıcı olur?'},
+   {k:'gercek',q:'Birinin sana yapacağı şakayı önceden anladığın oldu mu? Ne yaptın?'}]},
+ {ad:'Kırılan Vazo',bg:'oda',props:['masa','vazo','top'],
+  init:({addChar,P,setP})=>{addChar('yusuf',200);addChar('ela',880);addChar('teyze',1000);setP(P.top,240,385)},
+  run:async s=>{const {A,P}=s;
+   await s.cap('Yusuf evde topla oynuyor. Evde kimse yok sanıyor.',1700);
+   await s.moveP(P.top,300,250,450);await s.moveP(P.top,372,290,350);
+   s.vis(P.vazo,false);s.vis(P.kirik,true);s.face(A.yusuf,'wow');
+   await s.moveP(P.top,470,387,500);
+   await s.say(A.yusuf,'Eyvah, vazo kırıldı!');
+   await s.cap('Ela içeri girdi. Her şeyi görmüştü.');
+   s.face(A.ela,'neutral');await s.walk(A.ela,560);
+   await s.say(A.ela,'Yusuf, topun vazoya çarptığını gördüm.');
+   s.face(A.yusuf,'sad');await s.say(A.yusuf,'Teyzeme ne diyeceğim?');
+   await s.cap('Biraz sonra Ayten Teyze geldi. O olanları görmedi.');
+   await s.walk(A.teyze,680,1200);s.face(A.teyze,'wow');
+   await s.say(A.teyze,'Aa, vazom! Pencere açık kalmış, rüzgâr devirdi galiba.');
+   s.face(A.teyze,'neutral');await s.wait(500)},
+  q:[
+   {k:'kontrol',q:'Vazo gerçekte nasıl kırıldı?',o:['Top çarptı','Rüzgâr devirdi'],c:0},
+   {k:'kontrol',q:'Ayten Teyze, vazonun kırıldığı anı gördü mü?',o:['Hayır, görmedi','Evet, gördü'],c:0},
+   {k:'zk',q:'Ayten Teyze vazonun nasıl kırıldığını düşünüyor?',o:['Rüzgârın devirdiğini','Topun çarptığını'],c:0,why:'Teyze o anı görmedi. Açık pencereyi görünce aklına rüzgâr geldi.',bub:{who:'teyze',x:680,text:'Rüzgâr devirmiş olmalı.'}},
+   {k:'zk',q:'Yusuf, Ela’nın gerçeği bildiğini düşünüyor mu?',o:['Evet, bildiğini düşünüyor','Hayır, bilmediğini düşünüyor'],c:0,why:'Ela, Yusuf’a gördüğünü söyledi. Yani Yusuf artık Ela’nın bildiğini biliyor.',bub:{who:'yusuf',x:200,nest:'ela',text:'Vazoyu top kırdı.'}},
+   {k:'acik',q:'Yusuf teyzesine ne söylemeli? Söylerse ne olur, söylemezse ne olur? Ela ne yapmalı?'},
+   {k:'gercek',q:'Yanlışlıkla yaptığın bir şeyi birine söylemek zor geldi mi? Sonunda ne oldu?'}]});
+LEVELS[2].scenes.push(
+ {ad:'Resim Yarışması',bg:'oda',props:['kupa'],
+  init:({addChar,P,setP})=>{addChar('selin',200);addChar('ece',370);addChar('ogretmen',600);setP(P.kupa,555,350)},
+  run:async s=>{const {A,P}=s;
+   await s.cap('Selin ve Ece resim yarışmasına katıldı. İkisi de çok çalıştı.',2000);
+   await s.say(A.ogretmen,'Yarışmanın birincisi… Ece!');
+   s.face(A.ece,'wow');await s.moveP(P.kupa,412,350,900);s.face(A.ece,'smile');
+   s.face(A.selin,'sad');s.pose(A.selin,'down');
+   await s.cap('Selin başını öne eğdi. Ece o sırada kupasına bakıyordu.',2600);
+   s.pose(A.selin,'up');s.face(A.selin,'smile');
+   await s.say(A.selin,'Tebrikler Ece! Resmin gerçekten çok güzel.');
+   await s.say(A.ece,'Teşekkür ederim Selin!');
+   await s.cap('Ece, Selin’i gülümserken gördü.',1500)},
+  q:[
+   {k:'kontrol',q:'Yarışmayı kim kazandı?',o:['Ece','Selin'],c:0},
+   {k:'zk',q:'Selin gerçekte ne hissediyor?',o:['Kendisi için üzgün ama Ece’yi kutlamak istiyor','Sadece çok mutlu, hiç üzülmedi'],c:0,why:'Sonucu duyunca başını öne eğdi. Yine de Ece’nin resmini beğendiğini söyledi. İnsan iki duyguyu birden yaşayabilir.',bub:{who:'selin',x:200,face:'sad',text:'Ben de kazanmak isterdim. Ama Ece’nin resmi güzel.'}},
+   {k:'zk',q:'Ece, Selin’in üzüldüğünü biliyor mu?',o:['Hayır, bilmiyor','Evet, biliyor'],c:0,why:'Selin başını eğdiğinde Ece kupasına bakıyordu. Sonra sadece Selin’in gülümsemesini gördü.',bub:{who:'ece',x:370,text:'Selin benim için sevindi!'}},
+   {k:'acik',q:'Selin üzüldüğünü birine söylemeli mi? Kime, nasıl söyleyebilir?'},
+   {k:'gercek',q:'Bir arkadaşın için sevinip aynı anda kendin için üzüldüğün oldu mu?'}]},
+ {ad:'Hiç Korkmam!',bg:'park',props:['kopek'],
+  init:({addChar,P,setP})=>{addChar('can',300);addChar('burak',420);setP(P.kopek,880,400)},
+  run:async s=>{const {A,P}=s;
+   await s.cap('Can ve Burak parkta yürüyor.',1300);
+   await s.cap('Karşıdan tasmalı bir köpek geldi.');
+   await s.moveP(P.kopek,600,400,1600);
+   s.face(A.burak,'wow');await s.wait(900);
+   await s.cap('Burak hemen Can’ın arkasına geçti.');await s.walk(A.burak,180,900);
+   await s.say(A.can,'Köpeklerden korkuyor musun?');
+   s.face(A.burak,'smile');
+   await s.say(A.burak,'Yok canım, hiç korkmam!');
+   await s.cap('Burak’ın elleri titriyordu. Can bunu fark etti.',2200);
+   await s.say(A.can,'İstersen öbür yoldan gidelim.');
+   await s.say(A.burak,'Olur, orası daha güzel zaten.');await s.wait(300)},
+  q:[
+   {k:'kontrol',q:'Burak, köpek gelince ne yaptı?',o:['Can’ın arkasına geçti','Köpeği sevdi'],c:0},
+   {k:'zk',q:'Burak gerçekte ne hissediyor?',o:['Korkuyor','Hiç korkmuyor'],c:0,why:'Geri çekildi ve elleri titredi. Sözleri “korkmam” diyor ama bedeni “korkuyorum” diyor.',bub:{who:'burak',x:180,face:'wow',text:'Korkuyorum ama Can bilmesin.'}},
+   {k:'zk',q:'Can, Burak’ın korktuğunu anladı mı?',o:['Evet, anladı','Hayır, anlamadı'],c:0,why:'Can titreyen elleri fark etti. Burak’ı utandırmadan öbür yolu önerdi.',bub:{who:'can',x:300,text:'Burak korktu. Onu zorlamayayım.'}},
+   {k:'acik',q:'Can’ın davranışı neden nazikti? “Korkuyorsun işte!” deseydi ne olurdu?'},
+   {k:'gercek',q:'Korktuğunu ya da çekindiğini sakladığın oldu mu? Söylesen sana kim yardım ederdi?'}]});
+
 /* ---------- durum ---------- */
 let lv=0,sc=0,step=0,students=[],who=0,stars=0,watched={},log=[],picked=null,phase='ask',liveIdx=0;
 const KIND={kontrol:['k-kontrol','Kontrol sorusu'],zk:['k-zk','Zihin okuma sorusu'],acik:['k-acik','Grupça konuşun'],gercek:['k-gercek','Gerçek hayat']};
@@ -424,6 +567,7 @@ function rec(k,ok,extra){log.push({ogr:name(),lv:LEVELS[lv].ad,sahne:scene().ad,
 function tabs(){
  $('tabs').innerHTML=LEVELS.map((L,i)=>L.scenes.map((S,j)=>`<button data-l="${i}" data-s="${j}" class="${i===lv&&j===sc?'on':''}" style="${i===lv&&j===sc?`background:${L.renk}`:''}">${i+1}.${j+1} ${esc(S.ad)}</button>`).join('')).join('')+`<button data-live="1" class="${lv===LEVELS.length?'on':''}" style="${lv===LEVELS.length?'background:var(--live)':''}">Canlı tur: Kim Ne Biliyor?</button>`;
  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{stop();if(b.dataset.live){lv=LEVELS.length;sc=0}else{lv=+b.dataset.l;sc=+b.dataset.s}go()});
+ const t=$('tabs'),o=t.querySelector('.on');if(o)t.scrollLeft=o.offsetLeft-t.offsetLeft-20;
 }
 function go(){step=0;phase='ask';picked=null;clearThought();tabs();
  if(lv===LEVELS.length){$('main').querySelector('.stagebox').style.display='none';$('main').style.gridTemplateColumns='1fr';live();return}
@@ -472,7 +616,7 @@ function nextLabel(){if(sc<LEVELS[lv].scenes.length-1)return'Sonraki sahne →';
 function advance(){if(sc<LEVELS[lv].scenes.length-1)sc++;else{lv++;sc=0}LEVELS.forEach(L=>L.scenes.forEach(S=>S.q.forEach(q=>delete q._ord)));go()}
 
 /* ---------- canlı tur ---------- */
-const SECRETS=['Bugünkü son etkinlik bir oyun olacak.','Öğretmenin masasında mavi bir kupa var.','Gelecek hafta ödev yok.','Bir sonraki sahnede bir kedi var.','Öğretmen birazdan bir soru soracak ve cevabı “7”.','Gruptan birinin doğum günü yaklaşıyor.'];
+const SECRETS=['Bugünkü son etkinlik bir oyun olacak.','Öğretmenin masasında mavi bir kupa var.','Gelecek hafta ödev yok.','Bir sonraki sahnede bir kedi var.','Öğretmen birazdan bir soru soracak ve cevabı “7”.','Gruptan birinin doğum günü yaklaşıyor.','Öğretmenin en sevdiği yemek mantı.','Bugün herkes birbirine bir iltifat edecek.','Gizli kelimemiz “gökkuşağı”.','Öğretmen küçükken astronot olmak istiyormuş.','Bir sonraki soruyu gruptan biri soracak.','Dersin sonunda herkes bir hayvan taklidi yapacak.'];
 function live(){
  const ns=students.length>=3?shuffle(students):['Öğrenci A','Öğrenci B','Öğrenci C'];
  const [a,b,c]=ns;const sec=SECRETS[liveIdx%SECRETS.length];
