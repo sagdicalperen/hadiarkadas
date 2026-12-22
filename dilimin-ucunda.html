@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dilimin Ucunda · Hadi</title>
+<meta name="claude:search" content="Yasak kelimeli takım oyunu: tahminci gözünü kapatır, takımı ekrandaki kelimeyi yasak kelimeleri söylemeden anlatır. Duygular, arkadaşlık, günlük durumlar ve ısınma olmak üzere 120 kart, sessiz tur ve ikili mod içerir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#571437;--panel:#74204b;--line:#a34a78;--ink:#fff5ee;--soft:#f1c6d8;--acc:#ffcf33;--a:#ffcf33;--b:#6fdcec;--card:#fff7ee;--cardink:#33101f;--mute:#76525f;--ok:#2fbf7f;--bad:#e6344a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.d{font-family:"Baloo 2",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 16px 28px}
+nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none;padding:4px 0}nav.topbar a:first-child{color:var(--acc);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+h1{margin:0;font-size:clamp(34px,6vw,58px);line-height:1;color:var(--acc);text-wrap:balance}
+h2{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;text-wrap:balance}
+p{margin:0}.lead{color:var(--soft);font-size:18px;max-width:60ch;margin-top:8px}
+button{font-weight:800;font-size:18px;line-height:1.2;border:0;border-radius:14px;padding:12px 20px;min-height:50px;cursor:pointer;color:var(--cardink);background:var(--acc)}
+button:hover{filter:brightness(1.06)}button:active{transform:translateY(2px)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.g{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+button.big{font-size:23px;padding:15px 30px}
+.box{background:var(--panel);border-radius:22px;padding:clamp(18px,3vw,30px);margin-top:18px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}@media(max-width:680px){.set{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:0}legend,.lb{font-weight:800;padding:0;margin:0 0 8px;color:var(--soft);font-size:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:9px 15px;border-radius:12px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}
+.seg input:checked+span{background:var(--ink);color:var(--cardink);box-shadow:none}.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+input[type=text]{width:100%;font:800 18px Nunito,sans-serif;padding:11px 14px;border-radius:12px;border:0;background:var(--card);color:var(--cardink)}
+.nm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ol.how{margin:0;padding-left:22px;display:grid;gap:6px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tm{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:14px;padding:6px 16px;background:var(--panel);opacity:.72}
+.tm.on{opacity:1;color:var(--cardink)}.tm.A.on{background:var(--a)}.tm.B.on{background:var(--b)}
+.tm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tm .d{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.eye{width:150px;display:block;margin:0 auto 10px}
+.count{font-size:130px;font-weight:800;line-height:1;color:var(--acc)}
+.time{height:14px;border-radius:9px;background:var(--panel);overflow:hidden;margin-top:14px}.time i{display:block;height:100%;width:100%;background:var(--acc)}.time.end i{background:#ff6b5e}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-weight:800;color:var(--soft)}.meta .d{font-size:26px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.kart{background:var(--card);color:var(--cardink);border-radius:26px;margin:10px auto 0;padding:clamp(18px,3vw,28px);text-align:center;max-width:680px}
+.kart.new{animation:gel .22s ease-out}@keyframes gel{from{transform:translateY(16px) rotate(-1deg);opacity:0}}
+.kart .cat{font-weight:800;color:var(--mute);font-size:16px}
+.kart .w{font-size:clamp(38px,8vw,72px);line-height:1.05;font-weight:800;margin:2px 0 14px;overflow-wrap:break-word}
+.yas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yas li{background:#f9dfe1;color:#9b1428;font-weight:800;font-size:clamp(18px,3vw,24px);border-radius:12px;padding:8px 10px;text-decoration:line-through;text-decoration-thickness:2px}
+.hint{margin-top:14px;font-weight:700;font-size:18px;background:#fdebb9;border-radius:12px;padding:10px 14px}
+.say{font-weight:800;font-size:20px}.kart button.st{margin-top:14px;background:#8a2650;color:#fff}
+.kart button.h{margin-top:12px;background:none;color:#8a2650;font-size:16px;min-height:44px;padding:8px 14px;text-decoration:underline;text-underline-offset:4px}
+.act{display:grid;grid-template-columns:1.6fr 1fr 1.3fr;gap:10px;max-width:680px;margin:14px auto 0}
+.act .ok{background:var(--ok);color:#05281a;font-size:23px}.act .no{background:var(--bad);color:#fff}
+@media(max-width:560px){.act{grid-template-columns:1fr 1fr}.act .ok{grid-column:1/-1}}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.list button{font-size:18px;min-height:46px;padding:8px 14px;color:#05281a;background:#8fe3bd}.list .pas{background:#e6cdd7;color:#4a2736}.list .yan{background:#ffb3b8;color:#5d0b18;text-decoration:line-through}
+.talk{background:var(--card);color:var(--cardink);border-radius:18px;padding:18px 22px;margin:20px auto 0;max-width:640px;font-size:20px;font-weight:700}
+.talk b{display:block;color:#8a2650;font-size:16px}
+.err{color:#ffd9d9;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+<div id="app"></div>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+</main>
+<script>
+{
+/* daha önce çıkanları bu tarayıcıda hatırlar, önce görülmeyenleri getirir */
+const memo=k=>{let s=[];try{s=JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){}if(!Array.isArray(s))s=[];
+  const id=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  return{saw(t){const i=id(t);s=s.filter(x=>x!==i);s.push(i);try{localStorage.setItem('hadi-'+k,JSON.stringify(s))}catch(e){}},
+    order(a,f=x=>x){const w=new Map(a.map(x=>{const r=s.indexOf(id(f(x)));return[x,r<0?Math.random():1+r/s.length+Math.random()*.4]}));return[...a].sort((x,y)=>w.get(x)-w.get(y))}}};
+/* [kelime, yasak kelimeler, örnek ipucu] */
+const K={
+duygu:[
+['Utanmak','kızarmak|yüz|rezil|çekinmek','Herkesin önünde düştün, yanakların ısındı. Kaçıp saklanmak istiyorsun.'],
+['Kıskanmak','istemek|kardeş|sahip olmak|çekememek','Arkadaşının yeni bisikleti var, seninki eski. İçinde bir şey sıkışıyor.'],
+['Gurur','başarmak|övünmek|onur|madalya','Çok çalıştığın resim panoya asıldı. Göğsün kabardı.'],
+['Hayal kırıklığı','üzülmek|beklemek|umut|olmadı','Günlerdir geziyi düşünüyordun, sabah iptal oldu.'],
+['Heyecan','kalp|sabırsız|sevinç|coşku','Yarın lunaparka gidiyorsun, gece uyuyamıyorsun.'],
+['Korku','kaçmak|karanlık|canavar|ürkmek','Gece evde tek başınasın, birden bir tıkırtı duyuyorsun.'],
+['Öfke','kızmak|sinir|bağırmak|kırmızı','Biri kumdan kaleni bilerek bozdu. Yumrukların sıkıldı.'],
+['Merak','soru|öğrenmek|acaba|bilmek','Masada kapalı bir kutu var. İçinde ne olduğunu düşünüp duruyorsun.'],
+['Şaşırmak','sürpriz|beklemek|ağız|inanmak','Kapıyı açtın, içeride bir fil duruyor. Gözlerin büyüdü.'],
+['Özlemek','uzak|görmek|hasret|ayrılmak','Dedeni üç aydır ziyaret edemedin. Fotoğrafına bakıyorsun.'],
+['Sıkılmak','eğlence|yapacak|can|esnemek','Uzun bir yolculuktasın, oyuncağın yok, saat hiç ilerlemiyor.'],
+['Rahatlamak','gevşemek|oh|geçmek|sakin','Kaybolan kedini buldun. Derin bir nefes verdin.'],
+['Endişe','kaygı|düşünmek|merak|kötü','Annen geç kaldı, telefonu açmıyor. İçin içini yiyor.'],
+['Yalnızlık','tek|kimse|arkadaş|yanında','Yeni okuldasın, herkes grup grup oturuyor, sen bankta duruyorsun.'],
+['Mutluluk','gülmek|sevinmek|neşe|iyi','Sevdiğin herkes aynı masada, en sevdiğin yemek geldi.'],
+['Üzüntü','ağlamak|gözyaşı|mutsuz|keder','Balığın öldü. Boğazında bir düğüm var.'],
+['Pişmanlık','keşke|hata|özür|yapmak','Kardeşine kötü bir söz söyledin. Zamanı geri almak istiyorsun.'],
+['Tiksinmek','iğrenç|bulanmak|koku|ıyy','Bardağın içinde bir böcek yüzüyor. Burnunu buruşturdun.'],
+['Güvenmek','inanmak|sır|emin|dürüst','Arkana bakmadan kendini bırakıyorsun, çünkü arkadaşın seni tutacak.'],
+['Kırılmak','üzülmek|cam|kalp|alınmak','En yakın dostun seninle dalga geçti. Sesin çıkmadı ama için burkuldu.'],
+['Sabırsızlık','beklemek|acele|hadi|hemen','Kek fırında. İki dakikada bir kapağın önüne gidiyorsun.'],
+['Şefkat','sevgi|okşamak|anne|merhamet','Titreyen yavru kediyi battaniyeye sardın, yavaşça konuşuyorsun.'],
+['Minnettar olmak','teşekkür|iyilik|borçlu|sağ ol','Kaybettiğin cüzdanı biri eve kadar getirdi. Ona ne desen az geliyor.'],
+['Cesaret','korkmak|kahraman|aslan|yürekli','Bacakların titriyor ama yine de yüksek kaydıraktan kaydın.'],
+['Umut','dilek|inanmak|gelecek|istemek','Tohumu ektin. Her sabah toprağa bakıp yeşermiş mi diye kontrol ediyorsun.'],
+['Kararsızlık','seçmek|karar|iki|hangisi','Dondurmacıdasın: çilekli mi, limonlu mu? On dakikadır duruyorsun.'],
+['Kafa karışıklığı','anlamak|baş|karışık|düşünmek','Ödevi üç kez okudun, hâlâ ne istendiğini çözemedin.'],
+['Çekinmek','utanmak|sessiz|cesaret|korkmak','Misafirler geldi, kapının arkasından bakıyorsun, yanlarına gidemiyorsun.'],
+['Yorgunluk','uyku|dinlenmek|enerji|bitkin','Bütün gün yürüdünüz. Koltuğa oturunca kalkamadın.'],
+['Huzur','sakin|sessiz|rahat|mutlu','Göl kenarındasın, hafif bir rüzgâr var, acelen yok.']
+],
+arkadas:[
+['Özür dilemek','pardon|üzgün|hata|affetmek','Yanlışlıkla ayağına bastın. Şimdi ona ne söylersin?'],
+['Sır tutmak','gizli|söylemek|kimse|saklamak','Kulağına bir şey fısıldadı. Sen de ağzına fermuar çektin.'],
+['Şaka yapmak','gülmek|komik|espri|kandırmak','1 Nisan gününde en çok ne olur?'],
+['Paylaşmak','bölmek|vermek|yarım|birlikte','Bir kurabiyen var, yanındakinin hiç yok. Ne yaparsın?'],
+['Barışmak','küsmek|kavga|el|arkadaş','İki gündür konuşmuyordunuz. Biri ilk adımı attı, şimdi yine oynuyorsunuz.'],
+['Küsmek','konuşmak|barışmak|darılmak|kızmak','Ona sırtını döndün, selamını bile almıyorsun.'],
+['İltifat etmek','güzel|övmek|söz|beğenmek','“Bu kazak sana çok yakışmış!” Ben şimdi ne yaptım?'],
+['Davet etmek','çağırmak|parti|gelmek|davetiye','“Cumartesi bize oyun oynamaya var mısın?”'],
+['Yardım istemek','destek|yapamamak|rica|el','Koli çok ağır, tek başına kaldıramadın. Yanındakine sesleniyorsun.'],
+['Sözünü tutmak','yapmak|vermek|güven|yemin','“Yarın kitabını getireceğim” dedin. Ertesi gün kitap çantandaydı.'],
+['Söz kesmek','konuşmak|araya|bitirmek|sıra','O daha cümlenin ortasındayken sen başladın.'],
+['Dinlemek','kulak|duymak|ses|müzik','O anlatıyor, sen başını sallıyorsun, gözün telefonda değil.'],
+['Teşekkür etmek','sağ ol|minnet|rica|iyilik','Biri sana kapıyı tuttu. Geçerken ne söylersin?'],
+['Tanışmak','isim|yeni|merhaba|memnun','“Ben Ali, sen kimsin?” Bu cümle ne zaman kurulur?'],
+['Vedalaşmak','hoşça kal|gitmek|el sallamak|ayrılmak','Tren kalkıyor. Pencereden son kez bakıyorsunuz.'],
+['Takım olmak','grup|birlikte|futbol|oyuncu','Herkesin görevi farklı ama hedefiniz aynı.'],
+['Sırasını beklemek','kuyruk|önce|sabır|ben','Salıncakta başkası var. Sen kenarda duruyorsun.'],
+['Dedikodu','arkasından|konuşmak|söylemek|duymak','O odada yok ama herkes onun hakkında bir şeyler fısıldıyor.'],
+['Yalan söylemek','doğru|gerçek|Pinokyo|kandırmak','Vazoyu sen kırdın ama “Kedi yaptı” dedin.'],
+['Tebrik etmek','kutlamak|kazanmak|aferin|bravo','Rakibin birinci oldu. Elini sıkıp ne dersin?'],
+['Teselli etmek','üzgün|ağlamak|sarılmak|moral','Arkadaşının köpeği hasta. Yanına oturup “Buradayım” diyorsun.'],
+['Ödünç almak','geri|vermek|borç|kalem','Silgini evde unuttun. Yanındakininkini kullandın, ders bitince iade ettin.'],
+['Hayır demek','evet|reddetmek|istememek|kabul','Biri senden hoşuna gitmeyen bir şey yapmanı istedi. Nasıl durdurursun?'],
+['Selam vermek','merhaba|el|günaydın|sallamak','Koridorda tanıdığın biriyle karşılaştın. İlk ne yaparsın?'],
+['Sarılmak','kucak|kol|sıkmak|sevgi','Havaalanında yıllar sonra karşılaşan iki kişi ne yapar?'],
+['Dalga geçmek','alay|gülmek|deniz|kırmak','Birinin gözlüğüyle eğleniyorlar ama o hiç eğlenmiyor.'],
+['Tartışmak','kavga|bağırmak|fikir|anlaşmak','Biri “mavi” diyor, öbürü “yeşil”. Sesler biraz yükseldi.'],
+['Ortak nokta','aynı|benzer|ikimiz|sevmek','Sen de uzaya bayılıyorsun, ben de. İşte bu bizim neyimiz?'],
+['Oylama yapmak','parmak|seçmek|çoğunluk|sandık','Beş kişi hangi filmi izleyeceğine karar veremiyor. En adil yol ne?'],
+['En yakın arkadaş','dost|sevmek|kanka|birlikte','İyi bir haber alınca ailenden sonra ilk kime anlatırsın?']
+],
+gunluk:[
+['Sürpriz parti','doğum günü|pasta|saklanmak|kutlamak','Işığı açtın, herkes koltukların arkasından fırladı!'],
+['Geç kalmak','saat|erken|yetişmek|zaman','Ders başlamış, sen hâlâ koridorda koşuyorsun.'],
+['Plan değişikliği','iptal|değişmek|program|yeni','Denize gidecektiniz, yağmur başladı, şimdi müzeye gidiyorsunuz.'],
+['Kaybolmak','bulmak|yol|harita|anne','Markette bir an başını çevirdin, tanıdığın kimse yok.'],
+['Sınav','test|not|soru|çalışmak','Herkes susmuş, önünde bir kâğıt var, öğretmen süre veriyor.'],
+['Teneffüs','ders|zil|bahçe|ara','Okulda en çok beklenen on dakika.'],
+['Misafirlik','ev|gelmek|ikram|ziyaret','Teyzenlere gittiniz. Terlik verdiler, çay ve kek hazırladılar.'],
+['Kuyruk','sıra|beklemek|hayvan|market','Fırının önünde insanlar arka arkaya dizilmiş.'],
+['İlk gün','okul|yeni|başlamak|son','Kimseyi tanımıyorsun, sınıfını arıyorsun, çantan pırıl pırıl.'],
+['Hediye açmak','paket|doğum günü|kurdele|sürpriz','Kâğıdı yırtıyorsun, herkes yüzüne bakıyor.'],
+['Doğum günü','pasta|mum|yaş|parti','Yılda bir kez olur, o gün herkes sana şarkı söyler.'],
+['Taşınmak','ev|kamyon|koli|yeni','Eşyalar kutulara girdi, odan bomboş kaldı.'],
+['Kaybetmek','kazanmak|yenilmek|oyun|bulmak','Maç bitti. Rakip seviniyor, siz el sıkışıyorsunuz.'],
+['Kazanmak','kaybetmek|birinci|kupa|yenmek','İpi önce sen göğüsledin, herkes alkışlıyor.'],
+['Berber','saç|makas|kesmek|kuaför','Bir koltuğa oturdun, boynuna örtü bağladılar, aynaya bakıyorsun.'],
+['Diş hekimi','ağız|doktor|çürük|fırça','Koltuk arkaya yattı, tepende bir lamba var, “Aaa” diyorsun.'],
+['Otobüsü kaçırmak','durak|geç|koşmak|araç','Tam vardın, kapı kapandı, arkasından bakakaldın.'],
+['Telefonu unutmak','ev|aramak|cep|cihaz','Yolda elini çantana attın, boş. Masanın üstünde kalmış.'],
+['Şarjın bitmesi','pil|telefon|priz|kapanmak','Tam video izlerken ekran karardı. Kablo arıyorsun.'],
+['Gürültü','ses|kulak|yüksek|sessiz','Matkap çalışıyor, köpek havlıyor, komşu müzik açmış.'],
+['Kalabalık','insan|çok|dolu|sıkışık','Konserdesin, adım atacak yer yok.'],
+['Mola vermek','dinlenmek|ara|yorulmak|durmak','Uzun yolda araba bir tesiste park etti, herkes bacaklarını açıyor.'],
+['Sahneye çıkmak','tiyatro|gösteri|seyirci|perde','Işıklar yüzünde, herkes sana bakıyor, ilk cümleni söyleyeceksin.'],
+['Ödev','ders|ev|öğretmen|defter','Okuldan dönünce oyundan önce masaya oturup bunu bitirirsin.'],
+['Alışveriş','market|para|almak|mağaza','Elinde bir liste var, arabayı itiyorsun, sonunda kasaya geliyorsun.'],
+['Piknik','çimen|mangal|sepet|park','Yere örtü serdiniz, karıncalar da davetliymiş gibi geldi.'],
+['Uyuyakalmak','uyku|yatak|yorgun|gece','Film daha yarıdaydı. Gözünü açtın, yazılar akıyor.'],
+['Yanlış numara','telefon|aramak|çevirmek|kim','“Alo, Ayşe?” “Hayır, burası pizzacı.”'],
+['Fotoğraf çektirmek','kamera|poz|gülümsemek|resim','Herkes yan yana dizildi, biri “Peynir deyin!” diye bağırdı.'],
+['Elektrik kesintisi','ışık|karanlık|mum|lamba','Televizyon birden sustu, buzdolabı da. Sokak kapkara.']
+],
+isinma:[
+['Dinozor','hayvan|eski|T-Rex|dev','Milyonlarca yıl önce yaşadılar, şimdi müzede kemiklerini görüyoruz.'],
+['Uzay','gezegen|yıldız|astronot|roket','Orada hava yok, herkes süzülüyor.'],
+['Pizza','İtalya|peynir|dilim|yemek','Bütünü yuvarlak, parçası üçgen, kutusu kare.'],
+['Tren','ray|vagon|istasyon|çuf çuf','Uzun bir araç, yolundan hiç sapmaz.'],
+['Kedi','miyav|köpek|tüy|fare','Kutulara bayılır, günün çoğunu uyuyarak geçirir.'],
+['Dondurma','soğuk|külah|yaz|yalamak','Yavaş yersen eline akar.'],
+['Robot','makine|metal|insan|yapay','Yorulmaz, acıkmaz, düğmesine basarsan durur.'],
+['Futbol','top|gol|kale|maç','On bire on bir oynanır, ellerini sadece bir kişi kullanır.'],
+['Gökkuşağı','renk|yağmur|yedi|gök','Hava hem ıslak hem güneşliyken kocaman bir kemer görünür.'],
+['Köpek balığı','deniz|diş|yüzmek|yüzgeç','Suda üçgen bir şey görünür, film müziği başlar.'],
+['Kar','beyaz|kış|soğuk|adam','Gökten sessizce iner, okullar tatil olabilir.'],
+['Bisiklet','pedal|tekerlek|binmek|zincir','İlk öğrenirken biri arkandan tutar, sonra gizlice bırakır.'],
+['Denizaltı','su|gemi|dalmak|periskop','Balıklarla komşu olan bir taşıt.'],
+['Örümcek','ağ|sekiz|böcek|adam','Tavan köşesinde ipten ev yapar.'],
+['Kütüphane','kitap|okumak|raf|sessiz','Fısıldayarak konuşulan, eve bir şeyler götürüp iade ettiğin yer.'],
+['Şemsiye','yağmur|ıslanmak|açmak|su','Rüzgâr çıkınca ters döner.'],
+['Saat','zaman|kol|dakika|kaç','İki eli var ama hiç alkışlamaz.'],
+['Harita','yol|ülke|dünya|bulmak','Korsanlar üstüne çarpı koyar.'],
+['Uçak','uçmak|pilot|kanat|hava','Kemerini bağlarsın, bulutlara yukarıdan bakarsın.'],
+['Çikolata','tatlı|kakao|kahverengi|bar','Cebinde unutursan erir.'],
+['Penguen','kuş|buz|kutup|siyah','Hep takım elbise giymiş gibi görünür, paytak yürür.'],
+['Ay','gece|Dünya|güneş|yuvarlak','Bazen hilal olur, bazen top gibi parlar.'],
+['Piramit','Mısır|üçgen|firavun|çöl','Çok eski bir kral mezarı, tepesi sivri.'],
+['Yanardağ','lav|patlamak|dağ|sıcak','Uyur, sonra bir gün uyanır ve tepesinden duman çıkar.'],
+['Bilgisayar','klavye|ekran|fare|internet','Bununla hem yazı yazar hem oyun oynarsın. Kucağa sığanı da var.'],
+['Lunapark','oyuncak|dönme dolap|eğlence|tren','Pamuk şekerin, çığlıkların ve ışıkların yeri.'],
+['Asansör','kat|düğme|çıkmak|merdiven','İçine girince herkes susar ve kapıya bakar.'],
+['Palyaço','sirk|burun|komik|makyaj','Kocaman ayakkabıları var, küçücük arabadan on tanesi çıkar.'],
+['Hazine','altın|korsan|sandık|define','Toprağa gömülü, bulan zengin olur.'],
+['Karpuz','kırmızı|yeşil|çekirdek|yaz','Alırken üstüne vurup sesini dinlersin.']
+]
+};
+const CAT={duygu:'Duygular',arkadas:'Arkadaşlık',gunluk:'Günlük durumlar',isinma:'Isınma'};
+const ALL=Object.entries(K).flatMap(([c,a])=>a.map(([w,y,h])=>({c,w,y:y.split('|'),h})));
+const M=memo('dilimin'),$=i=>document.getElementById(i),app=$('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const EYE='<svg class="eye" viewBox="0 0 150 90" aria-hidden="true"><circle cx="40" cy="45" r="34" fill="#fff7ee"/><circle cx="110" cy="45" r="34" fill="#fff7ee"/><path d="M14 45q26 24 52 0M84 45q26 24 52 0" fill="none" stroke="#33101f" stroke-width="6" stroke-linecap="round"/><path d="M22 57l-6 9M40 61v11M58 57l6 9M92 57l-6 9M110 61v11M128 57l6 9" stroke="#33101f" stroke-width="5" stroke-linecap="round"/></svg>';
+let O={mod:'takim',ad:['Güneş','Deniz'],sure:60,tur:3,cat:Object.keys(CAT),sessiz:true};
+let G=null,tick=0,ac=null;
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
+function beep(f,d=.15,v=.1,t='triangle'){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+const duo=()=>O.mod==='ikili';
+const seg=(n,opts,v)=>`<div class="seg">${opts.map(([k,t])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const show=h=>{app.innerHTML=h;scrollTo(0,0)};
+
+function setup(){
+  clearInterval(tick);G=null;
+  show(`<h1>Dilimin Ucunda</h1><p class="lead">Kelimeyi biliyorsun ama söylemek yasak! Takım arkadaşın bulsun diye anlat.</p>
+  <form class="box" id="f"><div class="set">
+   <fieldset><legend>Nasıl oynayacaksınız?</legend>${seg('mod',[['takim','İki takım (en az 4 kişi)'],['ikili','İkili (2 kişi)']],O.mod)}</fieldset>
+   <fieldset id="nf"><legend>Takım adları</legend><div class="nm"><input type="text" id="n0" maxlength="14" value="${esc(O.ad[0])}" aria-label="Birinci takımın adı"><input type="text" id="n1" maxlength="14" value="${esc(O.ad[1])}" aria-label="İkinci takımın adı"></div></fieldset>
+   <fieldset><legend>Bir turun süresi</legend>${seg('sure',[[60,'60 sn'],[90,'90 sn'],[120,'2 dk'],[0,'Süresiz, 5 kart']],O.sure)}</fieldset>
+   <fieldset><legend id="tl">Her takım kaç kez oynasın?</legend>${seg('tur',[[2,'2'],[3,'3'],[4,'4']],O.tur)}</fieldset>
+   <fieldset><legend>Kartlar</legend><div class="seg">${Object.entries(CAT).map(([k,t])=>`<label><input type="checkbox" name="cat" value="${k}" ${O.cat.includes(k)?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+   <fieldset><legend>Sonda sessiz tur olsun mu?</legend>${seg('sessiz',[[1,'Evet, konuşmadan anlatalım'],[0,'Hayır']],O.sessiz?1:0)}</fieldset>
+  </div><div class="row"><button class="big">Oyunu başlat</button></div><p class="err center" id="er" role="alert"></p></form>
+  <div class="box"><p class="lb">Kurallar</p><ol class="how">
+   <li>Bir kişi tahminci olur. Gözünü kapatır ya da ekrana arkasını döner.</li>
+   <li>Kart açılır. Tahminci dışında herkes görür.</li>
+   <li>Takım arkadaşları kelimeyi ve yasak kelimeleri söylemeden anlatır.</li>
+   <li>Yasak kelime söylenirse kart yanar. Rakip takım dikkatle dinler.</li>
+   <li>Her bilinen kart 1 puan. Her turda tahminci değişir.</li></ol></div>`);
+  const f=$('f'),sync=()=>{const d=f.mod.value==='ikili';$('nf').hidden=d;$('tl').textContent=d?'Her biriniz kaç kez tahmin etsin?':'Her takım kaç kez oynasın?'};
+  f.onchange=sync;sync();
+  f.onsubmit=e=>{e.preventDefault();audio();
+    const cat=[...f.querySelectorAll('[name=cat]:checked')].map(x=>x.value);
+    if(!cat.length){$('er').textContent='En az bir kart türü seçin.';return}
+    O={mod:f.mod.value,ad:[$('n0').value.trim()||'Güneş',$('n1').value.trim()||'Deniz'],sure:+f.sure.value,tur:+f.tur.value,cat,sessiz:f.sessiz.value==='1'};
+    G={p:[0,0],t:0,n:O.tur*2,sil:false,deck:[],bilinen:[],silDeck:[],turn:null};ready()};
+}
+const side=()=>G.t%2;
+const fresh=()=>M.order(ALL.filter(k=>O.cat.includes(k.c)),k=>k.w).reverse();
+function draw(){
+  if(G.sil){if(!G.silDeck.length)G.silDeck=fresh();return G.silDeck.pop()}
+  if(!G.deck.length)G.deck=fresh();const k=G.deck.pop();M.saw(k.w);return k}
+function board(w){
+  if(duo())return `<div class="score" style="grid-template-columns:1fr"><div class="tm A on"><b>Birlikte topladığınız puan</b><span class="d">${G.p[0]+G.p[1]}</span></div></div>`;
+  return `<div class="score">${[0,1].map(i=>`<div class="tm ${'AB'[i]} ${(w===undefined?i===side():w===i||w<0)?'on':''}"><b>${esc(O.ad[i])}</b><span class="d">${G.p[i]}</span></div>`).join('')}</div>`}
+
+function ready(){
+  const s=side(),who=duo()?(s?'İkinci oyuncu':'Birinci oyuncu'):esc(O.ad[s])+' takımı';
+  show(`${board()}<div class="box center">${EYE}<h2>${G.sil?'Sessiz tur! ':''}Sıra: ${who}</h2>
+  <p class="lead">${duo()?`${who} tahmin edecek, diğeri anlatacak.`:'Takımdan bir tahminci seçin.'+(G.t>1?' Bu kez başka biri olsun.':'')} Tahminci şimdi gözünü kapatsın ya da ekrana arkasını dönsün.</p>
+  <p class="lead">${G.sil?'<b>Bu turda konuşmak yok.</b> Takım kartı görüp kapatır, sonra tahminci gözünü açar. Kelime sadece yüz ve bedenle anlatılır.':duo()?'Yasak kelimeyi söylersen kart yanar.':'Karşı takım yasak kelimeleri dinlesin.'}</p>
+  <div class="row"><button class="big" id="go">Hazırız, kartı aç</button></div></div><div class="row"><button class="g" id="quit">Oyunu bitir</button></div>`);
+  $('quit').onclick=end;
+  $('go').onclick=()=>{audio();let n=3;const c=()=>{show(`${board()}<div class="box center"><p class="lead">Tahminci, gözler kapalı!</p><div class="count d">${n}</div></div>`);beep(520)};c();
+    tick=setInterval(()=>{n--;if(n)c();else{clearInterval(tick);begin()}},900)};
+}
+function begin(){
+  G.turn={list:[],pas:3,left:O.sure*1000,dur:false,st:G.sil?'acik':'oyna',k:draw()};beep(880,.3);
+  show(`${board()}${O.sure?'<div class="time" id="tb"><i></i></div>':''}<div class="meta"><span class="d" id="tm"></span><span id="pc" style="align-self:center"></span></div>
+  <div class="kart" id="kt"></div>
+  <div class="act"><button class="ok" id="ok">Bildi!</button><button class="g" id="ps"></button><button class="no" id="no">${G.sil?'Ses çıktı!':'Yasak kelime!'}</button></div>
+  <div class="row">${O.sure?'<button class="g" id="dur">Süreyi durdur</button>':''}<button class="g" id="bit">Turu bitir</button></div>`);
+  $('ok').onclick=()=>mark('ok');$('ps').onclick=()=>mark('pas');$('no').onclick=()=>mark('yan');$('bit').onclick=()=>finish();
+  if(O.sure){$('dur').onclick=()=>{const t=G.turn;t.dur=!t.dur;$('dur').textContent=t.dur?'Devam et':'Süreyi durdur';lock()};
+    G.turn.last=performance.now();let ls=-1;
+    tick=setInterval(()=>{const t=G.turn,n=performance.now();const run=!t.dur&&t.st==='oyna';if(run)t.left-=n-t.last;t.last=n;clock();const s=Math.ceil(t.left/1000);if(s!==ls&&s<=5&&s>0&&run)beep(1100,.06,.06,'square');ls=s;if(t.left<=0)finish()},100)}
+  card();clock();
+}
+function lock(){const t=G.turn,x=t.dur||t.st!=='oyna';$('ok').disabled=$('no').disabled=x;$('ps').disabled=x||!t.pas;if($('dur'))$('dur').disabled=t.st!=='oyna'}
+function clock(){const t=G.turn;if(!O.sure){$('tm').textContent=`Kart ${Math.min(5,t.list.length+1)} / 5`;return}
+  const s=Math.max(0,Math.ceil(t.left/1000));$('tm').textContent=s;$('tb').firstChild.style.width=Math.max(0,t.left/O.sure/10)+'%';$('tb').classList.toggle('end',s<=10)}
+function card(){const t=G.turn,k=t.k,e=$('kt');
+  e.className='kart';void e.offsetWidth;e.className='kart new';
+  const go=st=>()=>{t.st=st;card();const b=e.querySelector('button.st');if(b)b.focus()};
+  if(t.st==='kapali'){e.innerHTML='<div class="cat">Sıradaki kart</div><div class="w d">Gözler kapalı</div><p class="say">Tahminci gözünü kapatsın.</p><button class="st" id="ac">Kartı aç</button>';$('ac').onclick=go('acik')}
+  else if(G.sil&&t.st==='acik'){e.innerHTML=`<div class="cat">${CAT[k.c]}</div><div class="w d">${esc(k.w)}</div><p class="say">Sessizce okuyun, aklınızda tutun.</p><button class="st" id="kp">Gördük, kartı kapat</button>`;$('kp').onclick=go('oyna')}
+  else if(G.sil){e.innerHTML='<div class="cat">Konuşmak yok</div><div class="w d">Gözler açık!</div><p class="say">Yüzün ve bedenin anlatsın.</p><button class="h" id="un">Kelimeyi unuttuk</button>';$('un').onclick=go('kapali')}
+  else{e.innerHTML=`<div class="cat">${CAT[k.c]}</div><div class="w d">${esc(k.w)}</div><ul class="yas" aria-label="Yasak kelimeler">${k.y.map(y=>`<li>${esc(y)}</li>`).join('')}</ul><button class="h" id="hb">Takıldım, bir örnek ver</button>`;$('hb').onclick=()=>{$('hb').outerHTML=`<p class="hint">${esc(k.h)}</p>`}}
+  $('ps').textContent=`Pas (${t.pas})`;lock();$('pc').textContent=`Bu turda bilinen: ${t.list.filter(x=>x.r==='ok').length}`}
+function mark(r){const t=G.turn;t.list.push({k:t.k,r});if(r==='pas')t.pas--;
+  r==='ok'?(beep(760,.12),setTimeout(()=>beep(1020,.2),90)):r==='yan'?beep(170,.4,.12,'sawtooth'):beep(420,.1);
+  if(!O.sure&&t.list.length>=5){finish();return}t.k=draw();if(G.sil)t.st='kapali';card();clock()}
+const QS={
+ duygu:w=>[`Bu duyguyu en son ne zaman yaşadın? Ne olmuştu?`,`Bir arkadaşının böyle hissettiğini nereden anlarsın?`,`Böyle hissedince sana ne iyi gelir?`],
+ arkadas:w=>[`Bununla ilgili başından geçen bir şey var mı? Anlat.`,`Bunu yapmak ne zaman kolay, ne zaman zor?`,`Böyle bir anda karşındaki ne düşünüyor olabilir?`],
+ gunluk:w=>[`Bu senin başına geldi mi? Ne yaptın?`,`Bu durumda bir arkadaşına nasıl yardım ederdin?`,`Aynı durumda iki kişi neden farklı hissedebilir?`],
+ isinma:w=>[`Tahminci: hangi ipucu işini en çok kolaylaştırdı?`,`Bu kelimeyi küçük bir çocuğa nasıl anlatırdın?`,`Bununla ilgili arkadaşına bir soru sor.`]};
+function finish(){
+  clearInterval(tick);const t=G.turn;beep(330,.5,.12);
+  const pool=t.list.filter(x=>x.k.c!=='isinma'),src=pool.length?pool:t.list,pick=src.length?src[Math.random()*src.length|0].k:null;
+  const q=pick?QS[pick.c]()[Math.random()*3|0]:'';
+  const R=['ok','yan','pas'],N={ok:'bildi',yan:'yandı',pas:'pas'};
+  const last=()=>G.t+1>=G.n;
+  const paint=()=>{const n=t.list.filter(x=>x.r==='ok').length;
+    show(`${board()}<div class="box center"><h2>${O.sure&&t.left<=0?'Süre doldu! ':'Tur bitti! '}${n} kart bilindi</h2><p class="lead">${t.list.length?'Tahminci artık bakabilir. Yanlış işaretlenen kart varsa üstüne dokunup düzeltin.':'Bu turda kart açılmadı.'}</p>
+    <ul class="list">${t.list.map((x,i)=>`<li><button class="${x.r}" data-i="${i}">${esc(x.k.w)} · ${N[x.r]}</button></li>`).join('')}</ul>
+    ${pick?`<div class="talk"><b>Bir dakika konuşalım: ${esc(pick.w)}</b>${q}</div>`:''}
+    <div class="row"><button class="big" id="nx">${last()?(O.sessiz&&!G.sil?'Sessiz tura geç':'Sonucu gör'):duo()?'Yer değiştirin':'Sıra diğer takımda'}</button></div></div>`);
+    app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=t.list[+b.dataset.i],o=x.r;x.r=R[(R.indexOf(o)+1)%3];if(o==='ok')G.p[side()]--;if(x.r==='ok')G.p[side()]++;const y=scrollY,i=b.dataset.i;paint();scrollTo(0,y);app.querySelector(`[data-i="${i}"]`).focus()});
+    $('nx').onclick=()=>{G.bilinen.push(...t.list.filter(x=>x.r==='ok').map(x=>x.k));
+      if(last()){if(O.sessiz&&!G.sil){G.sil=true;G.n=G.t+3;const s=[...G.bilinen];for(let i=s.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[s[i],s[j]]=[s[j],s[i]]}G.silDeck=s}else{end();return}}
+      G.t++;ready()}};
+  G.p[side()]+=t.list.filter(x=>x.r==='ok').length;paint();
+}
+function end(){
+  clearInterval(tick);const [a,b]=G.p;let h,s;
+  if(duo()){const k=`hadi-dilimin-rekor-${O.sure}-${O.tur}-${O.sessiz?1:0}`,old=+store.get(k)||0,n=a+b;if(n>old)store.set(k,n);
+    h=`Birlikte ${n} kart bildiniz`;s=n>old?(old?`Yeni rekor! Eskisi ${old} karttı.`:'İlk rekorunuz bu. Bir dahaki sefere geçmeye çalışın.'):`Rekorunuz ${old} kart. Bir daha deneyin!`}
+  else if(a===b){h='Berabere!';s=`İki takım da ${a} puanda. Birbirinizi alkışlayın.`}
+  else{const w=a>b?0:1;h=`${esc(O.ad[w])} takımı kazandı!`;s=`${Math.max(a,b)} – ${Math.min(a,b)}. ${esc(O.ad[1-w])} takımı rakibini tebrik etsin, ${esc(O.ad[w])} takımı da “İyi oyundu” desin.`}
+  beep(660,.2);setTimeout(()=>beep(880,.2),150);setTimeout(()=>beep(1100,.4),300);
+  show(`${board(a===b?-1:a>b?0:1)}<div class="box center"><h2>${h}</h2><p class="lead">${s}</p><div class="talk"><b>Son soru</b>Bugün bir arkadaşının verdiği hangi ipucu çok işe yaradı? Bunu ona söyle.</div>
+  <div class="row"><button class="big" id="ag">Yeni oyun</button></div></div>`);
+  $('ag').onclick=setup;
+}
+setup();
+}
+</script>
+</body>
+</html>
