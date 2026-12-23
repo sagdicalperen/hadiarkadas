@@ -53,27 +53,42 @@ const depo={al(k){try{return JSON.parse(localStorage.getItem('hadi-'+k))}catch(e
 const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},sec=a=>a[Math.random()*a.length|0];
 const seg=(n,o,v)=>`<div class="seg">${o.map(([k,t])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
 const sn=ms=>(ms/1000).toFixed(1).replace('.',',')+' sn';
-/* Türkçe sesli okuma: cihazda Türkçe ses yoksa ekranda gösterilir */
+/* Hazır ses kayıtları. Dosya açılmazsa cihazın Türkçe sesi, o da yoksa ekrandaki yazı kullanılır. */
+const SES={"kurye":{"u":"sesler/kurye.mp3","m":{"önce":[0.1,0.83],"sonra":[1.13,0.85],"ardından":[2.18,0.96],"en son":[3.34,0.66],"1 sokak yukarı git":[4.2,1.6],"1 sokak sağa git":[6.0,1.55],"1 sokak aşağı git":[7.75,1.73],"1 sokak sola git":[9.68,1.53],"1 sokak kuzeye git":[11.41,1.62],"1 sokak doğuya git":[13.23,1.67],"1 sokak güneye git":[15.1,1.66],"1 sokak batıya git":[16.96,1.64],"1 sokak düz git":[18.8,1.5],"1 sokak git":[20.5,1.12],"2 sokak yukarı git":[21.82,1.54],"2 sokak sağa git":[23.56,1.55],"2 sokak aşağı git":[25.31,1.67],"2 sokak sola git":[27.18,1.52],"2 sokak kuzeye git":[28.9,1.62],"2 sokak doğuya git":[30.72,1.65],"2 sokak güneye git":[32.57,1.64],"2 sokak batıya git":[34.41,1.64],"2 sokak düz git":[36.25,1.5],"2 sokak git":[37.95,1.13],"3 sokak yukarı git":[39.28,1.53],"3 sokak sağa git":[41.01,1.49],"3 sokak aşağı git":[42.7,1.65],"3 sokak sola git":[44.55,1.49],"3 sokak kuzeye git":[46.24,1.6],"3 sokak doğuya git":[48.04,1.62],"3 sokak güneye git":[49.86,1.62],"3 sokak batıya git":[51.68,1.63],"3 sokak düz git":[53.51,1.49],"3 sokak git":[55.2,1.12],"sağa dön":[56.52,0.8],"sola dön":[57.52,0.79]}}};
 const trSes=()=>{try{return speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}catch(e){return null}};
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-const oku=(t,hiz=.95)=>new Promise(r=>{const v=trSes();if(!v){r(false);return}let b=0;const son=()=>{if(!b){b=1;r(true)}};try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=hiz;u.onend=u.onerror=son;speechSynthesis.speak(u);setTimeout(son,1500+t.length*130)}catch(e){son()}});
-const sus=()=>{try{speechSynthesis.cancel()}catch(e){}};
+let ac=null,tampon=null,calan=[],sira=0,kayitYok=false,set=null,indir=null;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const acAl=()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
+/* set: o oyunda kullanılacak kayıt dosyası */
+const sesAc=k=>{if(set===SES[k])return;const b=set=SES[k];tampon=null;kayitYok=false;indir=fetch(b.u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{if(set===b)kayitYok=true;return null})};
+const hazirla=async()=>{if(tampon||kayitYok)return tampon;const k=set,b=await indir;if(!b||tampon||k!==set)return tampon;try{const t=await acAl().decodeAudioData(b.slice(0));if(k===set)tampon=t}catch(e){if(k===set)kayitYok=true}return tampon};
+addEventListener('pointerdown',()=>{try{acAl();hazirla()}catch(e){kayitYok=true}});addEventListener('keydown',()=>{try{acAl();hazirla()}catch(e){kayitYok=true}});
+const sesVar=()=>!kayitYok||!!trSes();
+const sus=()=>{sira++;calan.forEach(s=>{try{s.stop()}catch(e){}});calan=[];try{speechSynthesis.cancel()}catch(e){}};
+const cihaz=t=>new Promise(r=>{const v=trSes();if(!v){r(false);return}let b=0;const son=()=>{if(!b){b=1;r(true)}};try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=.92;u.onend=u.onerror=son;speechSynthesis.speak(u);setTimeout(son,1500+t.length*130)}catch(e){son()}});
+/* p: çalınacak kayıtların adları, t: yedek olarak okunacak yazı */
+async function oku(p,t){const id=sira;await Promise.race([hazirla(),new Promise(r=>setTimeout(r,6000))]);if(id!==sira)return true;
+  if(!tampon||p.some(k=>!set.m[k]))return cihaz(t);
+  const c=acAl();let z=c.currentTime+.05;for(const k of p){const[b,d]=set.m[k],s=c.createBufferSource();s.buffer=tampon;s.connect(c.destination);s.start(z,b,d);calan.push(s);z+=d+(/(koy|boya|boyama|git|dön)$/.test(k)?.3:.05)}
+  await new Promise(r=>setTimeout(r,Math.max(0,(z-c.currentTime)*1000-250)));return true}
+sesAc(Object.keys(SES)[0]);
 const DZ={kolay:['Kolay','1–2 adım',1,2],orta:['Orta','2–3 adım',2,3],zor:['Zor','3–4 adım',3,4]};
-let kosu=0,yol='ikisi';const Bh=t=>t.charAt(0).toLocaleUpperCase('tr')+t.slice(1);
+let S=null,kosu=0,yol='ikisi';const Bh=t=>t.charAt(0).toLocaleUpperCase('tr')+t.slice(1);
 const yolSec=()=>`<fieldset><legend>Yönerge nasıl gelsin?</legend>${seg('yol',[['ikisi','Duy ve oku'],['duy','Yalnızca duy'],['gor','Yalnızca oku']],yol)}</fieldset>`;
 const duzey=ek=>`<div class="row duz">${Object.entries(DZ).map(([k,d])=>`<button class="big" data-z="${k}">${d[0]}<span>${d[1]}${ek&&ek[k]?', '+ek[k]:''}</span></button>`).join('')}</div>`;
 /* yönergeyi verir; sesli okuma bitmeden başlanamaz */
-async function ver(t,sol,sag,basla){const id=++kosu;sus();const duy=yol!=='gor'&&!!trSes(),gor=yol!=='duy'||!trSes();
+async function ver(t,sol,sag,basla){const id=++kosu;sus();const duy=yol!=='gor'&&!!sesVar(),gor=yol!=='duy'||!sesVar();
   show(`<div class="ust"><span>${sol}</span><span>${sag}</span></div><div class="box"><p class="yon">${gor?t:'Dinle…'}</p>${yol==='duy'&&!duy?'<p class="not c">Bu cihazda Türkçe ses bulunamadı, yönerge yazıyla gösteriliyor.</p>':''}<div class="row"><button class="big" id="gz" ${duy?'disabled':''}>Aklımda, başlayayım</button></div></div>`);
   $('gz').onclick=()=>{kosu++;sus();basla()};
-  if(duy){await oku(t,.9);if(id===kosu){$('gz').disabled=false;$('gz').focus({preventScroll:true})}}}
+  if(duy){const v=await oku(S.o,t);if(id===kosu){if(!v)app.querySelector('.yon').textContent=t;$('gz').disabled=false;$('gz').focus({preventScroll:true})}}}
 /* iki doğru üst üste: bir adım daha; olmadıysa bir adım az */
 const ayar=(S,ok)=>{const[,,mn,mx]=DZ[S.z];S.n++;if(ok){S.d++;if(++S.s>1&&S.u<mx){S.u++;S.s=0}}else{S.s=0;if(S.u>mn)S.u--}};
 /* yer, resim, -a hâli */
 const YR=[['okul','🏫','okula'],['park','🌳','parka'],['fırın','🥖','fırına'],['kütüphane','📚','kütüphaneye'],['market','🛒','markete'],['hastane','🏥','hastaneye'],['sinema','🎬','sinemaya'],['müze','🏛️','müzeye'],['postane','📮','postaneye'],['istasyon','🚉','istasyona'],['pastane','🍰','pastaneye'],['spor salonu','🏀','spor salonuna']];
 /* yukarı, sağ, aşağı, sol */
 const DX=[0,1,0,-1],DY=[-1,0,1,0],DIL={ekran:['Yukarı, aşağı, sağa, sola',['yukarı','sağa','aşağı','sola']],pusula:['Kuzeye, güneye, doğuya, batıya',['kuzeye','doğuya','güneye','batıya']],don:['Sağa dön, sola dön',[]]};
-const G=5,TOP=8,X=i=>60+120*i;let O={dil:'ekran'},S=null;
+const G=5,TOP=8,X=i=>60+120*i;let O={dil:'ekran'};
 function basla(){kosu++;sus();
   show(`<h1>Kurye Yolda</h1><p class="lead">Paketi götüreceğin yolu dinle, aklında tut. Tarif kaybolunca kuryeyi haritada sokak sokak ilerlet.</p>
   <form class="box set" id="f"><fieldset><legend>Yönler nasıl söylensin?</legend>${seg('dil',Object.entries(DIL).map(([k,d])=>[k,d[0]]),O.dil)}</fieldset>${yolSec()}</form>${duzey()}
@@ -83,9 +98,11 @@ function basla(){kosu++;sus();
 function rota(n){for(;;){let x=Math.random()*G|0,y=Math.random()*G|0,d=Math.random()*4|0;const p=[[x,y]],b=[];let ok=1;
   for(let i=0;i<n&&ok;i++){if(i)d=(d+(Math.random()<.5?1:3))%4;const m=1+(Math.random()*(n>2?2:3)|0);b.push([d,m]);for(let j=0;j<m;j++){x+=DX[d];y+=DY[d];if(x<0||y<0||x>=G||y>=G||p.some(q=>q[0]===x&&q[1]===y)){ok=0;break}p.push([x,y])}}
   if(ok)return{p,b}}}
-function tarif(b){if(S.l==='don')return b.map(([d,m],i)=>i?`${(d-b[i-1][0]+4)%4===1?'Sağa':'Sola'} dön, ${m} sokak git.`:`${m} sokak düz git.`).join(' ');
-  const w=DIL[S.l][1],q=([d,m])=>`${m} sokak ${w[d]}`;if(b.length===1)return Bh(q(b[0]))+' git.';
-  const r=[`Önce ${q(b[0])} git, sonra ${q(b[1])} git.`];for(let i=2;i<b.length;i++)r.push(`${i===b.length-1?'En son':'Ardından'} ${q(b[i])} git.`);return r.join(' ')}
+function tarif(b){if(S.l==='don'){S.o=b.flatMap(([d,m],i)=>i?[(d-b[i-1][0]+4)%4===1?'sağa dön':'sola dön',`${m} sokak git`]:[`${m} sokak düz git`]);
+    return b.map(([d,m],i)=>i?`${(d-b[i-1][0]+4)%4===1?'Sağa':'Sola'} dön, ${m} sokak git.`:`${m} sokak düz git.`).join(' ')}
+  const w=DIL[S.l][1],q=([d,m])=>`${m} sokak ${w[d]} git`;if(b.length===1){S.o=[q(b[0])];return q(b[0])+'.'}
+  S.o=['önce',q(b[0]),'sonra',q(b[1]),...b.slice(2).flatMap((x,i)=>[i+3===b.length?'en son':'ardından',q(x)])];
+  const r=[`Önce ${q(b[0])}, sonra ${q(b[1])}.`];for(let i=2;i<b.length;i++)r.push(`${i===b.length-1?'En son':'Ardından'} ${q(b[i])}.`);return r.join(' ')}
 function hazir(){const r=rota(S.u);S.p=r.p;S.b=r.b;S.t=tarif(r.b);const so=r.p[r.p.length-1],bs=r.p[0],yr=kar(YR),kn=kar(Array.from({length:25},(_,i)=>[i%G,i/G|0]).filter(k=>String(k)!==String(so)&&String(k)!==String(bs)));S.h=[so,...kn.slice(0,9)].map((k,i)=>[k,yr[i]]);S.tek=0;onc()}
 /* tarif gelmeden önce harita ve başlangıç yeri gösterilir */
 function onc(){kosu++;sus();show(`<div class="ust"><span>Kurye burada bekliyor${S.l==='don'?', ok baktığı yönü gösteriyor':''}</span><span>${S.n+1} / ${TOP}</span></div>${harita([S.p[0]],S.b[0][0])}<div class="row"><button class="big" id="go">Tarifi ver</button></div>`);$('go').onclick=()=>ver(S.t,'Yol tarifi',`${S.n+1} / ${TOP}`,oyna)}

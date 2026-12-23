@@ -51,11 +51,26 @@ const depo={al(k){try{return JSON.parse(localStorage.getItem('hadi-'+k))}catch(e
 const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},sec=a=>a[Math.random()*a.length|0];
 const seg=(n,o,v)=>`<div class="seg">${o.map(([k,t])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
 const sn=ms=>(ms/1000).toFixed(1).replace('.',',')+' sn';
-/* Türkçe sesli okuma: cihazda Türkçe ses yoksa ekranda gösterilir */
+/* Hazır ses kayıtları. Dosya açılmazsa cihazın Türkçe sesi, o da yoksa ekrandaki yazı kullanılır. */
+const SES={"tut":{"u":"sesler/tut.mp3","m":{"3":[0.1,0.63],"8":[0.93,0.87],"5":[2.0,0.75],"1":[2.95,0.65],"9":[3.8,0.79],"4":[4.79,0.78],"7":[5.77,0.64],"2":[6.61,0.55],"6":[7.36,0.66],"karınca":[8.22,0.76],"fare":[9.18,0.73],"kedi":[10.11,0.57],"koyun":[10.88,0.6],"at":[11.68,0.61],"fil":[12.49,0.62],"balina":[13.31,0.73],"tüy":[14.24,0.52],"kalem":[14.96,0.58],"kitap":[15.74,0.75],"sandalye":[16.69,0.91],"buzdolabı":[17.8,0.83],"otobüs":[18.83,0.82],"salyangoz":[19.85,1.1],"yürüyen insan":[21.15,1.02],"bisiklet":[22.37,0.89],"araba":[23.46,0.61],"uçak":[24.27,0.68],"roket":[25.15,0.78],"buz":[26.13,0.63],"musluk suyu":[26.96,0.94],"ılık süt":[28.1,0.84],"sıcak çorba":[29.14,1.06],"ateş":[30.4,0.73],"uyanmak":[31.33,0.82],"kahvaltı":[32.35,0.88],"öğle yemeği":[33.43,0.89],"akşam yemeği":[34.52,1.0],"uyumak":[35.72,0.72],"iğne":[36.64,0.59],"kaşık":[37.43,0.68],"şemsiye":[38.31,0.87],"kapı":[39.38,0.57],"minare":[40.15,0.74],"fısıltı":[41.09,0.81],"konuşma":[42.1,0.78],"bağırma":[43.08,0.78],"davul":[44.06,0.64],"roket kalkışı":[44.9,1.12]}}};
 const trSes=()=>{try{return speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}catch(e){return null}};
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-const oku=(t,hiz=.95)=>new Promise(r=>{const v=trSes();if(!v){r(false);return}let b=0;const son=()=>{if(!b){b=1;r(true)}};try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=hiz;u.onend=u.onerror=son;speechSynthesis.speak(u);setTimeout(son,1500+t.length*130)}catch(e){son()}});
-const sus=()=>{try{speechSynthesis.cancel()}catch(e){}};
+let ac=null,tampon=null,calan=[],sira=0,kayitYok=false,set=null,indir=null;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const acAl=()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
+/* set: o oyunda kullanılacak kayıt dosyası */
+const sesAc=k=>{if(set===SES[k])return;const b=set=SES[k];tampon=null;kayitYok=false;indir=fetch(b.u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{if(set===b)kayitYok=true;return null})};
+const hazirla=async()=>{if(tampon||kayitYok)return tampon;const k=set,b=await indir;if(!b||tampon||k!==set)return tampon;try{const t=await acAl().decodeAudioData(b.slice(0));if(k===set)tampon=t}catch(e){if(k===set)kayitYok=true}return tampon};
+addEventListener('pointerdown',()=>{try{acAl();hazirla()}catch(e){kayitYok=true}});addEventListener('keydown',()=>{try{acAl();hazirla()}catch(e){kayitYok=true}});
+const sesVar=()=>!kayitYok||!!trSes();
+const sus=()=>{sira++;calan.forEach(s=>{try{s.stop()}catch(e){}});calan=[];try{speechSynthesis.cancel()}catch(e){}};
+const cihaz=t=>new Promise(r=>{const v=trSes();if(!v){r(false);return}let b=0;const son=()=>{if(!b){b=1;r(true)}};try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=.92;u.onend=u.onerror=son;speechSynthesis.speak(u);setTimeout(son,1500+t.length*130)}catch(e){son()}});
+/* p: çalınacak kayıtların adları, t: yedek olarak okunacak yazı */
+async function oku(p,t){const id=sira;await Promise.race([hazirla(),new Promise(r=>setTimeout(r,6000))]);if(id!==sira)return true;
+  if(!tampon||p.some(k=>!set.m[k]))return cihaz(t);
+  const c=acAl();let z=c.currentTime+.05;for(const k of p){const[b,d]=set.m[k],s=c.createBufferSource();s.buffer=tampon;s.connect(c.destination);s.start(z,b,d);calan.push(s);z+=d+(/(koy|boya|boyama|git|dön)$/.test(k)?.3:.05)}
+  await new Promise(r=>setTimeout(r,Math.max(0,(z-c.currentTime)*1000-250)));return true}
+sesAc(Object.keys(SES)[0]);
 const MOD={ayni:['Aynı sırayla','3, 8, 5 duyarsan 3, 8, 5 de.',a=>a],ters:['Tersten','3, 8, 5 duyarsan 5, 8, 3 de.',a=>[...a].reverse()],kb:['Küçükten büyüğe','7, 2, 5 duyarsan 2, 5, 7 de.',a=>[...a].sort((x,y)=>x-y)],bk:['Büyükten küçüğe','4, 9, 1 duyarsan 9, 4, 1 de.',a=>[...a].sort((x,y)=>y-x)],kel:['Kelimeleri sırala','Fil, kedi, karınca duyarsan karınca, kedi, fil de.',a=>[...a].sort((x,y)=>x-y)]};
 /* her merdiven soldan sağa sıralıdır, sorular buradan rastgele seçilir */
 const MER=[['küçükten büyüğe',['karınca','fare','kedi','koyun','at','fil','balina']],['hafiften ağıra',['tüy','kalem','kitap','sandalye','buzdolabı','otobüs']],['yavaştan hızlıya',['salyangoz','yürüyen insan','bisiklet','araba','uçak','roket']],['soğuktan sıcağa',['buz','musluk suyu','ılık süt','sıcak çorba','ateş']],['günün sırasına göre',['uyanmak','kahvaltı','öğle yemeği','akşam yemeği','uyumak']],['kısadan uzuna',['iğne','kaşık','şemsiye','kapı','minare']],['sessizden gürültülüye',['fısıltı','konuşma','bağırma','davul','roket kalkışı']]];
@@ -76,14 +91,14 @@ function hazir(){kosu++;sus();
   if(kel()){S.mer=sec(MER.filter(m=>m!==S.mer));S.q=kar(S.mer[1].map((_,i)=>i)).slice(0,Math.min(S.u,S.mer[1].length))}
   else do S.q=kar([1,2,3,4,5,6,7,8,9]).slice(0,S.u);while(String(S.q)===String(MOD[S.m][2](S.q))&&S.m!=='ayni');
   while(kel()&&String(S.q)===String(MOD.kel[2](S.q)))S.q=kar(S.q);
-  S.tek=0;const ses=O.yol!=='gor'&&!trSes();
+  S.tek=0;const ses=O.yol!=='gor'&&!sesVar();
   show(`<div class="ust"><span>${MOD[S.m][0]}</span><span>${S.n+1} / ${TOP}</span></div><div class="box c"><h2>${kel()?`Bu kez ${S.mer[0]} sırala`:MOD[S.m][0]}</h2><p class="lead">${S.q.length} ${kel()?'kelime':'sayı'} gelecek. ${S.n?'':MOD[S.m][1]}</p>${ses?'<p class="not" style="margin-top:10px">Bu cihazda Türkçe ses bulunamadı, o yüzden ekranda gösterilecek. İsterseniz siz okuyun.</p>':''}
   <div class="row"><button class="big" id="go">Başlat</button><button class="l" id="ck">Bitir</button></div></div>`);
   $('go').onclick=sun;$('ck').onclick=()=>S.n?bitir():basla()}
-async function sun(){const id=++kosu,gor=O.yol!=='duy'||!trSes(),duy=O.yol!=='gor';
+async function sun(){const id=++kosu,gor=O.yol!=='duy'||!sesVar(),duy=O.yol!=='gor';
   show(`<div class="ust"><span>${kel()?S.mer[0]:MOD[S.m][0]}</span><span>${S.n+1} / ${TOP}</span></div><div class="box c"><div class="sah ${kel()?'k':''}" id="sh"></div><div class="nok">${S.q.map(()=>'<i></i>').join('')}</div></div>`);
   await bek(500);for(let i=0;i<S.q.length;i++){if(id!==kosu)return;$('sh').innerHTML=gor?`<span>${adi(S.q[i])}</span>`:'<svg viewBox="0 0 120 120" width="130" aria-label="Dinle"><path d="M20 45h22l28-24v78L42 75H20z" fill="#0f6b57"/><path d="M82 42q14 18 0 36M95 30q24 30 0 60" fill="none" stroke="#0f6b57" stroke-width="8" stroke-linecap="round"/></svg>';app.querySelectorAll('.nok i')[i].classList.add('on');
-    await Promise.all([duy?oku(adi(S.q[i])):0,bek(kel()?1300:1000)]);if(id!==kosu)return;$('sh').innerHTML='';await bek(180)}
+    await Promise.all([duy?oku([adi(S.q[i])],adi(S.q[i])).then(v=>{if(!v&&id===kosu)$('sh').innerHTML=`<span>${adi(S.q[i])}</span>`}):0,bek(kel()?1300:1000)]);if(id!==kosu)return;$('sh').innerHTML='';await bek(180)}
   if(id===kosu)cevap()}
 function cevap(){const dg=MOD[S.m][2](S.q),is=kel()?S.mer[0]+' sırala':MOD[S.m][0].toLocaleLowerCase('tr');S.c=[];
   if(O.cev==='soyle'){show(`<div class="box c"><h2>Şimdi yüksek sesle söyle</h2><p class="lead">${is}</p><div class="row"><button class="big" id="gs">Söyledim, cevabı göster</button>${S.tek?'':'<button class="l" id="tk">Bir kez daha dinle</button>'}</div></div>`);

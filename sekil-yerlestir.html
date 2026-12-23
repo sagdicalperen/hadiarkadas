@@ -55,41 +55,56 @@ const depo={al(k){try{return JSON.parse(localStorage.getItem('hadi-'+k))}catch(e
 const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},sec=a=>a[Math.random()*a.length|0];
 const seg=(n,o,v)=>`<div class="seg">${o.map(([k,t])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
 const sn=ms=>(ms/1000).toFixed(1).replace('.',',')+' sn';
-/* Türkçe sesli okuma: cihazda Türkçe ses yoksa ekranda gösterilir */
+/* Hazır ses kayıtları. Dosya açılmazsa cihazın Türkçe sesi, o da yoksa ekrandaki yazı kullanılır. */
+const SES={"sekil":{"u":"sesler/sekil.mp3","m":{"sol üst köşeye":[0.1,1.38],"üst kenarın ortasına":[1.68,1.51],"sağ üst köşeye":[3.39,1.37],"sol kenarın ortasına":[4.96,1.5],"tam ortaya":[6.66,0.85],"sağ kenarın ortasına":[7.71,1.59],"sol alt köşeye":[9.5,1.3],"alt kenarın ortasına":[11.0,1.65],"sağ alt köşeye":[12.85,1.26],"kırmızı kareyi koy":[14.31,1.47],"mavi kareyi koy":[15.98,1.35],"sarı kareyi koy":[17.53,1.36],"mor kareyi koy":[19.09,1.25],"kırmızı daireyi koy":[20.54,1.59],"mavi daireyi koy":[22.33,1.48],"sarı daireyi koy":[24.01,1.49],"mor daireyi koy":[25.7,1.4],"kırmızı üçgeni koy":[27.3,1.52],"mavi üçgeni koy":[29.02,1.41],"sarı üçgeni koy":[30.63,1.39],"mor üçgeni koy":[32.22,1.32],"kırmızı yıldızı koy":[33.74,1.54],"mavi yıldızı koy":[35.48,1.41],"sarı yıldızı koy":[37.09,1.43],"mor yıldızı koy":[38.72,1.28],"kırmızı karenin hemen üstüne":[40.2,1.97],"kırmızı karenin hemen altına":[42.37,2.05],"kırmızı karenin hemen sağına":[44.62,2.08],"kırmızı karenin hemen soluna":[46.9,2.13],"mavi karenin hemen üstüne":[49.23,1.89],"mavi karenin hemen altına":[51.32,1.98],"mavi karenin hemen sağına":[53.5,1.98],"mavi karenin hemen soluna":[55.68,2.02],"sarı karenin hemen üstüne":[57.9,1.92],"sarı karenin hemen altına":[60.02,1.97],"sarı karenin hemen sağına":[62.19,2.04],"sarı karenin hemen soluna":[64.43,2.03],"mor karenin hemen üstüne":[66.66,1.85],"mor karenin hemen altına":[68.71,1.85],"mor karenin hemen sağına":[70.76,1.93],"mor karenin hemen soluna":[72.89,1.94],"kırmızı dairenin hemen üstüne":[75.03,2.09],"kırmızı dairenin hemen altına":[77.32,2.18],"kırmızı dairenin hemen sağına":[79.7,2.19],"kırmızı dairenin hemen soluna":[82.09,2.23],"mavi dairenin hemen üstüne":[84.52,2.0],"mavi dairenin hemen altına":[86.72,2.06],"mavi dairenin hemen sağına":[88.98,2.1],"mavi dairenin hemen soluna":[91.28,2.12],"sarı dairenin hemen üstüne":[93.6,2.0],"sarı dairenin hemen altına":[95.8,2.08],"sarı dairenin hemen sağına":[98.08,2.14],"sarı dairenin hemen soluna":[100.42,2.13],"mor dairenin hemen üstüne":[102.75,1.92],"mor dairenin hemen altına":[104.87,1.99],"mor dairenin hemen sağına":[107.06,2.03],"mor dairenin hemen soluna":[109.29,2.04],"kırmızı üçgenin hemen üstüne":[111.53,2.03],"kırmızı üçgenin hemen altına":[113.76,2.08],"kırmızı üçgenin hemen sağına":[116.04,2.13],"kırmızı üçgenin hemen soluna":[118.37,2.14],"mavi üçgenin hemen üstüne":[120.71,1.97],"mavi üçgenin hemen altına":[122.88,2.01],"mavi üçgenin hemen sağına":[125.09,2.07],"mavi üçgenin hemen soluna":[127.36,2.06],"sarı üçgenin hemen üstüne":[129.62,1.93],"sarı üçgenin hemen altına":[131.75,2.03],"sarı üçgenin hemen sağına":[133.98,2.06],"sarı üçgenin hemen soluna":[136.24,2.08],"mor üçgenin hemen üstüne":[138.52,1.8],"mor üçgenin hemen altına":[140.52,1.86],"mor üçgenin hemen sağına":[142.58,1.9],"mor üçgenin hemen soluna":[144.68,1.91],"kırmızı yıldızın hemen üstüne":[146.79,2.1],"kırmızı yıldızın hemen altına":[149.09,2.14],"kırmızı yıldızın hemen sağına":[151.43,2.16],"kırmızı yıldızın hemen soluna":[153.79,2.19],"mavi yıldızın hemen üstüne":[156.18,1.98],"mavi yıldızın hemen altına":[158.36,2.07],"mavi yıldızın hemen sağına":[160.63,2.07],"mavi yıldızın hemen soluna":[162.9,2.09],"sarı yıldızın hemen üstüne":[165.19,1.97],"sarı yıldızın hemen altına":[167.36,2.05],"sarı yıldızın hemen sağına":[169.61,2.06],"sarı yıldızın hemen soluna":[171.87,2.08],"mor yıldızın hemen üstüne":[174.15,1.91],"mor yıldızın hemen altına":[176.26,1.95],"mor yıldızın hemen sağına":[178.41,2.01],"mor yıldızın hemen soluna":[180.62,1.99],"kırmızı kare ile":[182.81,1.42],"mavi kare ile":[184.43,1.24],"sarı kare ile":[185.87,1.27],"mor kare ile":[187.34,1.12],"kırmızı daire ile":[188.66,1.43],"mavi daire ile":[190.29,1.26],"sarı daire ile":[191.75,1.33],"mor daire ile":[193.28,1.19],"kırmızı üçgen ile":[194.67,1.47],"mavi üçgen ile":[196.34,1.27],"sarı üçgen ile":[197.81,1.33],"mor üçgen ile":[199.34,1.17],"kırmızı yıldız ile":[200.71,1.4],"mavi yıldız ile":[202.31,1.2],"sarı yıldız ile":[203.71,1.31],"mor yıldız ile":[205.22,1.15],"kırmızı karenin arasına":[206.57,1.83],"mavi karenin arasına":[208.6,1.57],"sarı karenin arasına":[210.37,1.64],"mor karenin arasına":[212.21,1.5],"kırmızı dairenin arasına":[213.91,1.88],"mavi dairenin arasına":[215.99,1.67],"sarı dairenin arasına":[217.86,1.75],"mor dairenin arasına":[219.81,1.61],"kırmızı üçgenin arasına":[221.62,1.85],"mavi üçgenin arasına":[223.67,1.63],"sarı üçgenin arasına":[225.5,1.71],"mor üçgenin arasına":[227.41,1.55],"kırmızı yıldızın arasına":[229.16,1.9],"mavi yıldızın arasına":[231.26,1.63],"sarı yıldızın arasına":[233.09,1.69],"mor yıldızın arasına":[234.98,1.54]}}};
 const trSes=()=>{try{return speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}catch(e){return null}};
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-const oku=(t,hiz=.95)=>new Promise(r=>{const v=trSes();if(!v){r(false);return}let b=0;const son=()=>{if(!b){b=1;r(true)}};try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=hiz;u.onend=u.onerror=son;speechSynthesis.speak(u);setTimeout(son,1500+t.length*130)}catch(e){son()}});
-const sus=()=>{try{speechSynthesis.cancel()}catch(e){}};
+let ac=null,tampon=null,calan=[],sira=0,kayitYok=false,set=null,indir=null;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const acAl=()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
+/* set: o oyunda kullanılacak kayıt dosyası */
+const sesAc=k=>{if(set===SES[k])return;const b=set=SES[k];tampon=null;kayitYok=false;indir=fetch(b.u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{if(set===b)kayitYok=true;return null})};
+const hazirla=async()=>{if(tampon||kayitYok)return tampon;const k=set,b=await indir;if(!b||tampon||k!==set)return tampon;try{const t=await acAl().decodeAudioData(b.slice(0));if(k===set)tampon=t}catch(e){if(k===set)kayitYok=true}return tampon};
+addEventListener('pointerdown',()=>{try{acAl();hazirla()}catch(e){kayitYok=true}});addEventListener('keydown',()=>{try{acAl();hazirla()}catch(e){kayitYok=true}});
+const sesVar=()=>!kayitYok||!!trSes();
+const sus=()=>{sira++;calan.forEach(s=>{try{s.stop()}catch(e){}});calan=[];try{speechSynthesis.cancel()}catch(e){}};
+const cihaz=t=>new Promise(r=>{const v=trSes();if(!v){r(false);return}let b=0;const son=()=>{if(!b){b=1;r(true)}};try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=.92;u.onend=u.onerror=son;speechSynthesis.speak(u);setTimeout(son,1500+t.length*130)}catch(e){son()}});
+/* p: çalınacak kayıtların adları, t: yedek olarak okunacak yazı */
+async function oku(p,t){const id=sira;await Promise.race([hazirla(),new Promise(r=>setTimeout(r,6000))]);if(id!==sira)return true;
+  if(!tampon||p.some(k=>!set.m[k]))return cihaz(t);
+  const c=acAl();let z=c.currentTime+.05;for(const k of p){const[b,d]=set.m[k],s=c.createBufferSource();s.buffer=tampon;s.connect(c.destination);s.start(z,b,d);calan.push(s);z+=d+(/(koy|boya|boyama|git|dön)$/.test(k)?.3:.05)}
+  await new Promise(r=>setTimeout(r,Math.max(0,(z-c.currentTime)*1000-250)));return true}
+sesAc(Object.keys(SES)[0]);
 const DZ={kolay:['Kolay','1–2 adım',1,2],orta:['Orta','2–3 adım',2,3],zor:['Zor','3–4 adım',3,4]};
-let kosu=0,yol='ikisi';const Bh=t=>t.charAt(0).toLocaleUpperCase('tr')+t.slice(1);
+let S=null,kosu=0,yol='ikisi';const Bh=t=>t.charAt(0).toLocaleUpperCase('tr')+t.slice(1);
 const yolSec=()=>`<fieldset><legend>Yönerge nasıl gelsin?</legend>${seg('yol',[['ikisi','Duy ve oku'],['duy','Yalnızca duy'],['gor','Yalnızca oku']],yol)}</fieldset>`;
 const duzey=ek=>`<div class="row duz">${Object.entries(DZ).map(([k,d])=>`<button class="big" data-z="${k}">${d[0]}<span>${d[1]}${ek&&ek[k]?', '+ek[k]:''}</span></button>`).join('')}</div>`;
 /* yönergeyi verir; sesli okuma bitmeden başlanamaz */
-async function ver(t,sol,sag,basla){const id=++kosu;sus();const duy=yol!=='gor'&&!!trSes(),gor=yol!=='duy'||!trSes();
+async function ver(t,sol,sag,basla){const id=++kosu;sus();const duy=yol!=='gor'&&!!sesVar(),gor=yol!=='duy'||!sesVar();
   show(`<div class="ust"><span>${sol}</span><span>${sag}</span></div><div class="box"><p class="yon">${gor?t:'Dinle…'}</p>${yol==='duy'&&!duy?'<p class="not c">Bu cihazda Türkçe ses bulunamadı, yönerge yazıyla gösteriliyor.</p>':''}<div class="row"><button class="big" id="gz" ${duy?'disabled':''}>Aklımda, başlayayım</button></div></div>`);
   $('gz').onclick=()=>{kosu++;sus();basla()};
-  if(duy){await oku(t,.9);if(id===kosu){$('gz').disabled=false;$('gz').focus({preventScroll:true})}}}
+  if(duy){const v=await oku(S.o,t);if(id===kosu){if(!v)app.querySelector('.yon').textContent=t;$('gz').disabled=false;$('gz').focus({preventScroll:true})}}}
 /* iki doğru üst üste: bir adım daha; olmadıysa bir adım az */
 const ayar=(S,ok)=>{const[,,mn,mx]=DZ[S.z];S.n++;if(ok){S.d++;if(++S.s>1&&S.u<mx){S.u++;S.s=0}}else{S.s=0;if(S.u>mn)S.u--}};
 /* ad, -ı, -ın, çizim */
 const SK=[['kare','kareyi','karenin','<rect x="14" y="14" width="72" height="72" rx="6"/>'],['daire','daireyi','dairenin','<circle cx="50" cy="50" r="38"/>'],['üçgen','üçgeni','üçgenin','<path d="M50 12L90 84H10z"/>'],['yıldız','yıldızı','yıldızın','<path d="M50 8l12 29 31 2-24 20 8 31-27-17-27 17 8-31L7 39l31-2z"/>']];
 const RN=[['kırmızı','#e8443a'],['mavi','#2f7df0'],['sarı','#ffc91f'],['mor','#8d4fd6']];
 const YN=['sol üst köşeye','üst kenarın ortasına','sağ üst köşeye','sol kenarın ortasına','tam ortaya','sağ kenarın ortasına','sol alt köşeye','alt kenarın ortasına','sağ alt köşeye'];
-const TOP=8;let S=null;
+const TOP=8;
 const res=([s,r])=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${RN[r][1]}" stroke="#26340a" stroke-width="4" stroke-linejoin="round">${SK[s][3]}</g></svg>`,ad=([s,r],h=0)=>RN[r][0]+' '+SK[s][h];
 function basla(){kosu++;sus();
   show(`<h1>Köşeye Kare, Ortaya Yıldız</h1><p class="lead">Yönergeyi sonuna kadar dinle. Sonra şekilleri kutuda doğru yerlere koy.</p><form class="box set" id="f">${yolSec()}</form>${duzey({orta:'altına, sağına',zor:'arasına'})}
   <div class="box not"><p><b>Yetişkine not:</b> Sağ ve sol karışıyorsa önce Kolay düzeyde kutunun köşelerini birlikte gösterin. Çocuk yönerge bitmeden başlamasın. Hangi şekli önce koyduğu önemli değildir.</p></div>`);
   $('f').onchange=()=>yol=$('f').yol.value;
   app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{S={z:b.dataset.z,n:0,u:DZ[b.dataset.z][2],s:0,d:0};hazir()})}
-function hazir(){const hep=kar(SK.flatMap((_,s)=>RN.map((_,r)=>[s,r]))),h=hep.slice(0,S.u),bos=()=>[0,1,2,3,4,5,6,7,8].filter(y=>!A.some(a=>a[1]===y)),A=[],c=[];
-  for(const k of h){let y=null,t='';
+function hazir(){const hep=kar(SK.flatMap((_,s)=>RN.map((_,r)=>[s,r]))),h=hep.slice(0,S.u),bos=()=>[0,1,2,3,4,5,6,7,8].filter(y=>!A.some(a=>a[1]===y)),A=[],c=[],o=[];
+  for(const k of h){let y=null,t='';const kk=ad(k,1)+' koy';
     if(A.length&&S.z!=='kolay'){
-      if(S.z==='zor')for(const p of A)for(const q of A)if(y===null&&p!==q&&[2,6,8].includes(q[1]-p[1])&&!((q[1]-p[1]===2)&&(p[1]%3))&&!(q[1]-p[1]===6&&0)){const m=(p[1]+q[1])/2;if(bos().includes(m)&&!(q[1]-p[1]===2&&(p[1]/3|0)!==(q[1]/3|0))){y=m;t=`${ad(p[0])} ile ${ad(q[0],2)} arasına ${ad(k,1)} koy.`}}
-      if(y===null&&Math.random()<.75){const p=sec(A),v=kar([[-3,'üstüne',p[1]>2],[3,'altına',p[1]<6],[1,'sağına',p[1]%3<2],[-1,'soluna',p[1]%3>0]]).find(v=>v[2]&&bos().includes(p[1]+v[0]));if(v){y=p[1]+v[0];t=`${ad(p[0],2)} hemen ${v[1]} ${ad(k,1)} koy.`}}}
-    if(y===null){let b=bos();if(S.z==='zor'&&A.length===1){const z=8-A[0][1],kz=b.filter(x=>x===z);if(kz.length&&z!==4)b=kz}y=sec(b);t=`${YN[y]} ${ad(k,1)} koy.`}
-    A.push([k,y]);c.push(Bh(t))}
-  S.a=A;S.t=c.join(' ');const ben=hep.slice(S.u).sort((x,y)=>h.some(k=>k[0]===y[0]||k[1]===y[1])-h.some(k=>k[0]===x[0]||k[1]===x[1]));S.p=kar([...h,...ben.slice(0,8-S.u)]);S.tek=0;ver(S.t,DZ[S.z][0],`${S.n+1} / ${TOP}`,oyna)}
+      if(S.z==='zor')for(const p of A)for(const q of A)if(y===null&&p!==q&&[2,6,8].includes(q[1]-p[1])&&!((q[1]-p[1]===2)&&(p[1]%3))&&!(q[1]-p[1]===6&&0)){const m=(p[1]+q[1])/2;if(bos().includes(m)&&!(q[1]-p[1]===2&&(p[1]/3|0)!==(q[1]/3|0))){y=m;t=[ad(p[0])+' ile',ad(q[0],2)+' arasına',kk]}}
+      if(y===null&&Math.random()<.75){const p=sec(A),v=kar([[-3,'üstüne',p[1]>2],[3,'altına',p[1]<6],[1,'sağına',p[1]%3<2],[-1,'soluna',p[1]%3>0]]).find(v=>v[2]&&bos().includes(p[1]+v[0]));if(v){y=p[1]+v[0];t=[`${ad(p[0],2)} hemen ${v[1]}`,kk]}}}
+    if(y===null){let b=bos();if(S.z==='zor'&&A.length===1){const z=8-A[0][1],kz=b.filter(x=>x===z);if(kz.length&&z!==4)b=kz}y=sec(b);t=[YN[y],kk]}
+    A.push([k,y]);o.push(...t);c.push(Bh(t.join(' '))+'.')}
+  S.a=A;S.o=o;S.t=c.join(' ');const ben=hep.slice(S.u).sort((x,y)=>h.some(k=>k[0]===y[0]||k[1]===y[1])-h.some(k=>k[0]===x[0]||k[1]===x[1]));S.p=kar([...h,...ben.slice(0,8-S.u)]);S.tek=0;ver(S.t,DZ[S.z][0],`${S.n+1} / ${TOP}`,oyna)}
 function oyna(){S.k=[];S.el=null;
   show(`<div class="ust"><span>Önce şekle, sonra yerine dokun</span><span>${S.n+1} / ${TOP}</span></div><div class="kutu" id="kt">${YN.map((_,i)=>`<button data-y="${i}"></button>`).join('')}</div><div class="sek">${S.p.map((k,i)=>`<button data-e="${i}">${res(k)}${ad(k)}</button>`).join('')}</div>
   <div class="row"><button class="l" id="ga">Son koyduğumu geri al</button>${S.tek?'':'<button class="l" id="tk">Yönergeyi bir kez daha ver</button>'}<button class="big" id="bt">Kutu hazır!</button></div>`);
