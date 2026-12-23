@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinle ve Boya · Hadi</title>
+<meta name="claude:search" content="Çalışma belleği ve yönerge izleme oyunu: çocuk bir ile dört adımlı boyama yönergesini dinler, yönerge kaybolunca resmin doğru yerlerini doğru renge boyar. Çiftlik, deniz ve uzay resimleri vardır; resim turlar ilerledikçe tamamlanır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#cdbcf5;--ink:#2a1a52;--btn:#5b2fb0;--line:#d8cdf0;--soft:#f1ebfd}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.d{font-family:"Baloo 2",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:12px 16px 28px}
+nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--ink);text-decoration:none;padding:4px 0}nav.topbar a:first-child{font-size:22px}nav.topbar a:hover{text-decoration:underline}
+h1{margin:0;font-size:clamp(36px,6vw,58px);line-height:1}h2{margin:0;font-size:clamp(25px,3.6vw,36px);line-height:1.15;text-wrap:balance}h3{margin:0 0 4px;font-size:22px;line-height:1.2}
+p{margin:0}.lead{font-size:19px;font-weight:700;max-width:62ch;margin-top:8px}
+button{font-weight:800;font-size:19px;line-height:1.2;border:0;border-radius:14px;padding:12px 20px;min-height:50px;cursor:pointer;color:#fff;background:var(--btn);touch-action:manipulation}
+button:hover{filter:brightness(1.12)}button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default;filter:none;transform:none}
+button.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}button.big{font-size:23px;padding:15px 32px}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.box{background:#fff;border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:18px}.c{text-align:center}.c .lead{margin-inline:auto}
+.set{display:grid;gap:20px}fieldset{border:0;margin:0;padding:0}legend{font-weight:800;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:10px 15px;border-radius:12px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}.seg input:checked+span{background:var(--btn);color:#fff;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.ust{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:800;margin-top:4px}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.say div{background:var(--soft);border-radius:16px;padding:12px;text-align:center;font-weight:700;line-height:1.3}.say b{display:block;font:800 42px/1.1 "Baloo 2",sans-serif}
+.not{font-size:16px;font-weight:700}.not b{font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.yon{font:800 clamp(24px,3.4vw,34px)/1.35 "Baloo 2",sans-serif;min-height:150px;display:grid;place-items:center;text-align:center;text-wrap:balance}
+.lis{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.lis li{border-radius:14px;padding:10px 16px;font-weight:700;background:#ffe9bf}.lis li.i{background:#d9f3e4}
+.duz button span{display:block;font:700 16px Nunito,sans-serif}.duz{justify-content:flex-start}
+.ust span:last-child{white-space:nowrap}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.res label{position:relative;cursor:pointer}.res input{position:absolute;opacity:0;inset:0}.res span{display:block;background:#fff;border-radius:16px;padding:8px;text-align:center;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}.res input:checked+span{box-shadow:inset 0 0 0 5px var(--btn)}.res svg{width:100%;display:block;border-radius:10px}
+.tuval{background:#fff;border-radius:22px;padding:8px;margin-top:10px}.tuval svg{display:block;width:100%;border-radius:16px;max-height:62vh}
+svg .b{fill:#fff;stroke:#2a1a52;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}svg .b.canli{cursor:pointer}svg .b.canli:hover{stroke:#5b2fb0;stroke-width:9}svg .b:focus{outline:none}svg .b:focus-visible{stroke:#5b2fb0;stroke-width:9}
+svg .c{fill:none;stroke:#2a1a52;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}svg .n{fill:#2a1a52;stroke:none;pointer-events:none}
+.renk{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:12px}@media(max-width:760px){.renk{grid-template-columns:repeat(4,1fr)}}
+.renk button{background:#fff;color:var(--ink);font-size:15px;padding:8px 2px;box-shadow:inset 0 0 0 2px var(--line);min-height:72px}.renk i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 4px}.renk button.on{box-shadow:inset 0 0 0 5px var(--btn);background:#fff3a8}
+@media(max-width:760px){.renk button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+<div id="app"></div>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),show=h=>{app.innerHTML=h;scrollTo(0,0)};
+const depo={al(k){try{return JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){return null}},koy(k,v){try{localStorage.setItem('hadi-'+k,JSON.stringify(v))}catch(e){}}};
+const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},sec=a=>a[Math.random()*a.length|0];
+const seg=(n,o,v)=>`<div class="seg">${o.map(([k,t])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const sn=ms=>(ms/1000).toFixed(1).replace('.',',')+' sn';
+/* Türkçe sesli okuma: cihazda Türkçe ses yoksa ekranda gösterilir */
+const trSes=()=>{try{return speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}catch(e){return null}};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+const oku=(t,hiz=.95)=>new Promise(r=>{const v=trSes();if(!v){r(false);return}let b=0;const son=()=>{if(!b){b=1;r(true)}};try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=hiz;u.onend=u.onerror=son;speechSynthesis.speak(u);setTimeout(son,1500+t.length*130)}catch(e){son()}});
+const sus=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const DZ={kolay:['Kolay','1–2 adım',1,2],orta:['Orta','2–3 adım',2,3],zor:['Zor','3–4 adım',3,4]};
+let kosu=0,yol='ikisi';const Bh=t=>t.charAt(0).toLocaleUpperCase('tr')+t.slice(1);
+const yolSec=()=>`<fieldset><legend>Yönerge nasıl gelsin?</legend>${seg('yol',[['ikisi','Duy ve oku'],['duy','Yalnızca duy'],['gor','Yalnızca oku']],yol)}</fieldset>`;
+const duzey=ek=>`<div class="row duz">${Object.entries(DZ).map(([k,d])=>`<button class="big" data-z="${k}">${d[0]}<span>${d[1]}${ek&&ek[k]?', '+ek[k]:''}</span></button>`).join('')}</div>`;
+/* yönergeyi verir; sesli okuma bitmeden başlanamaz */
+async function ver(t,sol,sag,basla){const id=++kosu;sus();const duy=yol!=='gor'&&!!trSes(),gor=yol!=='duy'||!trSes();
+  show(`<div class="ust"><span>${sol}</span><span>${sag}</span></div><div class="box"><p class="yon">${gor?t:'Dinle…'}</p>${yol==='duy'&&!duy?'<p class="not c">Bu cihazda Türkçe ses bulunamadı, yönerge yazıyla gösteriliyor.</p>':''}<div class="row"><button class="big" id="gz" ${duy?'disabled':''}>Aklımda, başlayayım</button></div></div>`);
+  $('gz').onclick=()=>{kosu++;sus();basla()};
+  if(duy){await oku(t,.9);if(id===kosu){$('gz').disabled=false;$('gz').focus({preventScroll:true})}}}
+/* iki doğru üst üste: bir adım daha; olmadıysa bir adım az */
+const ayar=(S,ok)=>{const[,,mn,mx]=DZ[S.z];S.n++;if(ok){S.d++;if(++S.s>1&&S.u<mx){S.u++;S.s=0}}else{S.s=0;if(S.u>mn)S.u--}};
+/* renk, kod, -a hâli */
+const RK=[['kırmızı','#ef4a3f','kırmızıya'],['mavi','#3f8dff','maviye'],['yeşil','#35b765','yeşile'],['sarı','#ffd02e','sarıya'],['turuncu','#ff9130','turuncuya'],['mor','#9a5be0','mora'],['pembe','#ff8fc0','pembeye'],['kahverengi','#9a6236','kahverengiye']];
+/* [ad, -ı hâli, çizim, üstüne gelen ayrıntı] arkadan öne doğru */
+const RS={ciftlik:['Çiftlik','#eaf6ff',[
+ ['çimen','çimeni','<path d="M0 360Q220 310 450 350T900 340V560H0z"/>',''],
+ ['güneş','güneşi','<circle cx="90" cy="90" r="58"/>','<path class="c" d="M160 90h26M146 146l18 18M90 162v26"/>'],
+ ['bulut','bulutu','<path d="M330 130a42 42 0 0 1 10-83 62 62 0 0 1 116-8 48 48 0 0 1 44 91z"/>',''],
+ ['göl','gölü','<ellipse cx="690" cy="490" rx="170" ry="52"/>','<path class="c" d="M610 488q20-14 40 0t40 0M700 506q18-12 36 0t36 0"/>'],
+ ['ağaç','ağacı','<circle cx="800" cy="190" r="92"/>','<path class="c" d="M800 282v96M800 320l36-30" style="stroke-width:16"/>'],
+ ['ev','evi','<path d="M220 220h230v170H220z"/>','<rect class="c" x="365" y="250" width="60" height="50"/><path class="c" d="M395 250v50"/>'],
+ ['çatı','çatıyı','<path d="M190 222L335 128l145 94z"/>',''],
+ ['kapı','kapıyı','<path d="M248 280h78v110h-78z"/>','<circle class="n" cx="310" cy="338" r="6"/>'],
+ ['traktör','traktörü','<path d="M520 300h50v-64h84v64h52v62H520z"/>','<path class="c" d="M582 250h60v44h-60z"/><g style="fill:#fff"><circle cx="552" cy="370" r="36" stroke="#2a1a52" stroke-width="5"/><circle cx="674" cy="378" r="27" stroke="#2a1a52" stroke-width="5"/></g>'],
+ ['inek','ineği','<path d="M60 500v-90q0-32 32-32h112l18-30h52v58l-40 14v80h-32v-46H94v46z"/>','<circle class="n" cx="250" cy="372" r="6"/><path class="c" d="M226 348l-12-18M262 348l10-18M60 420q-24 20-14 50"/>'],
+ ['civciv','civcivi','<path d="M320 470a48 44 0 1 0 92-20l24-10-24-14a44 40 0 0 0-70 6q-22 8-22 38z"/>','<circle class="n" cx="392" cy="430" r="6"/><path class="c" d="M352 512v20M376 512v20"/>']]],
+deniz:['Deniz','#dff3fb',[
+ ['kum','kumu','<path d="M0 480Q200 440 420 476T900 456V560H0z"/>',''],
+ ['yelken','yelkeni','<path d="M640 20v104H540z"/>','<path class="c" d="M640 20v124"/>'],
+ ['gemi','gemiyi','<path d="M520 144h240l-40 60H560z"/>',''],
+ ['büyük balık','büyük balığı','<path d="M60 250q100-90 220-10l60-50v120l-60-50q-120 80-220-10z"/>','<circle class="n" cx="120" cy="240" r="8"/><path class="c" d="M172 214q22 36 0 72"/>'],
+ ['küçük balık','küçük balığı','<path d="M430 296q46-44 100-6l32-26v66l-32-26q-54 38-100-8z"/>','<circle class="n" cx="458" cy="292" r="6"/>'],
+ ['ahtapot','ahtapotu','<path d="M640 330a78 78 0 0 1 156 0v40q34 20 22 62-26 8-34-26 0 50-32 54-22-20-10-52-6 50-34 50t-24-50q8 38-18 52-32-8-26-56-14 34-38 22-6-42 38-56z"/>','<circle class="n" cx="694" cy="326" r="9"/><circle class="n" cx="744" cy="326" r="9"/><path class="c" d="M702 354q18 14 34 0"/>'],
+ ['deniz yıldızı','deniz yıldızını','<path d="M470 400l18 44 48 4-38 30 12 48-40-26-40 26 12-48-38-30 48-4z"/>',''],
+ ['yengeç','yengeci','<path d="M110 480a80 52 0 0 1 160 0q-80 50-160 0zM112 446a28 28 0 1 1 4-44l-14 18zM268 446a28 28 0 1 0-4-44l14 18z"/>','<circle class="n" cx="170" cy="464" r="7"/><circle class="n" cx="210" cy="464" r="7"/>'],
+ ['yosun','yosunu','<path d="M330 520q-34-60 0-100-28-50 6-96 34 46 6 96 36 44 10 100z"/>',''],
+ ['denizanası','denizanasını','<path d="M340 160a62 62 0 0 1 124 0z"/>','<path class="c" d="M362 166q-12 20 0 38t0 34M402 166q-12 20 0 38t0 34M442 166q-12 20 0 38t0 34"/>'],
+ ['bulut','bulutu','<path d="M70 122a38 38 0 0 1 8-74 56 56 0 0 1 104-8 44 44 0 0 1 40 82z"/>','']]],
+uzay:['Uzay','#e6e2fa',[
+ ['Ay','Ay’ı','<path d="M0 450Q220 360 450 430T900 400V560H0z"/>','<ellipse class="c" cx="90" cy="500" rx="34" ry="12"/><ellipse class="c" cx="560" cy="520" rx="44" ry="14"/>'],
+ ['halka','halkayı','<path fill-rule="evenodd" d="M40 128a140 34 -14 1 0 272-68 140 34 -14 1 0-272 68zM78 122a102 18 -14 1 1 196-49 102 18 -14 1 1-196 49z"/>',''],
+ ['büyük gezegen','büyük gezegeni','<circle cx="176" cy="96" r="66"/>',''],
+ ['küçük gezegen','küçük gezegeni','<circle cx="330" cy="236" r="46"/>','<path class="c" d="M306 220q20 12 44-2M300 248q24 14 56-2"/>'],
+ ['roketin alevi','roketin alevini','<path d="M424 300h72l-10 50-26 46-26-46z"/>',''],
+ ['roketin kanatları','roketin kanatlarını','<path d="M410 210l-54 90h60zM510 210l54 90h-60z"/>',''],
+ ['roket','roketi','<path d="M460 30q70 90 44 270h-88Q390 120 460 30z"/>',''],
+ ['pencere','roketin penceresini','<circle cx="460" cy="158" r="33"/>',''],
+ ['uçan daire','uçan daireyi','<path d="M600 108q20-68 80-68t80 68q60 10 60 34 0 34-140 34T540 142q0-24 60-34z"/>','<path class="c" d="M600 108q80 20 160 0"/>'],
+ ['uzaylı','uzaylıyı','<path d="M690 480v-60q-40-20-40-70 0-60 64-60t64 60q0 50-40 70v60z"/>','<ellipse class="n" cx="692" cy="344" rx="11" ry="17"/><ellipse class="n" cx="736" cy="344" rx="11" ry="17"/><path class="c" d="M702 384q12 8 24 0M686 294l-16-28M742 294l16-28"/>'],
+ ['bayrak','bayrağı','<path d="M236 330h110l-26 34 26 34H236z"/>','<path class="c" d="M236 330v160"/>']]]};
+let O={r:'ciftlik'},S=null;
+const ciz=(k,dol,canli)=>{const r=RS[k];return `<svg viewBox="0 0 900 560" ${canli?'role="group" aria-label="Boyanacak resim"':'aria-hidden="true"'}><rect width="900" height="560" fill="${r[1]}"/>${r[2].map(([ad,,p,e],i)=>`<g class="b ${canli?'canli':''}" data-b="${i}" ${canli?`tabindex="0" role="button" aria-label="${ad}"`:''} style="${dol[i]===undefined?'':'fill:'+RK[dol[i]][1]}">${p}</g>${e}`).join('')}</svg>`};
+function basla(){kosu++;sus();
+  const on={ciftlik:[2,3,7,1,5,3,0,1,0,5,3],deniz:[3,4,0,1,5,0,3,4,2,6,6],uzay:[6,4,1,2,4,5,0,3,1,2,7]};
+  show(`<h1>Dinle ve Boya</h1><p class="lead">Yönergeyi sonuna kadar dinle, aklında tut, sonra resmi söylendiği gibi boya. İnek mor olabilir, şaşırma!</p>
+  <form class="box set" id="f"><fieldset><legend>Hangi resmi boyayalım?</legend><div class="res">${Object.keys(RS).map(k=>`<label><input type="radio" name="r" value="${k}" ${k===O.r?'checked':''}><span>${ciz(k,on[k])}${RS[k][0]}</span></label>`).join('')}</div></fieldset>${yolSec()}</form>
+  ${duzey({zor:'“boyama” tuzaklı'})}
+  <div class="box not"><p><b>Yetişkine not:</b> Çocuk yönerge bitmeden başlamasın. Renkler bilerek şaşırtıcıdır, böylece tahminle değil hatırlayarak boyar. Boyanma sırası önemli değildir. Karışan yerleri oyun düzeltir, resim her durumda tamamlanır.</p></div>`);
+  $('f').onchange=()=>{O.r=$('f').r.value;yol=$('f').yol.value};
+  app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{S={z:b.dataset.z,r:O.r,n:0,u:DZ[b.dataset.z][2],s:0,d:0,dol:{},kal:kar(RS[O.r][2].map((_,i)=>i))};hazir()})}
+function hazir(){const L=RS[S.r][2],rk=kar(RK.map((_,i)=>i));S.a=S.kal.slice(0,S.u).map((b,i)=>[b,rk[i]]);const kl=S.kal.slice(S.a.length);S.tz=S.z==='zor'&&kl.length&&Math.random()<.6?kl[0]:null;
+  const p=([b,r])=>`${L[b][1]} ${RK[r][2]}`,a=S.a,c=[];
+  if(a.length===1)c.push(Bh(p(a[0]))+' boya.');else for(let i=0;i<a.length;i+=2)c.push(Bh(a[i+1]?`${p(a[i])}, ${p(a[i+1])} boya.`:p(a[i])+' boya.'));
+  if(S.tz!==null)c.splice(Math.random()*(c.length+1)|0,0,Bh(L[S.tz][1])+' boyama.');
+  S.t=c.join(' ');S.tek=0;ver(S.t,RS[S.r][0],`${S.n+1}. tur`,oyna)}
+function oyna(){S.y={};S.iz=[];S.rn=null;
+  show(`<div class="ust"><span>Önce renge, sonra resme dokun</span><span>${S.n+1}. tur</span></div><div class="tuval">${ciz(S.r,S.dol,1)}</div><div class="renk">${RK.map(([ad,k],i)=>`<button data-r="${i}" aria-pressed="false"><i style="background:${k}"></i>${ad}</button>`).join('')}</div>
+  <div class="row"><button class="l" id="ga">Son boyadığımı geri al</button>${S.tek?'':'<button class="l" id="tk">Yönergeyi bir kez daha ver</button>'}<button class="big" id="bt">Boyadım!</button></div>`);
+  const c=()=>{const d={...S.dol,...S.y};app.querySelectorAll('.b').forEach(g=>g.style.fill=d[g.dataset.b]===undefined?'':RK[d[g.dataset.b]][1]);app.querySelectorAll('[data-r]').forEach(b=>{b.classList.toggle('on',+b.dataset.r===S.rn);b.setAttribute('aria-pressed',+b.dataset.r===S.rn)});$('ga').disabled=$('bt').disabled=!S.iz.length};c();
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rn=+b.dataset.r;c()});
+  app.querySelectorAll('.b').forEach(g=>{const f=()=>{const i=+g.dataset.b;if(S.rn===null||S.dol[i]!==undefined)return;S.iz.push([i,S.y[i]]);S.y[i]=S.rn;c()};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+  $('ga').onclick=()=>{const[i,o]=S.iz.pop();if(o===undefined)delete S.y[i];else S.y[i]=o;c()};if($('tk'))$('tk').onclick=()=>{S.tek=1;ver(S.t,RS[S.r][0],`${S.n+1}. tur`,oyna)};$('bt').onclick=bak}
+function bak(){const L=RS[S.r][2],dg=S.a.map(([b,r])=>S.y[b]===r),fz=Object.keys(S.y).map(Number).filter(b=>!S.a.some(a=>a[0]===b)),ok=dg.every(Boolean)&&!fz.length;
+  S.a.forEach(([b,r])=>S.dol[b]=r);S.kal=S.kal.slice(S.a.length);if(S.tz!==null&&S.kal.length>1)S.kal.push(S.kal.shift());ayar(S,ok);
+  show(`<div class="box"><h2>${ok?sec(['Tam söylendiği gibi!','Hepsini aklında tuttun!']):'Birlikte bakalım'}</h2><p class="lead">Yönerge: ${S.t}</p><ol class="lis">${S.a.map(([b,r],i)=>`<li class="${dg[i]?'i':''}">${Bh(L[b][0])}: ${RK[r][0]}${dg[i]?'':S.y[b]===undefined?', boyanmamış':', sen '+RK[S.y[b]][0]+' yaptın'}</li>`).join('')}${fz.map(b=>`<li>${Bh(L[b][0])}: ${b===S.tz?'“boyama” demişti':'yönergede yoktu'}</li>`).join('')}</ol>${ok?'':'<p class="lead">Karışan yerleri resimde düzelttik.</p>'}<div class="row"><button class="big" id="sr">${S.kal.length?'Sıradaki yönerge':'Resmi gör'}</button></div></div>`);
+  $('sr').onclick=()=>S.kal.length?hazir():bitir();$('sr').focus({preventScroll:true})}
+function bitir(){show(`<h2>Resmin tamamlandı!</h2><div class="tuval">${ciz(S.r,S.dol)}</div><div class="box c"><div class="say" style="margin-top:0"><div><b>${S.d}/${S.n}</b>yönerge tam söylendiği gibi</div></div><p class="lead" style="margin-top:18px">Renkleri aklında nasıl tuttun? İçinden mi tekrar ettin, gözünün önüne mi getirdin?</p><div class="row"><button id="yn">Aynı resmi yeni renklerle boya</button><button class="l" id="bs">Başka resim seç</button></div></div>
+  <div class="box"><h3>Bu hafta dene</h3><p>Biri sana giyeceğin üç şeyi rengiyle söylesin: “Mavi çorap, gri kazak, siyah pantolon.” Dolaba gidip hepsini bir seferde getir.</p></div>`);
+  $('yn').onclick=()=>{S={z:S.z,r:S.r,n:0,u:DZ[S.z][2],s:0,d:0,dol:{},kal:kar(RS[S.r][2].map((_,i)=>i))};hazir()};$('bs').onclick=basla}
+basla();
+}
+</script>
+</body>
+</html>
