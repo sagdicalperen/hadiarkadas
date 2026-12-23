@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hızlı Söyle · Hadi</title>
+<meta name="claude:search" content="Hızlı isimlendirme çalışması: yan yana dizilen resim, renk, sayı, harf, duygu ve yönler soldan sağa yüksek sesle söylenir. Süre ve atlanan öğeler isteğe bağlı tutulur, çocuk yalnızca kendi önceki süresiyle karşılaştırılır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffd76a;--ink:#2b2350;--btn:#4a34a8;--line:#cfc6ee;--soft:#efeafe}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.d{font-family:"Baloo 2",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:12px 16px 28px}
+nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--ink);text-decoration:none;padding:4px 0}nav.topbar a:first-child{font-size:22px}nav.topbar a:hover{text-decoration:underline}
+h1{margin:0;font-size:clamp(36px,6vw,58px);line-height:1}h2{margin:0;font-size:clamp(25px,3.6vw,36px);line-height:1.15;text-wrap:balance}h3{margin:0 0 4px;font-size:22px;line-height:1.2}
+p{margin:0}.lead{font-size:19px;font-weight:700;max-width:62ch;margin-top:8px}
+button{font-weight:800;font-size:19px;line-height:1.2;border:0;border-radius:14px;padding:12px 20px;min-height:50px;cursor:pointer;color:#fff;background:var(--btn);touch-action:manipulation}
+button:hover{filter:brightness(1.12)}button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default;filter:none;transform:none}
+button.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}button.big{font-size:23px;padding:15px 32px}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.box{background:#fff;border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:18px}.c{text-align:center}.c .lead{margin-inline:auto}
+.set{display:grid;gap:20px}fieldset{border:0;margin:0;padding:0}legend{font-weight:800;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:10px 15px;border-radius:12px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}.seg input:checked+span{background:var(--btn);color:#fff;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.ust{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:800;margin-top:4px}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.say div{background:var(--soft);border-radius:16px;padding:12px;text-align:center;font-weight:700;line-height:1.3}.say b{display:block;font:800 42px/1.1 "Baloo 2",sans-serif}
+.not{font-size:16px;font-weight:700}.not b{font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tur{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}.tur button{background:#fff;color:var(--ink);text-align:left;padding:14px 18px;border-radius:18px;min-height:104px;box-shadow:inset 0 0 0 2px var(--line)}
+.tur button b{display:block;font-size:21px}.tur button span{font-size:30px;line-height:1.35;display:flex;gap:10px;align-items:center;min-height:42px}.tur small{font:700 15px Nunito,sans-serif}
+.anah{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:18px}.anah div{background:var(--soft);border-radius:20px;padding:14px 22px;text-align:center;font:800 26px/1.2 "Baloo 2",sans-serif}.anah .o{font-size:64px}
+.tah{display:grid;grid-template-columns:repeat(10,1fr);row-gap:14px;margin-top:14px;background:#fff;border-radius:22px;padding:20px 14px}.tah.koyu{background:#1d1838}
+@media(max-width:700px){.tah{grid-template-columns:repeat(5,1fr)}}
+.o{font:800 clamp(34px,5.4vw,58px)/1.25 "Baloo 2","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;display:grid;place-items:center;min-height:1.3em}
+.o i{display:block;width:.86em;height:.86em;border-radius:50%}.o svg{width:.95em;height:.95em}.o em{font:800 .36em "Baloo 2",sans-serif}
+button.o{background:none;color:inherit;padding:0;border-radius:14px;min-height:72px}button.o.x{background:#ffd6cf;box-shadow:inset 0 0 0 4px #c4371d}
+.koyu button.o.x{background:#5a2436}.tah .o{border-bottom:3px solid var(--soft)}.koyu .o{border-color:#3a3264}
+.sayac{font:800 130px/1 "Baloo 2",sans-serif}
+.nk{display:block;width:28px;height:28px;border-radius:50%}
+.tur u{text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+<div id="app"></div>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),show=h=>{app.innerHTML=h;scrollTo(0,0)};
+const depo={al(k){try{return JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){return null}},koy(k,v){try{localStorage.setItem('hadi-'+k,JSON.stringify(v))}catch(e){}}};
+const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},sec=a=>a[Math.random()*a.length|0];
+const seg=(n,o,v)=>`<div class="seg">${o.map(([k,t])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const sn=ms=>(ms/1000).toFixed(1).replace('.',',')+' sn';
+const R={kırmızı:'#ff5a4f',mavi:'#3f8dff',yeşil:'#2fbf62',sarı:'#ffd02e'};
+const ok=a=>`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5L54 31H40V55H20V31H6z" fill="#4a34a8" transform="rotate(${a} 30 30)"/></svg>`;
+const E=(...a)=>a.map(([w,e])=>({w,h:e}));
+const YON=[['yukarı',0],['sağ',90],['aşağı',180],['sol',270]],TERS={yukarı:'aşağı',aşağı:'yukarı',sağ:'sol',sol:'sağ'};
+const T=[
+ {k:'tuz',ad:'Tuz, buz, muz',n:'benzeyen kelimeler',o:E(['tuz','🧂'],['buz','🧊'],['muz','🍌'])},
+ {k:'pil',ad:'Pil, dil, zil',n:'benzeyen kelimeler',o:E(['pil','🔋'],['dil','👅'],['zil','🔔'])},
+ {k:'at',ad:'At, et, ot',n:'benzeyen kelimeler, zor',o:E(['at','🐴'],['et','🥩'],['ot','🌿'])},
+ {k:'bal',ad:'Bal, balık, balon',n:'aynı başlayan kelimeler',o:E(['bal','🍯'],['balık','🐟'],['balon','🎈'])},
+ {k:'ev',ad:'Ev, kedi, araba',n:'kolay, ısınma',o:E(['ev','🏠'],['kedi','🐱'],['araba','🚗'])},
+ {k:'renk',ad:'Renkler',n:'dört renk',o:Object.entries(R).map(([w,c])=>({w,h:`<i style="background:${c}"></i>`}))},
+ {k:'sayi',ad:'Sayılar',n:'beş rakam',o:['2','4','6','7','9'].map((s,i)=>({w:['iki','dört','altı','yedi','dokuz'][i],h:s}))},
+ {k:'harf',ad:'Karışan harfler',n:'b, d, p',o:[['b','be'],['d','de'],['p','pe']].map(([h,w])=>({w,h}))},
+ {k:'duygu',ad:'Duygular',n:'yüzlere bak, duyguyu söyle',o:E(['mutlu','😀'],['üzgün','😢'],['kızgın','😠'],['şaşkın','😮'])},
+ {k:'yon',ad:'Yönler',n:'okun yönünü söyle',o:YON.map(([w,a])=>({w,h:ok(a)}))},
+ {k:'ters',ad:'Yönün tersi',n:'ok yukarıysa “aşağı” de',kural:'Okun gösterdiği yönün tersini söyle.',o:YON.map(([w,a])=>({w:TERS[w],h:ok(a)}))},
+ {k:'yazi',ad:'Yazıya kanma',n:'kelimeyi okuma, rengini söyle',kural:'Kelimeyi okuma. Hangi renkle yazıldıysa o rengi söyle.',koyu:1,o:Object.keys(R).flatMap(r=>Object.keys(R).filter(y=>y!==r).map(y=>({w:r,h:`<em style="color:${R[r]}">${y.toLocaleUpperCase('tr')}</em>`})))}];
+let O={say:30,sure:1},S=null,tk=0;
+function basla(){clearInterval(tk);
+  show(`<h1>Hızlı Söyle</h1><p class="lead">Yan yana dizilenleri soldan sağa, sırayla ve yüksek sesle söyle. Önce doğru, sonra hızlı!</p>
+  <form class="box set" id="f"><fieldset><legend>Kaç tane olsun?</legend>${seg('say',[[20,'20'],[30,'30'],[40,'40']],O.say)}</fieldset><fieldset><legend>Süre tutulsun mu?</legend>${seg('sure',[[1,'Evet'],[0,'Hayır, süresiz']],O.sure)}</fieldset></form>
+  <h2 style="margin:22px 0 12px">Birini seç</h2><div class="tur">${T.map((t,i)=>`<button data-i="${i}"><b>${t.ad}</b><span aria-hidden="true">${t.k==='yazi'?`<i style="font:800 20px Nunito;color:#b3261e">MAVİ</i><i style="font:800 20px Nunito;color:#1a5fc4">SARI</i>`:t.o.slice(0,4).map(x=>x.h.replace('<i ','<i class="nk" ').replace('<svg','<svg width="32" height="32"')).map(h=>h[0]==='<'?h:`<u>${h}</u>`).join('')}</span><small>${t.n}</small></button>`).join('')}</div>
+  <div class="box not"><p><b>Yetişkine not:</b> Çocuk söylerken düzeltmeyin, “daha hızlı” demeyin; takıldığı yerden devam etsin. Süre çocuğu geriyorsa kapatın. Bu bir test değildir, sonuç başka çocuklarla karşılaştırılmaz.</p></div>`);
+  $('f').onchange=()=>{O={say:+$('f').say.value,sure:+$('f').sure.value}};
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>tanit(T[+b.dataset.i]));
+}
+function tanit(t){clearInterval(tk);
+  show(`<div class="box c"><h2>${t.ad}</h2><p class="lead">${t.kural||'Önce hepsinin adını bir kez söyle.'}</p><div class="anah">${(t.k==='yazi'?[t.o[0],t.o[4],t.o[8],t.o[9]]:t.o).map(x=>`<div ${t.koyu?'style="background:#1d1838;color:#fff"':''}><span class="o">${x.h}</span>${x.w}</div>`).join('')}</div>
+  <div class="row"><button class="big" id="go">Hazırım</button><button class="l" id="gr">Başka çalışma seç</button></div></div>`);
+  $('gr').onclick=basla;$('go').onclick=()=>{let n=3;const c=()=>show(`<div class="box c"><p class="lead">Soldan sağa, satır satır</p><div class="sayac">${n}</div></div>`);c();tk=setInterval(()=>{if(--n)c();else{clearInterval(tk);oyna(t)}},800)};
+}
+function dizi(t){const d=[];let i=0;while(d.length<O.say){const p=d.length?d[d.length-1]:null,q=d[d.length-2];let x=sec(t.o);if(x===p&&(p===q||Math.random()<.7))continue;if(t.k==='yazi'&&p&&x.w===p.w)continue;d.push(x);if(++i>999)break}return d}
+const kare=(t,d,et)=>`<div class="tah ${t.koyu?'koyu':''}">${d.map((x,i)=>et?`<button class="o" data-n="${i}" aria-pressed="false" aria-label="${i+1}. ${x.w}">${x.h}</button>`:`<div class="o" role="img" aria-label="${i+1}">${x.h}</div>`).join('')}</div>`;
+function oyna(t){S={t,d:dizi(t),b:performance.now()};
+  show(`<div class="ust"><span>${t.kural||t.ad}</span></div>${kare(t,S.d)}<div class="row"><button class="big" id="bt">Bitti!</button></div>`);
+  $('bt').onclick=()=>{S.ms=performance.now()-S.b;isaret()};$('bt').focus({preventScroll:true})}
+function isaret(){
+  show(`<h2>Bitirdin!${O.sure?' '+sn(S.ms):''}</h2><p class="lead">Atlanan ya da karışan olduysa üstüne dokunun. Olmadıysa doğrudan sonuca geçin.</p>${kare(S.t,S.d,1)}<div class="row"><button class="big" id="sn">Sonuca geç</button></div>`);
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('x')));
+  $('sn').onclick=()=>sonuc(app.querySelectorAll('.x').length)}
+function sonuc(h){const k='soyle-'+S.t.k+'-'+O.say,es=depo.al(k)||[],dg=O.say-h;let m='İlk denemen kaydedildi. Birkaç gün sonra yine dene.';
+  if(!O.sure)m='Süre tutmadan bitirdin. Hazır hissedersen bir gün süreyle de dene.';
+  else{if(es.length){const s=es[es.length-1],f=s.ms-S.ms;m=f>300&&h<=s.h?`Geçen seferden ${sn(f)} daha kısa sürdü.`:h<s.h?'Geçen seferden daha az karıştırdın.':'Bugün böyle oldu. Süre günden güne değişir.'}es.push({ms:Math.round(S.ms),h});depo.koy(k,es.slice(-10))}
+  show(`<div class="box c"><h2>${S.t.ad}</h2><div class="say"><div><b>${dg}/${O.say}</b>doğru söylenen</div>${O.sure?`<div><b>${sn(S.ms)}</b>bugünkü süren</div>${es.length>1?`<div><b>${sn(es[es.length-2].ms)}</b>geçen seferki</div>`:''}`:''}</div><p class="lead" style="margin-top:18px">${m}</p>
+  <div class="row"><button id="yn">Yeni sırayla tekrar</button><button class="l" id="bs">Başka çalışma seç</button></div></div>
+  <div class="box"><h3>Bu hafta dene</h3><p>Yolda yürürken gördüğün ilk on şeyin adını sırayla söyle. Sonra bunu bir arkadaşınla yarışmadan, birlikte yap.</p></div>`);
+  $('yn').onclick=()=>tanit(S.t);$('bs').onclick=basla}
+basla();
+}
+</script>
+</body>
+</html>

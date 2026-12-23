@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parti Hazırlığı · Hadi</title>
+<meta name="claude:search" content="Yönerge izleme oyunu: çocuk bir doğum günü odası için iki, üç ya da dört adımlı yönergeyi dinler, yönerge kaybolunca eşyaları doğru yere ve doğru sırayla koyar. Zor düzeyde sırası ters söylenen yönergeler vardır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7b7c5;--ink:#3f1538;--btn:#8a1f5c;--line:#e8c3d6;--soft:#fdeaf2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.d{font-family:"Baloo 2",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:12px 16px 28px}
+nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--ink);text-decoration:none;padding:4px 0}nav.topbar a:first-child{font-size:22px}nav.topbar a:hover{text-decoration:underline}
+h1{margin:0;font-size:clamp(36px,6vw,58px);line-height:1}h2{margin:0;font-size:clamp(25px,3.6vw,36px);line-height:1.15;text-wrap:balance}h3{margin:0 0 4px;font-size:22px;line-height:1.2}
+p{margin:0}.lead{font-size:19px;font-weight:700;max-width:62ch;margin-top:8px}
+button{font-weight:800;font-size:19px;line-height:1.2;border:0;border-radius:14px;padding:12px 20px;min-height:50px;cursor:pointer;color:#fff;background:var(--btn);touch-action:manipulation}
+button:hover{filter:brightness(1.12)}button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default;filter:none;transform:none}
+button.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}button.big{font-size:23px;padding:15px 32px}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.box{background:#fff;border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:18px}.c{text-align:center}.c .lead{margin-inline:auto}
+.set{display:grid;gap:20px}fieldset{border:0;margin:0;padding:0}legend{font-weight:800;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:10px 15px;border-radius:12px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}.seg input:checked+span{background:var(--btn);color:#fff;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.ust{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:800;margin-top:4px}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.say div{background:var(--soft);border-radius:16px;padding:12px;text-align:center;font-weight:700;line-height:1.3}.say b{display:block;font:800 42px/1.1 "Baloo 2",sans-serif}
+.not{font-size:16px;font-weight:700}.not b{font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.oda{position:relative;border-radius:22px;overflow:hidden;margin-top:12px;aspect-ratio:900/500;background:#ffe9c9}.oda svg{position:absolute;inset:0;width:100%;height:100%}
+.yer{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:#ffffffb8;box-shadow:inset 0 0 0 3px #8a1f5c;color:var(--ink);font:800 clamp(25px,5vw,54px)/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;display:grid;place-items:center}
+.yer:active{transform:translate(-50%,-48%)}.yer small{position:absolute;top:100%;left:50%;transform:translate(-50%,-6px);font:800 clamp(12px,1.9vw,17px)/1.15 Nunito,sans-serif;background:#fff;border-radius:8px;padding:2px 8px;white-space:nowrap}.yer:disabled{opacity:1}.sec .yer:not(:disabled){background:#fff3a8}
+.esy{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:14px}@media(max-width:760px){.esy{grid-template-columns:repeat(4,1fr)}}
+.esy button{background:#fff;color:var(--ink);padding:6px 2px;font-size:15px;min-height:86px;box-shadow:inset 0 0 0 2px var(--line)}.esy span{display:block;font:38px/1.2 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}.esy button.on{box-shadow:inset 0 0 0 5px var(--btn);background:#fff3a8}
+.yon{font:800 clamp(24px,3.4vw,34px)/1.3 "Baloo 2",sans-serif;min-height:150px;display:grid;place-items:center;text-align:center}
+.lis{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.lis li{border-radius:14px;padding:10px 16px;font-weight:700;background:#ffe9bf}.lis li.i{background:#d9f3e4}
+</style>
+</head>
+<body>
+<main>
+<nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
+<div id="app"></div>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),show=h=>{app.innerHTML=h;scrollTo(0,0)};
+const depo={al(k){try{return JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){return null}},koy(k,v){try{localStorage.setItem('hadi-'+k,JSON.stringify(v))}catch(e){}}};
+const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},sec=a=>a[Math.random()*a.length|0];
+const seg=(n,o,v)=>`<div class="seg">${o.map(([k,t])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const sn=ms=>(ms/1000).toFixed(1).replace('.',',')+' sn';
+/* Türkçe sesli okuma: cihazda Türkçe ses yoksa ekranda gösterilir */
+const trSes=()=>{try{return speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}catch(e){return null}};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+const oku=(t,hiz=.95)=>new Promise(r=>{const v=trSes();if(!v){r(false);return}let b=0;const son=()=>{if(!b){b=1;r(true)}};try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=hiz;u.onend=u.onerror=son;speechSynthesis.speak(u);setTimeout(son,1500+t.length*130)}catch(e){son()}});
+const sus=()=>{try{speechSynthesis.cancel()}catch(e){}};
+/* ad, resim, -ı hâli */
+const ES=[['pasta','🎂','pastayı'],['balon','🎈','balonu'],['hediye','🎁','hediyeyi'],['meyve suyu','🧃','meyve suyunu'],['çiçek','💐','çiçeği'],['mum','🕯️','mumu'],['şapka','🎩','şapkayı'],['oyuncak ayı','🧸','oyuncak ayıyı']];
+/* ad, -a hâli, x, y */
+const YR=[['masa','masaya',50,52],['sandalye','sandalyeye',75,57],['raf','rafa',74,17],['halı','halıya',21,75],['pencere','pencerenin önüne',41,22],['kapı','kapının yanına',23,45]];
+const ODA='<svg viewBox="0 0 900 500" aria-hidden="true"><rect width="900" height="500" fill="#ffe9c9"/><rect y="350" width="900" height="150" fill="#d9a066"/><rect y="344" width="900" height="10" fill="#b97f45"/><rect x="60" y="120" width="96" height="228" rx="6" fill="#a8532f"/><circle cx="140" cy="240" r="6" fill="#ffd76a"/><rect x="290" y="50" width="160" height="140" rx="8" fill="#bfe3ff" stroke="#a8532f" stroke-width="10"/><path d="M370 50v140M290 120h160" stroke="#a8532f" stroke-width="6"/><rect x="570" y="140" width="200" height="14" rx="4" fill="#a8532f"/><path d="M600 154v20M740 154v20" stroke="#a8532f" stroke-width="8"/><ellipse cx="234" cy="432" rx="190" ry="46" fill="#e8664f"/><ellipse cx="234" cy="432" rx="150" ry="32" fill="#f7b7c5"/><rect x="350" y="318" width="190" height="18" rx="6" fill="#8b5a2b"/><path d="M372 336v104M518 336v104" stroke="#8b5a2b" stroke-width="14"/><path d="M620 250v190M620 350h100v90" stroke="#1f7a72" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 14q75 60 150 0t150 0 150 0 150 0 150 0 150 0" fill="none" stroke="#8a1f5c" stroke-width="4"/></svg>';
+const DZ={kolay:['Kolay','1–2 adım',1,2],orta:['Orta','2–3 adım',2,3],zor:['Zor','3–4 adım, sırası şaşırtmalı',3,4]},TOP=8,bek=ms=>new Promise(r=>setTimeout(r,ms));
+let O={yol:'ikisi'},S=null,kosu=0;
+function basla(){kosu++;sus();
+  show(`<h1>Parti Hazırlığı</h1><p class="lead">Doğum günü odasını hazırlıyoruz. Yönergeyi sonuna kadar dinle, sonra eşyaları söylenen sırayla yerine koy.</p>
+  <form class="box set" id="f"><fieldset><legend>Yönerge nasıl gelsin?</legend>${seg('yol',[['ikisi','Duy ve oku'],['duy','Yalnızca duy'],['gor','Yalnızca oku']],O.yol)}</fieldset></form>
+  <div class="row" style="justify-content:flex-start">${Object.entries(DZ).map(([k,d])=>`<button class="big" data-z="${k}">${d[0]}<br><span style="font:700 16px Nunito,sans-serif">${d[1]}</span></button>`).join('')}</div>
+  <div class="box not"><p><b>Yetişkine not:</b> Çocuk yönerge bitmeden başlamasın. Zorlanırsa “Kendi kendine tekrar et” demek yeter; cevabı siz söylemeyin. Birlikte oynarken yönergeyi siz de okuyabilirsiniz.</p></div>`);
+  $('f').onchange=()=>O.yol=$('f').yol.value;
+  app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{S={z:b.dataset.z,n:0,u:DZ[b.dataset.z][2],s:0,d:0};hazir()})}
+function cumle(a,ters){const p=([e,y])=>`${ES[e][2]} ${YR[y][1]}`,B=t=>t.charAt(0).toLocaleUpperCase('tr')+t.slice(1);
+  if(a.length===1)return B(p(a[0]))+' koy.';
+  const r=[];let i=2;if(ters)r.push(B(p(a[1]))+' koymadan önce '+p(a[0])+' koy.');else r.push('Önce '+p(a[0])+' koy, sonra '+p(a[1])+' koy.');
+  for(;i<a.length;i++)r.push((i===a.length-1?'En son ':'Ardından ')+p(a[i])+' koy.');return r.join(' ')}
+function hazir(){kosu++;sus();const e=kar(ES.map((_,i)=>i)),y=kar(YR.map((_,i)=>i));S.a=Array.from({length:S.u},(_,i)=>[e[i],y[i]]);S.t=cumle(S.a,S.z==='zor'&&S.u>1&&Math.random()<.7);S.tek=0;sun()}
+async function sun(){const id=++kosu,duy=O.yol!=='gor',gor=O.yol!=='duy'||!trSes();
+  show(`<div class="ust"><span>${DZ[S.z][0]}</span><span>${S.n+1} / ${TOP}</span></div><div class="box"><p class="yon">${gor?S.t:'Dinle…'}</p>${O.yol==='duy'&&!trSes()?'<p class="not c">Bu cihazda Türkçe ses bulunamadı, yönerge yazıyla gösteriliyor.</p>':''}<div class="row"><button class="big" id="gz">Aklımda, başlayayım</button></div></div>`);
+  $('gz').onclick=()=>{kosu++;sus();oyna()};if(duy)await oku(S.t,.9);if(id===kosu&&!gor)$('gz').focus({preventScroll:true})}
+function oyna(){S.k=[];S.el=null;
+  show(`<div class="ust"><span>Önce eşyaya, sonra yerine dokun</span><span>${S.n+1} / ${TOP}</span></div><div class="oda" id="od">${ODA}${YR.map(([ad,,x,y],i)=>`<button class="yer" data-y="${i}" style="left:${x}%;top:${y}%" aria-label="${ad}"><b></b><small>${ad}</small></button>`).join('')}</div>
+  <div class="esy">${ES.map(([ad,h],i)=>`<button data-e="${i}"><span aria-hidden="true">${h}</span>${ad}</button>`).join('')}</div>
+  <div class="row"><button class="l" id="ga">Son koyduğumu geri al</button>${S.tek?'':'<button class="l" id="tk">Yönergeyi bir kez daha ver</button>'}<button class="big" id="bt">Oda hazır!</button></div>`);
+  const c=()=>{app.querySelectorAll('[data-e]').forEach(b=>{const i=+b.dataset.e;b.classList.toggle('on',S.el===i);b.setAttribute('aria-pressed',S.el===i);b.disabled=S.k.some(k=>k[0]===i)});
+    app.querySelectorAll('[data-y]').forEach(b=>{const k=S.k.find(k=>k[1]===+b.dataset.y);b.querySelector('b').textContent=k?ES[k[0]][1]:'';b.disabled=!!k||S.el===null;b.setAttribute('aria-label',YR[+b.dataset.y][0]+(k?': '+ES[k[0]][0]:''))});$('od').classList.toggle('sec',S.el!==null);$('ga').disabled=$('bt').disabled=!S.k.length};c();
+  app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S.el=S.el===+b.dataset.e?null:+b.dataset.e;c()});
+  app.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{S.k.push([S.el,+b.dataset.y]);S.el=null;c()});
+  $('ga').onclick=()=>{S.k.pop();c()};if($('tk'))$('tk').onclick=()=>{S.tek=1;sun()};$('bt').onclick=bak}
+function bak(){const yer=S.a.map(([e,y])=>S.k.some(k=>k[0]===e&&k[1]===y)),faz=S.k.filter(k=>!S.a.some(a=>a[0]===k[0])),hep=yer.every(Boolean)&&!faz.length,sira=hep&&S.a.every((a,i)=>S.k[i][0]===a[0]),ok=hep&&sira,[,,mn,mx]=DZ[S.z];S.n++;
+  if(ok){S.d++;if(++S.s>1&&S.u<mx){S.u++;S.s=0}}else{S.s=0;if(S.u>mn)S.u--}
+  show(`<div class="box"><h2>${ok?'Oda tam söylendiği gibi!':hep?'Yerler doğru, sıra karıştı':'Birlikte bakalım'}</h2><p class="lead">Yönerge: ${S.t}</p><ol class="lis">${S.a.map(([e,y],i)=>`<li class="${yer[i]?'i':''}">${i+1}. ${ES[e][1]} ${ES[e][0]}, ${YR[y][0]}: ${yer[i]?'yerinde':'burada olmalıydı'}</li>`).join('')}${faz.map(k=>`<li>${ES[k[0]][1]} ${ES[k[0]][0]}: yönergede yoktu</li>`).join('')}</ol>${hep&&!sira?`<p class="lead">Senin sıran: ${S.k.map(k=>ES[k[0]][0]).join(', ')}</p>`:''}
+  <div class="row"><button class="big" id="sr">${S.n<TOP?'Sıradaki oda':'Sonucu gör'}</button></div></div>`);
+  $('sr').onclick=()=>S.n<TOP?hazir():bitir()}
+function bitir(){show(`<div class="box c"><h2>Parti başlasın!</h2><div class="say"><div><b>${S.d}/${TOP}</b>oda tam söylendiği gibi</div></div><p class="lead" style="margin-top:18px">Yönergeyi aklında nasıl tuttun? En çok ne işe yaradı?</p><div class="row"><button id="yn">Tekrar oyna</button><button class="l" id="bs">Düzeyi değiştir</button></div></div>
+  <div class="box"><h3>Bu hafta dene</h3><p>Sofrayı kurarken biri sana iki adımlı bir iş söylesin: “Önce tabakları koy, sonra bardakları getir.” Kolay gelirse üç adım yapın.</p></div>`);
+  $('yn').onclick=()=>{S={z:S.z,n:0,u:DZ[S.z][2],s:0,d:0};hazir()};$('bs').onclick=basla}
+basla();
+}
+</script>
+</body>
+</html>
