@@ -6,7 +6,7 @@
 <title>Hadi sosyal beceri sitesi</title>
 <meta name="claude:search" content="Otizmli ve Aspergerli çocuklar ve gençler için online sosyal beceri ve arkadaşlık gruplarını tanıtan Türkçe web sitesi. Marka hikâyesi, yaş sınırı olmayan gruplar, ilgi alanı kulüpleri, yöntemler, aileler için rehber yazılar, etkileşimli aile araçları (sohbet kartları, görsel program, duygu termometresi), araştırma özetleri ve sık sorulan soruları içerir. Mercan, yeşil ve sarı renklerde, konuşma balonu illüstrasyonlu sıcak bir site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141C2B);--ink:light-dark(#1F2D46,#F3EDE3);--soft:light-dark(#5A6478,#B5BDCB);--card:light-dark(#FFFFFF,#1D2840);--line:light-dark(#EADFCC,#2C3956);--alt:light-dark(#F3E9DA,#1A2338);--coral:#E8664F;--coralt:light-dark(#C14A36,#F08A76);--teal:light-dark(#1F7A72,#4FB3A9);--sun:#F2B84B;--navy:#1F2D46}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -38,19 +38,93 @@ nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;align-items:center}nav 
 </div></header>
 
 <style>
+.mc{background:#1F2D46;color:#FBF6EE;padding-block:clamp(32px,4vw,56px)}
+.mc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mc .et{display:inline-block;background:#F2B84B;color:#1F2D46;font-weight:900;padding:6px 14px}
+.mc h2{font-family:'Pixelify Sans','Nunito',sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:0;margin-top:14px}
+.mc .alt1{font-size:clamp(18px,2vw,21px);font-weight:700;color:#E3E7EE;margin-top:14px;max-width:46ch}
+.mc svg{display:block;width:100%;max-width:560px;height:auto;margin-top:22px}
+.mcf{color-scheme:light;background:#FBF6EE;color:#1F2D46;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.mcf h3{font-size:28px}.mcf .iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px}
+.mcf label.al{display:grid;gap:6px;font-weight:800;font-size:16px}
+.mcf input:not([type=radio]):not([type=checkbox]){width:100%;min-height:48px;border:2px solid #7A8294;border-radius:12px;background:#fff;color:#1F2D46;padding:0 14px;font:700 17px 'Nunito',sans-serif}
+.mcf fieldset{border:0;padding:0;margin:0}.mcf legend{font-weight:800;font-size:16px;padding:0;margin-bottom:6px}
+.mcf .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mcf .gr label{position:relative;display:block}.mcf .gr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mcf .gr span{display:grid;place-items:center;min-height:52px;border:2px solid #7A8294;border-radius:12px;background:#fff;font-weight:900}
+.mcf .gr input:checked+span{background:#1F7A72;border-color:#1F7A72;color:#fff}.mcf .gr input:focus-visible+span{outline:3px solid #1F2D46;outline-offset:3px}
+.mcf .ok{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:700;line-height:1.45;cursor:pointer}.mcf .ok input{width:24px;height:24px;flex:none;margin:0;accent-color:#1F7A72}
+.mcf small{font-size:14px;line-height:1.45;color:#5A6478;font-weight:600}.mcf a{color:#1F7A72}
+.mcf .btn:disabled{opacity:.6;cursor:default}.mcf .hata{font-weight:800;color:#A93421}.mcf[hidden],.mcf [hidden]{display:none}
+@media(max-width:840px){.mc .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band mc" id="minecraft"><div class="wrap">
+<div>
+<span class="et">Hadi’nin ilk etkinliği · Minecraft oynama günü</span>
+<h2>Arkadaşlarımızı Minecraft evreninde tanıyoruz</h2>
+<p class="alt1">Hadi, oynayalım! Aspergerli çocuklar ve gençler online buluşup birlikte Minecraft oynuyor. İlkokul, ortaokul ve lise için üç ayrı grup var. Gün ve saati başvurulara göre belirleyip size haber vereceğiz.</p>
+<svg viewBox="60 516 1000 500" role="img" aria-label="Bloklardan yapılmış dev HADİ yazısı; blokların üstünde ve yanında gülümseyen dört çocuk" shape-rendering="crispEdges">
+<path d="M136 668l14-14v52l-14 14zM292 668l14-14v52l-14 14zM136 720l14-14v52l-14 14zM292 720l14-14v52l-14 14zM292 772l14-14v52l-14 14zM136 824l14-14v52l-14 14zM292 824l14-14v52l-14 14zM136 876l14-14v52l-14 14zM292 876l14-14v52l-14 14zM136 928l14-14v52l-14 14zM292 928l14-14v52l-14 14zM500 668l14-14v52l-14 14zM396 720l14-14v52l-14 14zM552 720l14-14v52l-14 14zM396 772l14-14v52l-14 14zM552 772l14-14v52l-14 14zM552 824l14-14v52l-14 14zM396 876l14-14v52l-14 14zM552 876l14-14v52l-14 14zM396 928l14-14v52l-14 14zM552 928l14-14v52l-14 14zM760 668l14-14v52l-14 14zM656 720l14-14v52l-14 14zM812 720l14-14v52l-14 14zM656 772l14-14v52l-14 14zM812 772l14-14v52l-14 14zM656 824l14-14v52l-14 14zM812 824l14-14v52l-14 14zM656 876l14-14v52l-14 14zM812 876l14-14v52l-14 14zM760 928l14-14v52l-14 14zM916 668l14-14v52l-14 14zM916 720l14-14v52l-14 14zM916 772l14-14v52l-14 14zM916 824l14-14v52l-14 14zM916 876l14-14v52l-14 14zM916 928l14-14v52l-14 14z" fill="#8F3425"/><path d="M84 668l14-14h52l-14 14zM240 668l14-14h52l-14 14zM136 772l14-14h52l-14 14zM188 772l14-14h52l-14 14zM396 668l14-14h52l-14 14zM448 668l14-14h52l-14 14zM344 720l14-14h52l-14 14zM500 720l14-14h52l-14 14zM396 824l14-14h52l-14 14zM448 824l14-14h52l-14 14zM604 668l14-14h52l-14 14zM656 668l14-14h52l-14 14zM708 668l14-14h52l-14 14zM760 720l14-14h52l-14 14zM656 928l14-14h52l-14 14zM708 928l14-14h52l-14 14zM864 668l14-14h52l-14 14z" fill="#F59A86"/><path d="M84 668h52v52h-52zM240 668h52v52h-52zM84 720h52v52h-52zM240 720h52v52h-52zM84 772h52v52h-52zM136 772h52v52h-52zM188 772h52v52h-52zM240 772h52v52h-52zM84 824h52v52h-52zM240 824h52v52h-52zM84 876h52v52h-52zM240 876h52v52h-52zM84 928h52v52h-52zM240 928h52v52h-52zM396 668h52v52h-52zM448 668h52v52h-52zM344 720h52v52h-52zM500 720h52v52h-52zM344 772h52v52h-52zM500 772h52v52h-52zM344 824h52v52h-52zM396 824h52v52h-52zM448 824h52v52h-52zM500 824h52v52h-52zM344 876h52v52h-52zM500 876h52v52h-52zM344 928h52v52h-52zM500 928h52v52h-52zM604 668h52v52h-52zM656 668h52v52h-52zM708 668h52v52h-52zM604 720h52v52h-52zM760 720h52v52h-52zM604 772h52v52h-52zM760 772h52v52h-52zM604 824h52v52h-52zM760 824h52v52h-52zM604 876h52v52h-52zM760 876h52v52h-52zM604 928h52v52h-52zM656 928h52v52h-52zM708 928h52v52h-52zM864 668h52v52h-52zM864 720h52v52h-52zM864 772h52v52h-52zM864 824h52v52h-52zM864 876h52v52h-52zM864 928h52v52h-52z" fill="#E8664F" stroke="#B94937" stroke-width="3"/><path d="M92 676h10v10h-10zM116 698h10v10h-10zM248 676h10v10h-10zM272 698h10v10h-10zM108 728h10v10h-10zM100 750h10v10h-10zM264 728h10v10h-10zM256 750h10v10h-10zM100 780h10v10h-10zM108 802h10v10h-10zM160 780h10v10h-10zM152 802h10v10h-10zM196 780h10v10h-10zM220 802h10v10h-10zM256 780h10v10h-10zM264 802h10v10h-10zM92 832h10v10h-10zM116 854h10v10h-10zM248 832h10v10h-10zM272 854h10v10h-10zM108 884h10v10h-10zM100 906h10v10h-10zM264 884h10v10h-10zM256 906h10v10h-10zM100 936h10v10h-10zM108 958h10v10h-10zM256 936h10v10h-10zM264 958h10v10h-10zM404 676h10v10h-10zM428 698h10v10h-10zM464 676h10v10h-10zM472 698h10v10h-10zM360 728h10v10h-10zM368 750h10v10h-10zM516 728h10v10h-10zM524 750h10v10h-10zM352 780h10v10h-10zM376 802h10v10h-10zM508 780h10v10h-10zM532 802h10v10h-10zM368 832h10v10h-10zM360 854h10v10h-10zM404 832h10v10h-10zM428 854h10v10h-10zM464 832h10v10h-10zM472 854h10v10h-10zM524 832h10v10h-10zM516 854h10v10h-10zM360 884h10v10h-10zM368 906h10v10h-10zM516 884h10v10h-10zM524 906h10v10h-10zM352 936h10v10h-10zM376 958h10v10h-10zM508 936h10v10h-10zM532 958h10v10h-10zM620 676h10v10h-10zM628 698h10v10h-10zM680 676h10v10h-10zM672 698h10v10h-10zM716 676h10v10h-10zM740 698h10v10h-10zM612 728h10v10h-10zM636 750h10v10h-10zM768 728h10v10h-10zM792 750h10v10h-10zM628 780h10v10h-10zM620 802h10v10h-10zM784 780h10v10h-10zM776 802h10v10h-10zM620 832h10v10h-10zM628 854h10v10h-10zM776 832h10v10h-10zM784 854h10v10h-10zM612 884h10v10h-10zM636 906h10v10h-10zM768 884h10v10h-10zM792 906h10v10h-10zM628 936h10v10h-10zM620 958h10v10h-10zM664 936h10v10h-10zM688 958h10v10h-10zM724 936h10v10h-10zM732 958h10v10h-10zM872 676h10v10h-10zM896 698h10v10h-10zM888 728h10v10h-10zM880 750h10v10h-10zM880 780h10v10h-10zM888 802h10v10h-10zM872 832h10v10h-10zM896 854h10v10h-10zM888 884h10v10h-10zM880 906h10v10h-10zM880 936h10v10h-10zM888 958h10v10h-10z" fill="#F28772"/>
+<path d="M920 576l14-14v60l-14 14z" fill="#B5801E"/><path d="M860 576l14-14h60l-14 14z" fill="#FFE7AE"/><path d="M860 576h60v60h-60z" fill="#F2B84B"/><path d="M870 586h16v16h-16zM894 610h16v16h-16z" fill="#FFD987"/>
+<g transform="translate(164 634) scale(6)"><path d="M0 0h8v8H0zM-2 14h2v2h-2zM8 1h2v2H8z" fill="#F2C29B"/><path d="M0 0h8v2H0zM0 2h1v2H0zM7 2h1v2H7z" fill="#6B3E26"/><path d="M2 3h1v1.2H2zM5 3h1v1.2H5z" fill="#1F2D46"/><path d="M3 6h2v1H3zM2 5.2h1v1H2zM5 5.2h1v1H5z" fill="#A8513B"/><path d="M0 8h8v8H0zM-2 8h2v6h-2zM8 3h2v7H8z" fill="#35A08F"/><path d="M1 16h6v6H1z" fill="#4C6390"/><path d="M1 22h6v1H1z" fill="#FBF6EE"/><path d="M4 17h.4v5H4z" fill="#1F2D46"/></g>
+<g transform="translate(424 530) scale(6)"><path d="M0 0h8v8H0zM-2 14h2v2h-2zM8 14h2v2H8z" fill="#C98E62"/><path d="M0 0h8v2H0zM-1 1h2v8h-2zM7 1h2v8H7z" fill="#3A2418"/><path d="M2 3h1v1.2H2zM5 3h1v1.2H5z" fill="#1F2D46"/><path d="M3 6h2v1H3zM2 5.2h1v1H2zM5 5.2h1v1H5z" fill="#A8513B"/><path d="M0 8h8v8H0zM-2 8h2v6h-2zM8 8h2v6H8z" fill="#F2B84B"/><path d="M1 16h6v6H1z" fill="#1F7A72"/><path d="M1 22h6v1H1z" fill="#FBF6EE"/><path d="M4 17h.4v5H4z" fill="#1F2D46"/></g>
+<g transform="translate(780 530) scale(6)"><path d="M0 0h8v8H0zM-2 14h2v2h-2zM8 1h2v2H8z" fill="#F6D0B0"/><path d="M0 0h8v2H0zM0 2h1v2H0zM7 2h1v2H7z" fill="#D88A2B"/><path d="M2 3h1v1.2H2zM5 3h1v1.2H5z" fill="#1F2D46"/><path d="M3 6h2v1H3zM2 5.2h1v1H2zM5 5.2h1v1H5z" fill="#A8513B"/><path d="M0 8h8v8H0zM-2 8h2v6h-2zM8 3h2v7H8z" fill="#FBF6EE"/><path d="M1 16h6v6H1z" fill="#4C6390"/><path d="M1 22h6v1H1z" fill="#FBF6EE"/><path d="M4 17h.4v5H4z" fill="#1F2D46"/></g>
+<g transform="translate(984 842) scale(6)"><path d="M0 0h8v8H0zM-2 14h2v2h-2zM8 1h2v2H8z" fill="#E8B38F"/><path d="M0 0h8v2H0zM-1 1h2v8h-2zM7 1h2v8H7z" fill="#8A4B2A"/><path d="M2 3h1v1.2H2zM5 3h1v1.2H5z" fill="#1F2D46"/><path d="M3 6h2v1H3zM2 5.2h1v1H2zM5 5.2h1v1H5z" fill="#A8513B"/><path d="M0 8h8v8H0zM-2 8h2v6h-2zM8 3h2v7H8z" fill="#8E7CC9"/><path d="M1 16h6v6H1z" fill="#E8664F"/><path d="M1 22h6v1H1z" fill="#FBF6EE"/><path d="M4 17h.4v5H4z" fill="#1F2D46"/></g>
+<path d="M60 980h1000v36H60z" fill="#35A08F"/></svg>
+</div>
+<div>
+<form class="mcf" id="mcform" method="post" target="_blank" action="https://docs.google.com/forms/d/e/1FAIpQLScAWihGUB_FdIfFPRtuZT_mK3Zv06WDNgq8kF702z9N7XKdjA/formResponse">
+<h3>Etkinliğe başvurun</h3>
+<div class="iki">
+<label class="al">Katılımcının adı<input name="entry.904852625" required maxlength="80" autocomplete="off"></label>
+<label class="al">Katılımcının soyadı<input name="entry.1910368737" required maxlength="80" autocomplete="off"></label>
+</div>
+<div class="iki">
+<label class="al">E-posta<input type="email" name="entry.128225650" required maxlength="120" autocomplete="email"></label>
+<label class="al">Telefon<input type="tel" name="entry.53061738" required minlength="10" maxlength="20" autocomplete="tel" inputmode="tel"></label>
+</div>
+<fieldset><legend>Hangi gruba katılacak?</legend><div class="gr">
+<label><input type="radio" name="entry.1614004002" value="İlkokul" required><span>İlkokul</span></label>
+<label><input type="radio" name="entry.1614004002" value="Ortaokul"><span>Ortaokul</span></label>
+<label><input type="radio" name="entry.1614004002" value="Lise"><span>Lise</span></label>
+</div></fieldset>
+<label class="ok"><input type="checkbox" name="entry.1890640217" value="Veli olarak ya da 18 yaşını doldurmuş katılımcı olarak başvuruyu ve bilgilerin bu etkinlik için kullanılmasını onaylıyorum" required><span>Veli olarak ya da 18 yaşını doldurmuş katılımcı olarak başvuruyu ve bilgilerin bu etkinlik için kullanılmasını onaylıyorum.</span></label>
+<button class="btn p" type="submit">Başvuruyu gönder</button>
+<p class="hata" id="mchata" role="alert" hidden>Başvuru gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin ya da <a href="https://docs.google.com/forms/d/e/1FAIpQLScAWihGUB_FdIfFPRtuZT_mK3Zv06WDNgq8kF702z9N7XKdjA/viewform" target="_blank" rel="noopener">Google Formu</a> kullanın.</p>
+<small>18 yaş altı için formu veli doldurmalıdır. Bilgiler yalnızca bu etkinliği düzenlemek ve size ulaşmak için kullanılır, üçüncü kişilerle paylaşılmaz, Google Formlar ve E-Tablolar’da saklanır. Lütfen tanı ya da sağlık bilgisi yazmayın. Silinmesini istemek için: <a href="https://www.instagram.com/hadiarkadas/">@hadiarkadas</a></small>
+<small>Resmî bir Minecraft etkinliği değildir. Mojang veya Microsoft ile bağlantılı değildir.</small>
+</form>
+<div class="mcf" id="mctamam" tabindex="-1" role="status" hidden><h3>Başvurunuzu aldık!</h3><p>Gün ve saat belli olunca e-posta ya da telefonla size haber vereceğiz.</p></div>
+</div>
+</div></section>
+<script>
+{
+const f = document.getElementById('mcform'), hata = document.getElementById('mchata'), tamam = document.getElementById('mctamam');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Gönderiliyor…'; hata.hidden = true;
+  try {
+    await fetch(f.action, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f))});
+    f.hidden = true; tamam.hidden = false; tamam.focus();
+  } catch (err) { hata.hidden = false; b.disabled = false; b.textContent = 'Başvuruyu gönder'; }
+});
+}
+</script>
+
+<style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero .old{display:flex;flex-direction:column;gap:2px;margin-bottom:18px}
 .hero .old span{font-size:clamp(22px,2.6vw,30px);font-weight:900;color:var(--soft);opacity:.7;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--coral)}
 .hero h1{font-size:clamp(52px,7.4vw,92px);letter-spacing:-2px;color:var(--coralt)}
 .hero .lede{margin:22px 0 28px}.cta{display:flex;gap:12px;flex-wrap:wrap}
-#top{padding-top:clamp(32px,4vw,52px)}
+#giris{padding-top:clamp(32px,4vw,52px)}
 .kurucu{display:inline-flex;align-items:center;gap:16px;margin-bottom:26px;color:var(--ink);text-decoration:none;line-height:1.3}
 .kurucu img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:4px solid var(--sun)}
 .kurucu b{display:block;font-size:clamp(24px,2.7vw,30px);font-weight:900;line-height:1.15}.kurucu span span{color:var(--soft);font-weight:700}.kurucu:hover b{text-decoration:underline}
 @media(max-width:480px){.kurucu img{width:84px;height:84px}}
 @media(max-width:840px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="top"><div class="wrap hero">
+<section class="band" id="giris"><div class="wrap hero">
 <div>
 <a class="kurucu" href="alperen-sagdic.html"><img src="alperen-sagdic-kucuk.jpg" width="104" height="104" alt="Dr. Alperen Sağdıç’ın fotoğrafı"><span><b>Dr. Alperen Sağdıç</b><span>Hadi’nin kurucusu, özel eğitim doktoru</span></span></a>
 <div class="old" aria-label="Çocukların her gün duyduğu hadiler"><span>hadi kalk.</span><span>hadi giyin.</span><span>hadi, geç kalıyoruz.</span></div>
