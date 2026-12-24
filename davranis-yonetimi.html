@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Davranış yönetimi araçları · Hadi</title>
+<meta name="description" content="Öğretmenler, uzmanlar ve aileler için ücretsiz görsel zamanlayıcı, sembol tahtası, puan sayacı ve davranış kontratı. 20 olumlu davranışın görseli hazır.">
+<meta name="claude:search" content="Öğretmenler, uzmanlar ve aileler için davranış yönetimi araçları: kırmızı daireli görsel zamanlayıcı, sembol (token) tahtası, artı ve eksi puan sayacı ve süreyle sembol kazandıran davranış kontratı. 20 olumlu davranışın çizimi vardır. Krem zeminli, sade bir sayfa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--krem:#FBF6EE;--gece:#1F2D46;--cam:#1F7A72;--mercan:#E8664F;--gunes:#F2B84B;--yumusak:#55617a;--cizgi:#E6DCCB;--kart:#fff;--reklam:0px;
+--ust:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--alt:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--sol:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sag:var(--safe-area-inset-right,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--krem)}
+body{margin:0;background:var(--krem);color:var(--gece);font:500 17px/1.5 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1,h2,p,ul,ol{margin:0;padding:0}h1:focus{outline:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gece);outline-offset:2px}
+.sayfa{max-width:980px;margin:0 auto;padding:calc(var(--ust) + 10px) calc(var(--sag) + 18px) calc(var(--alt) + var(--reklam) + 28px) calc(var(--sol) + 18px)}
+.geri{display:flex;align-items:center;gap:4px;min-height:48px;padding-right:12px;font-weight:800;color:var(--cam)}.geri svg{width:24px;height:24px}
+.kartsayfa{max-width:640px}.kartsayfa h1{font-weight:900;font-size:29px;line-height:1.12;text-wrap:balance}
+.kartsayfa h2{font-weight:900;font-size:19px;margin:22px 0 6px}
+.kartsayfa ol,.kartsayfa ul{padding-left:24px;display:grid;gap:6px}.kartsayfa li::marker{font-weight:900;color:var(--cam)}
+.kartsayfa>h1{margin:6px 0 10px}
+.alt{position:sticky;bottom:0;margin-top:22px;padding:10px 0 calc(var(--alt) + 12px);margin-bottom:calc(-1*(var(--alt) + 28px));background:linear-gradient(transparent,var(--krem) 16px)}
+.ana{background:var(--cam);color:#fff;font-weight:900;border-radius:16px;min-height:50px;padding:0 22px}.ana:active{filter:brightness(.9)}
+.buyuk{width:100%;min-height:58px;font-size:20px}
+.acik{background:var(--krem);font-weight:900;border-radius:16px;min-height:50px;padding:0 22px;box-shadow:inset 0 0 0 1.500px var(--cizgi)}
+.oyun{position:fixed;inset:0;display:flex;flex-direction:column;padding:var(--ust) var(--sag) var(--alt) var(--sol);background:var(--krem)}
+.cubuk{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;height:48px;flex:none}.cubuk b{font-weight:900;font-size:clamp(14px,4.1vw,17px);line-height:1.1;text-align:center;text-wrap:balance}.cubuk .geri{padding-left:8px}
+@media(max-height:480px){.cubuk{height:42px}}
+dialog{border:0;border-radius:24px;padding:24px;width:min(340px,calc(100vw - 40px));color:var(--gece);background:#fff;font:inherit}dialog::backdrop{background:rgb(31 45 70/.55)}
+dialog h2{font-weight:900;font-size:22px;line-height:1.2;margin-bottom:4px}.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.iki button{padding:0 8px}
+.araclar{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.araclar li{display:grid}
+.araclar button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--kart);border-radius:22px;padding:10px 10px 16px;box-shadow:inset 0 0 0 1.500px var(--cizgi)}.araclar button:active{opacity:.7}
+.araclar span{width:100%;border-radius:15px;display:grid;place-items:center;padding:12px}.araclar svg{width:min(104px,70%);height:auto}
+.araclar b{font-weight:900;font-size:18px;line-height:1.15;margin:12px 4px 4px}.araclar small{font-size:15px;line-height:1.35;color:var(--yumusak);margin:0 4px}
+@media(min-width:760px){.araclar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Davranış yönetimi */
+.arac .aciklama{color:var(--yumusak)}.alan>h2{margin:26px 0 8px}.alan>p{color:var(--yumusak);margin:-6px 0 10px}
+.arac .geri{margin-left:-6px}
+.secenek{display:flex;flex-wrap:wrap;gap:8px}.secenek button{flex:1 0 auto;min-width:56px;min-height:48px;padding:0 13px;border-radius:14px;font-weight:800;background:#fff;box-shadow:inset 0 0 0 1.500px var(--cizgi)}
+.secenek button[aria-pressed=true]{background:var(--gece);color:#fff;box-shadow:none}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.adimli{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1.500px var(--cizgi);padding:4px}.adimli button{height:48px;font-size:27px;font-weight:800;line-height:1;border-radius:12px;background:#EDE4D4}.adimli output{text-align:center;font-weight:700}.adimli b{font-weight:900;font-size:25px;font-variant-numeric:tabular-nums}
+.resimli{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.resimli.kucuk{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.resimli button{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:16px;padding:6px 5px 8px;box-shadow:inset 0 0 0 1.500px var(--cizgi);position:relative}.resimli svg{width:100%;max-width:96px}.resimli.kucuk svg{max-width:52px}
+.resimli span{font-weight:800;font-size:14px;line-height:1.2;margin:auto 0;overflow-wrap:anywhere}
+.resimli button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--cam);background:#eef7f4}
+.ekle{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.ekle input{font:inherit;font-weight:700;color:inherit;min-height:50px;border:1.500px solid var(--cizgi);border-radius:14px;padding:0 14px;background:#fff}.ekle input:focus{outline:3px solid var(--cam)}.ekle .acik{background:#fff}
+button:disabled{opacity:.4;cursor:default}
+
+.arac-ekran .cubuk{grid-template-columns:92px 1fr 92px}.ayarla{min-height:48px;padding-right:12px;text-align:right;font-weight:800;color:var(--cam);line-height:1.1}
+.alan-ic{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 16px 16px}
+.daire{display:block;aspect-ratio:1;flex:none}
+.kalan{font-weight:900;font-size:clamp(40px,12vw,64px);line-height:1;font-variant-numeric:tabular-nums;text-align:center}
+.durum{font-weight:800;text-align:center;min-height:1.500em}
+.dugmeler{display:grid;gap:10px;width:100%}.yan{width:min(100%,380px);display:grid;gap:10px;align-content:center}
+.arac-ekran .acik{background:#fff}
+.zaman{justify-content:space-evenly}.zaman .daire{width:min(100%,56vh,620px)}
+
+.hedef{display:flex;gap:10px;justify-content:center;max-width:100%;flex:none}.hedef div{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:5px 14px 5px 7px;box-shadow:inset 0 0 0 1.500px var(--cizgi)}.hedef svg{width:62px;flex:none}.hedef b{font-weight:900;line-height:1.15}
+.hedef div:nth-last-child(n+3),.hedef div:nth-last-child(n+3)~div{flex:1;flex-direction:column;gap:2px;padding:6px;text-align:center;font-size:14px}
+.tahta{flex:1 1 0;min-height:260px;width:min(100%,860px);display:grid;grid-template-columns:1fr 24px 1fr;gap:6px;align-items:stretch}
+.taraf{display:grid;grid-template-columns:repeat(var(--s),minmax(0,1fr));grid-template-rows:repeat(var(--r),minmax(0,1fr));gap:6px;padding:8px;border-radius:24px;background:#EDE4D4}.sag{background:#fff;box-shadow:inset 0 0 0 4px var(--cam)}
+.ok{display:grid;place-items:center;color:var(--cam)}.ok svg{width:24px}
+.yuva{display:grid;place-items:center;min-height:0;position:relative}.sag .yuva::before,.sira .yuva::before{content:"";position:absolute;height:min(82%,150px);aspect-ratio:1;max-width:92%;border-radius:50%;border:3px dashed #cfc4b1}
+.pul{position:absolute;inset:0;display:grid;place-items:center;touch-action:none;cursor:grab}.pul svg{width:min(100%,160px);height:min(100%,160px);display:block;pointer-events:none}.pul:disabled{opacity:1}
+.elde{z-index:5;cursor:grabbing;filter:drop-shadow(0 8px 10px rgb(31 45 70/.3))}
+.oturdu{animation:otur .35s ease-out}@keyframes otur{from{transform:scale(.6)}60%{transform:scale(1.150)}}
+.alt-satir{display:flex;align-items:center;justify-content:space-between;width:min(100%,860px);flex:none}.alt-satir p{font-weight:700}.alt-satir b{font-weight:900;font-size:26px}
+.odul-satiri{flex:none;display:flex;align-items:center;gap:10px;background:#FCEBC4;border-radius:18px;padding:4px 18px 4px 14px;font-weight:700}.odul-satiri svg{width:50px}.odul-satiri b{font-weight:900}
+
+.puanlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,900px);margin:auto}.puanlar.n1{grid-template-columns:minmax(0,420px);justify-content:center}
+.puan{background:#fff;border-radius:22px;padding:10px 10px 4px;text-align:center;box-shadow:inset 0 0 0 1.500px var(--cizgi);display:flex;flex-direction:column}
+.kim svg{width:min(100%,104px);margin:0 auto;display:block}.puan h2{font-weight:900;font-size:17px;line-height:1.15;margin:4px 0 0;min-height:2.300em;display:grid;place-items:center}
+.sayi{font-weight:900;font-size:58px;line-height:1.05;font-variant-numeric:tabular-nums}.eksik .sayi{color:#b3301c}
+.cizgi{height:14px;border-radius:9px;background:#EDE4D4;overflow:hidden}.cizgi i{display:block;height:100%;border-radius:9px;background:var(--gunes);transition:width .3s}.tamam .cizgi i{background:#2ea86b}
+.hedefe{font-weight:700;font-size:15px;color:var(--yumusak);margin:3px 0 8px}.tamam{background:#e9f6ee;box-shadow:inset 0 0 0 4px #2ea86b}.tamam .hedefe{color:#1c6b42;font-weight:900}
+.arti-eksi{display:grid;grid-template-columns:2fr 3fr;gap:8px;margin-top:auto}.arti-eksi button{min-height:60px;border-radius:16px;font-size:34px;font-weight:900;line-height:1}.arti{background:var(--cam);color:#fff}.eksi{background:#F9DDD3;color:#a8371f}.arti-eksi button:active{filter:brightness(.92)}
+.sifirla{min-height:46px;font-weight:800;color:var(--yumusak)}
+
+.ust-k{display:grid;gap:8px;justify-items:center;flex:none;max-width:640px}.metin{text-align:center;text-wrap:balance}.metin b{font-weight:900}.kontratli{justify-content:space-between;gap:10px}
+.kontratli .hedef svg{width:52px}
+.orta-k{display:flex;align-items:center;justify-content:center;gap:18px;flex:none;width:100%}.orta-k .daire{width:min(56%,32vh,420px)}.orta-k .kalan{font-size:clamp(34px,10vw,56px);min-width:2.300em}
+.sira{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#fff;border-radius:20px;padding:8px;box-shadow:inset 0 0 0 4px var(--cam)}.sira.n1{grid-template-columns:64px;justify-content:center}.sira.n3{grid-template-columns:repeat(3,64px);justify-content:center}.sira.n8{grid-template-columns:repeat(4,56px);justify-content:center}.sira .yuva{aspect-ratio:1}.sira .yuva::before{height:auto;width:84%}.sira .pul{cursor:default}
+.cift{display:flex;gap:8px}.cift .acik{flex:1;padding:0 6px}.sira.n10{width:min(100%,300px);justify-self:center}
+@media(max-height:700px) and (orientation:portrait){.kontratli{gap:6px}.kontratli .hedef svg{width:40px}.orta-k .daire{width:min(48%,25vh)}.kontratli .yan{gap:6px}.kontratli .buyuk{min-height:52px}.sira{padding:5px}.sira.n10{width:min(100%,250px)}}
+
+.kazandi{position:absolute;inset:0;z-index:9;background:#FCEBC4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;overflow:hidden}.kazandi h2{font-weight:900;font-size:clamp(46px,14vw,84px);line-height:1}.kazandi p{font-size:20px;font-weight:700}.kazandi>svg,.odulu svg{width:min(52vw,34vh,280px);display:block;margin:0 auto}.odulu b{font-weight:900;font-size:26px}.kazandi .ana{max-width:320px;margin-top:12px}
+.kutlama i{position:absolute;top:-20px;width:12px;height:18px;border-radius:4px;animation:yag 2.600s ease-in 1 both}@keyframes yag{to{transform:translateY(110vh) rotate(320deg)}}
+@media(min-width:700px){.hedef svg{width:84px}.puanlar.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.sira.n1{grid-template-columns:110px}.sira.n3{grid-template-columns:repeat(3,110px)}.sira.n8{grid-template-columns:repeat(4,84px)}.sira.n10{width:100%}.kim svg{width:150px}.puan h2{font-size:21px}.sayi{font-size:84px}.yan{width:min(100%,460px)}}
+@media(orientation:landscape) and (max-height:560px){
+.zaman{flex-direction:row;justify-content:center;gap:40px}.zaman .daire{width:auto;height:100%;max-height:none}.zaman .yan{width:260px}
+.kontratli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:safe center;gap:4px 24px}.ust-k{grid-column:1/-1;grid-auto-flow:column;align-items:center}.kontratli .hedef svg{width:30px}.metin{font-size:15px}.orta-k .daire{width:auto;height:48vh}.sira.n1{grid-template-columns:50px}.sira.n3{grid-template-columns:repeat(3,50px)}.sira.n8{grid-template-columns:repeat(8,1fr)}.sira.n10{grid-template-columns:repeat(10,1fr);gap:2px;width:100%}.kontratli .yan{gap:5px}.kontratli .dugmeler{gap:6px}.puanlar{grid-template-columns:repeat(4,minmax(0,1fr))}.puanlar.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.puanlar.n1{grid-template-columns:minmax(0,300px)}.kim svg{width:56px}.puan h2{font-size:15px}.sayi{font-size:40px}.arti-eksi button{min-height:48px}.hedefe{margin:0 0 4px}.sifirla{min-height:44px}
+.tahtali{gap:6px;flex-wrap:nowrap}.tahta{min-height:150px}.tahta .taraf{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}.hedef svg{width:38px}.odul-satiri svg{width:34px}.kazandi>svg,.odulu svg{width:28vh}.kazandi{gap:4px}.kazandi h2{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.kutlama{display:none}.oturdu{animation:none}.cizgi i{transition:none}}
+
+/* Site sayfası */
+[hidden]{display:none!important}
+nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font-weight:800}nav.topbar a{color:var(--gece);text-decoration:none;padding:6px 0}nav.topbar a:first-child{font-size:22px}nav.topbar a:hover{text-decoration:underline}
+.sayfa>h1{font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.05}.lead{font-size:18px;max-width:62ch;margin:10px 0 20px}
+.bilgi{font-size:16px;color:var(--yumusak);max-width:68ch;margin-top:22px}
+button:not(:disabled):hover{filter:brightness(.97)}
+</style>
+</head>
+<body>
+<main class="sayfa" id="liste">
+<nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#davranis">← Tüm araçlar</a></nav>
+<h1>Davranış yönetimi</h1>
+<p class="lead">Öğretmenler, uzmanlar ve aileler için dört araç. Ayarı yetişkin yapar, ekranı öğrenciyle birlikte kullanırsınız.</p>
+<ul class="araclar" id="araclar"></ul>
+<p class="bilgi">Ayarlarınız, puanlar ve eklediğiniz davranışlar yalnızca bu tarayıcıda saklanır.</p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu araçlar, öğretmenler, uzmanlar ve aileler için hazırlanmıştır.</p>
+</main>
+<div id="arac" hidden></div>
+<dialog id="sor" aria-labelledby="sor-b"><h2 id="sor-b">Araçtan çıkılsın mı?</h2><p></p><div class="iki"><button type="button" class="acik" id="kal">Devam et</button><button type="button" class="ana" id="cik">Çık</button></div></dialog>
+<script>
+{
+// Davranış yönetimi panelinin çizimleri: 20 olumlu davranış, 8 ödül, 8 sembol.
+// Çizimler uygulamaya aittir; hepsi 120x120'lik alana göre yazılmıştır.
+const TEN = ['#f3c9a2', '#e2ab7e', '#f7d6b8'], SAC = ['#4a2f22', '#22242e', '#a3632f'], UST = ['#E8664F', '#1F7A72', '#F2B84B', '#5b7fc7'];
+const K = '#1F2D46';
+const kol = (d, r = TEN[0], w = 9) => `<path d="${d}" fill="none" stroke="${r}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cizgi = (d, r = K, w = 3) => kol(d, r, w);
+const el = (x, y, r = TEN[0], b = 7) => `<circle cx="${x}" cy="${y}" r="${b}" fill="${r}"/>`;
+const kutu = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+// Baş: goz = acik | kapali | yan, agiz = gul | duz | acik
+function bas(x, y, r, { ten = 0, sac = 0, uzun = false, goz = 'acik', agiz = 'gul' } = {}) {
+  const s = r / 20, p = n => +(n * s).toFixed(1);
+  return `<g transform="translate(${x} ${y})">${uzun ? `<path d="M${p(-21)} ${p(-2)}Q${p(-25)} ${p(22)} ${p(-15)} ${p(23)}H${p(15)}Q${p(25)} ${p(22)} ${p(21)} ${p(-2)}Z" fill="${SAC[sac]}"/>` : ''}
+  <circle cx="${p(-19)}" cy="${p(3)}" r="${p(4)}" fill="${TEN[ten]}"/><circle cx="${p(19)}" cy="${p(3)}" r="${p(4)}" fill="${TEN[ten]}"/>
+  <circle r="${r}" fill="${TEN[ten]}"/><path d="M${p(-20.500)} ${p(-1)}C${p(-23)} ${p(-27)} ${p(23)} ${p(-27)} ${p(20.500)} ${p(-1)}Q${p(14)} ${p(-3)} ${p(10)} ${p(-10)}Q${p(-4)} ${p(-3)} ${p(-20.500)} ${p(-1)}Z" fill="${SAC[sac]}"/>
+  ${goz === 'kapali' ? cizgi(`M${p(-11)} ${p(3)}q${p(3.500)} ${p(4)} ${p(7)} 0M${p(4)} ${p(3)}q${p(3.500)} ${p(4)} ${p(7)} 0`, K, p(2.400)) : `<circle cx="${p(goz === 'yan' ? -3 : -7.500)}" cy="${p(3)}" r="${p(2.500)}" fill="${K}"/><circle cx="${p(goz === 'yan' ? 11 : 7.500)}" cy="${p(3)}" r="${p(2.500)}" fill="${K}"/>`}
+  ${agiz === 'acik' ? `<ellipse cx="${goz === 'yan' ? p(4) : 0}" cy="${p(11.500)}" rx="${p(4)}" ry="${p(3.500)}" fill="#8f2f2a"/>` : cizgi(agiz === 'gul' ? `M${p(-6)} ${p(10)}q${p(6)} ${p(6)} ${p(12)} 0` : `M${p(-5)} ${p(12)}h${p(10)}`, K, p(2.400))}</g>`;
+}
+const govde = (x, y, w, h, r) => `<path d="M${x - w / 2} ${y + h}V${y + 14}Q${x - w / 2} ${y} ${x - w / 2 + 14} ${y}H${x + w / 2 - 14}Q${x + w / 2} ${y} ${x + w / 2} ${y + 14}V${y + h}Z" fill="${UST[r]}"/>`;
+const tamam = (x, y, r = 12) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2ea86b"/>${cizgi(`M${x - r * .45} ${y}l${r * .33} ${r * .38} ${r * .6} ${-r * .72}`, '#fff', r * .27)}`;
+const balon = (x, y, w, h, yon = 'sol') => `<path d="M${x + 8} ${y}H${x + w - 8}q8 0 8 8V${y + h - 8}q0 8-8 8H${yon === 'sol' ? `${x + 24}l-10 10V${y + h}H${x + 8}` : `${x + w - 14}v10l-10-10H${x + 8}`}q-8 0-8-8V${y + 8}q0-8 8-8Z" fill="#fff" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/>`;
+const yazi = (x, y, b, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${b}" fill="${K}">${t}</text>`;
+const masa = y => kutu(4, y, 112, 11, 5, '#c98a4b') + kutu(14, y + 11, 9, 30, 2, '#a86f38') + kutu(97, y + 11, 9, 30, 2, '#a86f38');
+const zemin = '<path d="M6 112H114" stroke="#cdbfa8" stroke-width="4" stroke-linecap="round"/>';
+const ayakta = (x, y, s, o, u, pant = '#3d5a80') => `<g transform="translate(${x} ${y}) scale(${s})">${kol('M-7 62V88M7 62V88', pant, 11)}${kol('M-7 91h-4M7 91h4', K, 8)}${govde(0, 24, 32, 42, u)}${bas(0, 6, 17, o)}</g>`;
+const sandalye = '<path d="M34 50V110M34 84H74V110" fill="none" stroke="#a86f38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+const oturan = (o, u) => sandalye + govde(51, 48, 27, 34, u) + kol('M50 79H76V101', '#3d5a80', 13) + kol('M77 106h7', K, 9) + bas(51, 28, 18, o);
+
+const DAVRANISLAR = [
+  { id: 'eller', ad: 'Ellerini güzel tutma', c: govde(60, 52, 50, 50, 0) + bas(60, 32, 21) + masa(92) + kol('M38 66Q28 86 52 88', UST[0], 12) + kol('M82 66Q92 86 68 88', UST[0], 12) + `<ellipse cx="60" cy="87" rx="15" ry="8" fill="${TEN[0]}"/>` + cizgi('M54 84l3 6M60 83l2 7M66 84l1 5', '#c58f63', 1.800) },
+  { id: 'calisma', ad: 'Dersi güzel çalışma', c: govde(60, 48, 48, 50, 1) + bas(60, 29, 20, { sac: 1 }) + kol('M39 60Q22 74 32 86', UST[1], 11) + kol('M81 60Q100 72 86 80', UST[1], 11) + masa(94) + `<path d="M28 93l7-21h44l5 21z" fill="#fff" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/>` + cizgi('M41 79h20M39 86h15', '#9aa6ba', 2.400) + cizgi('M88 62L68 87', '#F2B84B', 5) + cizgi('M68 87l1.500-2', K, 5) + el(81, 77) + el(31, 87) },
+  { id: 'oturma', ad: 'Yerinde oturma', c: zemin + oturan({ ten: 2, sac: 2, goz: 'yan' }, 3) + kol('M52 58L68 74', UST[3], 9) + el(70, 75, TEN[2], 5.500) + tamam(97, 30) },
+  { id: 'sakin', ad: 'Sakin kalma', c: govde(60, 58, 54, 62, 2) + bas(60, 36, 23, { goz: 'kapali', uzun: true }) + kol('M36 76Q32 100 54 94', UST[2], 12) + kol('M84 76Q88 100 66 94', UST[2], 12) + el(55, 93) + el(66, 93) + cizgi('M96 40q8-6 14 0M94 50q10-7 18 0M10 40q6-6 14 0M8 50q8-7 18 0', '#6fb7c9', 3.500) },
+  { id: 'konusma', ad: 'Güzel konuşma', c: govde(42, 66, 50, 54, 3) + bas(42, 46, 21, { ten: 1, sac: 1, goz: 'yan', agiz: 'acik' }) + balon(64, 8, 50, 32) + cizgi('M75 20h28M75 28h18', '#1F7A72', 4) },
+  { id: 'tukuruk', ad: 'Tükürüğünü ağzında tutma', c: `<path d="M22 120q4-22 38-22t38 22z" fill="${UST[1]}"/>` + bas(60, 58, 42, { agiz: 'gul' }) + `<circle cx="34" cy="74" r="6" fill="#ee9f88" opacity=".6"/><circle cx="86" cy="74" r="6" fill="#ee9f88" opacity=".6"/>` + tamam(98, 98, 15) },
+  { id: 'sinifta', ad: 'Sınıfta kalma', c: `<path d="M10 112V22L60 6l50 16v90z" fill="#fff" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>` + kutu(24, 28, 50, 26, 3, '#2f6b55') + cizgi('M32 37h22M32 45h14', '#fff', 2.500) + kutu(84, 60, 18, 50, 2, '#a86f38') + '<circle cx="88" cy="86" r="2" fill="#F2B84B"/>' + ayakta(50, 52, .62, { sac: 2 }, 0) + zemin },
+  { id: 'yanimda', ad: 'Yanımda yürüme', c: zemin + ayakta(40, 14, 1.02, { sac: 1, uzun: true }, 1, '#4a4a68') + ayakta(86, 44, .72, { sac: 0 }, 2) + kol('M53 48Q62 62 66 72', UST[1], 8) + kol('M78 70Q72 74 66 74', UST[2], 7) + el(66, 74, TEN[0], 6) },
+  { id: 'dinleme', ad: 'Dinleme', c: govde(56, 66, 54, 54, 2) + bas(56, 42, 24, { ten: 1, sac: 1 }) + kol('M80 82Q100 70 86 50', UST[2], 11) + el(84, 47, TEN[1], 8) + cizgi('M97 34q7 9 0 20M105 28q11 15 0 32', '#1F7A72', 3.500) },
+  { id: 'yonerge', ad: 'Söyleneni yapma', c: zemin + ayakta(28, 16, 1, { sac: 1, goz: 'yan', agiz: 'acik' }, 3, '#4a4a68') + kol('M40 50L58 46', UST[3], 8) + el(61, 45, TEN[0], 5) + ayakta(88, 50, .65, { sac: 2, uzun: true }, 0) + tamam(94, 24, 13) },
+  { id: 'bekleme', ad: 'Sırasını bekleme', c: zemin + ayakta(22, 48, .68, { sac: 1 }, 1) + ayakta(58, 48, .68, { sac: 0, uzun: true }, 0) + ayakta(94, 48, .68, { ten: 1, sac: 1 }, 3) + `<circle cx="58" cy="19" r="14" fill="#fff" stroke="${K}" stroke-width="3"/>` + cizgi('M58 11v8l6 4', '#E8664F', 3) },
+  { id: 'parmak', ad: 'Parmak kaldırma', c: govde(54, 62, 50, 58, 0) + bas(54, 41, 21, { ten: 2, sac: 2 }) + kol('M76 76Q92 70 92 42', UST[0], 12) + el(92, 34, TEN[2], 8) + kol('M92 32V14', TEN[2], 6.500) },
+  { id: 'yardim', ad: 'Yardım isteme', c: govde(38, 68, 46, 52, 1) + bas(38, 48, 20, { sac: 0, uzun: true, goz: 'yan', agiz: 'acik' }) + balon(44, 4, 72, 26) + yazi(80, 22, 14, 'Yardım et') + kol('M58 82Q76 84 82 68', UST[1], 11) + el(84, 64, TEN[0], 7.500) + kol('M80 60v-7M85 59v-9M90 61v-7', TEN[0], 3.800) },
+  { id: 'mola', ad: 'Mola isteme', c: govde(60, 58, 52, 62, 3) + bas(60, 33, 21, { ten: 1, sac: 1 }) + kutu(36, 72, 48, 38, 6, '#fff') + `<rect x="36" y="72" width="48" height="38" rx="6" fill="none" stroke="${K}" stroke-width="2.500"/>` + kutu(50, 78, 6, 13, 2, '#E8664F') + kutu(64, 78, 6, 13, 2, '#E8664F') + yazi(60, 105, 12, 'Mola') + el(35, 94, TEN[1]) + el(85, 94, TEN[1]) },
+  { id: 'izin', ad: 'Kalkmadan önce izin isteme', c: zemin + `<g transform="translate(-14 0)">${oturan({ sac: 1, goz: 'yan', agiz: 'acik' }, 0)}${kol('M56 58L74 56 78 42', UST[0], 9)}${el(78, 38, TEN[0], 5.500)}</g>` + balon(66, 4, 50, 28) + yazi(91, 16, 9.500, 'Kalkabilir') + yazi(91, 26.500, 9.500, 'miyim?') },
+  { id: 'bitirme', ad: 'İşini bitirme', c: kutu(24, 12, 64, 92, 7, '#fff') + `<rect x="24" y="12" width="64" height="92" rx="7" fill="none" stroke="${K}" stroke-width="3"/>` + kutu(42, 6, 28, 12, 5, '#c98a4b') + [36, 56, 76].map(y => tamam(39, y, 7.500) + cizgi(`M53 ${y}h24`, '#9aa6ba', 4)).join('') + '<path d="M92 72l6 12.500 13.500 2-10 9.500 2.500 13.500L92 103l-12 6.500 2.500-13.500-10-9.500 13.500-2z" fill="#F2B84B" stroke="#b77f12" stroke-width="2.500" stroke-linejoin="round"/>' },
+  { id: 'paylasma', ad: 'Paylaşma', c: govde(26, 66, 36, 54, 0) + govde(94, 66, 36, 54, 1) + bas(26, 45, 18, { goz: 'yan' }) + `<g transform="translate(94 45) scale(-1 1)">${bas(0, 0, 18, { ten: 1, sac: 1, uzun: true, goz: 'yan' })}</g>` + kol('M34 82L48 88', UST[0], 9) + kol('M86 82L72 88', UST[1], 9) + '<circle cx="60" cy="82" r="13" fill="#F2B84B"/>' + cizgi('M48 78q12 8 24 0M60 69v26', '#fff', 2.500) + el(48, 90, TEN[0], 5.500) + el(72, 90, TEN[1], 5.500) },
+  { id: 'selam', ad: 'Selam verme', c: govde(48, 66, 50, 54, 2) + bas(48, 45, 21, { sac: 2 }) + kol('M70 80Q88 78 88 56', UST[2], 11) + el(88, 48, TEN[0], 8) + kol('M82 43l-2-7M87 41v-9M92 42l3-7', TEN[0], 4) + cizgi('M103 38q5 8 1 17M75 30q-3 5-2 11', '#1F7A72', 3) + yazi(60, 14, 14, 'Merhaba!') },
+  { id: 'esya', ad: 'Eşyaları güzel kullanma', c: govde(60, 56, 50, 64, 1) + bas(60, 33, 21, { ten: 2, sac: 2, uzun: true }) + `<path d="M60 78Q46 70 32 76V104Q46 98 60 106Q74 98 88 104V76Q74 70 60 78Z" fill="#fff" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/>` + cizgi('M60 78v28', K, 2.500) + cizgi('M39 83q7-3 14 0M39 90q7-3 14 0M67 83q7-3 14 0M67 90q7-3 14 0', '#9aa6ba', 2.200) + el(32, 94, TEN[2]) + el(88, 94, TEN[2]) },
+  { id: 'toplama', ad: 'Eşyaları toplama', c: zemin + `<path d="M46 72h64l-6 38H52z" fill="#5b7fc7"/>` + kutu(42, 68, 72, 9, 4, '#4769ad') + kutu(56, 50, 16, 18, 2, '#F2B84B') + '<circle cx="84" cy="58" r="10" fill="#E8664F"/><path d="M94 68l8-14 9 14z" fill="#2ea86b"/>' + ayakta(22, 28, .9, { sac: 0, goz: 'yan' }, 0) + kol('M32 58L54 46', UST[0], 8) + el(58, 45, TEN[0], 5.500) },
+];
+
+const ODULLER = [
+  { id: 'oyuncak', ad: 'Oyuncak', c: kutu(12, 50, 96, 34, 12, '#E8664F') + '<path d="M32 52l12-22h32l14 22z" fill="#5b7fc7"/><path d="M48 36h10v14H40zM63 36h9l9 14H63z" fill="#dff1f7"/>' + '<circle cx="36" cy="86" r="13" fill="#1F2D46"/><circle cx="84" cy="86" r="13" fill="#1F2D46"/><circle cx="36" cy="86" r="5" fill="#fff"/><circle cx="84" cy="86" r="5" fill="#fff"/>' },
+  { id: 'tablet', ad: 'Tablet', c: kutu(12, 24, 96, 72, 10, K) + kutu(20, 32, 80, 56, 4, '#bfe3ec') + '<path d="M50 46v28l24-14z" fill="#E8664F"/>' },
+  { id: 'muzik', ad: 'Müzik', c: '<path d="M44 26l48-10v14L44 40z" fill="#1F7A72"/>' + cizgi('M46 32V88M90 22V78', '#1F7A72', 6) + '<ellipse cx="35" cy="90" rx="14" ry="11" fill="#1F7A72"/><ellipse cx="79" cy="80" rx="14" ry="11" fill="#1F7A72"/>' },
+  { id: 'park', ad: 'Park', c: zemin + cizgi('M24 112L40 28H80L96 112', '#5b7fc7', 6) + cizgi('M50 30V84M72 30V84', '#8a92a3', 3) + kutu(44, 82, 34, 8, 3, '#E8664F') + '<circle cx="101" cy="22" r="11" fill="#F2B84B"/>' },
+  { id: 'kitap', ad: 'Kitap', c: `<path d="M60 34Q40 22 12 30V92Q40 84 60 98Q80 84 108 92V30Q80 22 60 34Z" fill="#fff" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>` + cizgi('M60 34v62', K, 3.500) + '<circle cx="36" cy="54" r="11" fill="#F2B84B"/>' + cizgi('M74 48q11-4 22 0M74 60q11-4 22 0M74 72q11-4 22 0M25 76q11-3 22 1', '#9aa6ba', 3.500) },
+  { id: 'resim', ad: 'Resim', c: '<path d="M60 16c30 0 50 17 50 40 0 17-13 23-25 23-10 0-13 4-11 11 2 10-4 16-14 16C30 106 10 86 10 60S30 16 60 16z" fill="#e6c79c"/>' + [[36, 50, '#E8664F'], [58, 36, '#F2B84B'], [83, 48, '#5b7fc7'], [36, 76, '#2ea86b']].map(([x, y, r]) => el(x, y, r, 9)).join('') },
+  { id: 'atistirmalik', ad: 'Atıştırmalık', c: '<circle cx="62" cy="62" r="42" fill="#d99c5b"/><circle cx="62" cy="62" r="42" fill="none" stroke="#b77838" stroke-width="4"/>' + [[46, 46], [74, 42], [84, 66], [60, 66], [42, 74], [68, 88]].map(([x, y]) => el(x, y, '#5a3420', 5.500)).join('') },
+  { id: 'saklambac', ad: 'Birlikte oyun', c: ayakta(36, 18, .95, { sac: 1, uzun: true }, 2) + ayakta(84, 18, .95, { ten: 1, sac: 1 }, 3) + zemin + kol('M50 56L60 62 70 56', TEN[0], 7) },
+];
+
+const SEMBOLLER = [
+  { id: 'yildiz', ad: 'Yıldız', c: '<path d="M60 14l14 29 32 4.500-23 22.500 5.500 32L60 87l-28.500 15 5.500-32L14 47.500 46 43z" fill="#F2B84B" stroke="#b77f12" stroke-width="5" stroke-linejoin="round"/>' },
+  { id: 'kalp', ad: 'Kalp', c: '<path d="M60 102C22 76 14 58 16 42c3-22 32-26 44-5 12-21 41-17 44 5 2 16-6 34-44 60z" fill="#E8664F" stroke="#b23c28" stroke-width="5" stroke-linejoin="round"/>' },
+  { id: 'gunes', ad: 'Gülen yüz', c: '<circle cx="60" cy="60" r="45" fill="#ffd34d" stroke="#c98f13" stroke-width="5"/><circle cx="45" cy="50" r="6" fill="#1F2D46"/><circle cx="75" cy="50" r="6" fill="#1F2D46"/>' + cizgi('M38 70q22 22 44 0', K, 6) },
+  { id: 'araba', ad: 'Araba', c: ODULLER[0].c.replace('#E8664F', '#2e7fd0').replace('#5b7fc7', '#1d5796') },
+  { id: 'cicek', ad: 'Çiçek', c: [0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="60" cy="31" rx="15" ry="20" fill="#e58ab0" stroke="#b0507b" stroke-width="3" transform="rotate(${a} 60 60)"/>`).join('') + '<circle cx="60" cy="60" r="15" fill="#F2B84B"/>' },
+  { id: 'roket', ad: 'Roket', c: '<path d="M60 8c20 16 24 44 18 72H42c-6-28-2-56 18-72z" fill="#fff" stroke="#1F2D46" stroke-width="5" stroke-linejoin="round"/><path d="M42 58L24 84l20-2zM78 58l18 26-20-2z" fill="#E8664F"/><circle cx="60" cy="44" r="10" fill="#6fb7c9" stroke="#1F2D46" stroke-width="4"/><path d="M48 86h24l-12 26z" fill="#F2B84B"/>' },
+  { id: 'dinozor', ad: 'Dinozor', c: '<path d="M10 92q20-4 26-24 8-22 32-20V32q0-16 18-16h10q14 0 14 14v8q0 8-10 8H90v24q0 18-14 26v14H64V98H50v12H38V98q-16 4-28-6z" fill="#4fae6f" stroke="#26713f" stroke-width="4.500" stroke-linejoin="round"/><circle cx="90" cy="29" r="4" fill="#1F2D46"/><path d="M34 62l-6-13 14 4zM48 49l-2-15 13 9z" fill="#F2B84B"/>' },
+  { id: 'top', ad: 'Top', c: '<circle cx="60" cy="60" r="45" fill="#fff"/><path d="M60 15a45 45 0 0 1 39 22.500L60 60z" fill="#E8664F"/><path d="M99 82.500A45 45 0 0 1 60 105V60z" fill="#2e7fd0"/><path d="M21 82.500a45 45 0 0 1 0-45L60 60z" fill="#F2B84B"/><circle cx="60" cy="60" r="45" fill="none" stroke="#1F2D46" stroke-width="5"/><circle cx="60" cy="60" r="8" fill="#1F2D46"/>' },
+];
+const OZEL = '<circle cx="60" cy="60" r="44" fill="#fff" stroke="#1F7A72" stroke-width="5"/>' + tamam(60, 60, 28);
+const ciz = (c, ad = '') => `<svg viewBox="0 0 120 120" ${ad ? `role="img" aria-label="${ad}"` : 'aria-hidden="true"'}>${c}</svg>`;
+
+// Davranış yönetimi: görsel zamanlayıcı, sembol tahtası, puan sayacı, davranış kontratı.
+// Her araç önce uygulayıcının ayar ekranını, sonra öğrenciye gösterilen ekranı açar.
+
+const ARACLAR = [
+  { id: 'zaman', ad: 'Görsel zamanlayıcı', renk: '#F9DDD3', ozet: 'Kırmızı daire dolarak süreyi gösterir.',
+    not: 'Süreyi siz belirlersiniz. Daire süre boyunca kırmızıyla dolar; isterseniz dolu başlayıp boşalır.',
+    ikon: '<circle cx="32" cy="32" r="27" fill="#fff" stroke="#1F2D46" stroke-width="4"/><path d="M32 32V10a22 22 0 1 1-22 22z" fill="#E0352B"/><circle cx="32" cy="32" r="3.500" fill="#1F2D46"/>' },
+  { id: 'tahta', ad: 'Sembol tahtası', renk: '#FCEBC4', ozet: 'Semboller soldan sağa geçer, sağ taraf dolunca kazanır.',
+    not: 'Davranışı görür görmez sembolü verin ve nedenini söyleyin: “Yerinde oturdun, bir yıldız.” Yeni başlayan öğrencide az sembol seçin.',
+    ikon: '<rect x="4" y="10" width="24" height="44" rx="5" fill="#fff"/><rect x="34" y="10" width="26" height="44" rx="5" fill="#fff" stroke="#1F7A72" stroke-width="3"/><g fill="#F2B84B" stroke="#b77f12" stroke-width="1.500"><circle cx="16" cy="22" r="6"/><circle cx="47" cy="22" r="6"/><circle cx="47" cy="42" r="6"/></g><circle cx="16" cy="42" r="6" fill="none" stroke="#c9bfae" stroke-width="2" stroke-dasharray="3 3"/>' },
+  { id: 'puan', ad: 'Puan sayacı', renk: '#D5E9E4', ozet: 'Her davranışa ayrı artı ve eksi puan verilir.',
+    not: 'Her davranışın puanı ayrı sayılır. Puanlar siz sıfırlayana kadar bu cihazda durur.',
+    ikon: '<rect x="4" y="8" width="26" height="48" rx="6" fill="#fff"/><rect x="34" y="8" width="26" height="48" rx="6" fill="#fff"/><g font-family="Nunito,sans-serif" font-weight="900" font-size="19" text-anchor="middle" fill="#1F2D46"><text x="17" y="30">7</text><text x="47" y="30">4</text></g><circle cx="17" cy="44" r="7.500" fill="#1F7A72"/><circle cx="47" cy="44" r="7.500" fill="#1F7A72"/><path d="M17 40v8M13 44h8M47 40v8M43 44h8" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>' },
+  { id: 'kontrat', ad: 'Davranış kontratı', renk: '#DDE3F3', ozet: 'Süre doldukça sembol kazanılır, semboller tamamlanınca ödül gelir.',
+    not: 'Başlamadan önce kontratı öğrenciyle birlikte okuyun. Süre içinde davranış bozulursa “Süreyi baştan al” düğmesini kullanın; kazanılmış semboller kalır.',
+    ikon: '<rect x="8" y="5" width="48" height="54" rx="6" fill="#fff"/><circle cx="32" cy="25" r="13" fill="#fff" stroke="#1F2D46" stroke-width="3"/><path d="M32 25V14.500A10.500 10.500 0 0 1 32 35.500z" fill="#E0352B"/><g fill="#F2B84B" stroke="#b77f12" stroke-width="1.500"><circle cx="18" cy="49" r="4.500"/><circle cx="32" cy="49" r="4.500"/></g><circle cx="46" cy="49" r="4.500" fill="none" stroke="#c9bfae" stroke-width="2"/>' },
+];
+const SAYILAR = [1, 3, 5, 8, 10], HEDEFLER = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+const HAZIR = [[10, '10 sn'], [30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [300, '5 dk'], [600, '10 dk'], [900, '15 dk'], [1800, '30 dk']];
+const VARSAYILAN = {
+  zaman: { sure: 60, yon: 'dol', ses: true },
+  tahta: { sayi: 5, sembol: 'yildiz', secili: ['oturma'], odul: 'oyuncak', ses: true },
+  puan: { hedef: 10, secili: ['eller', 'calisma'], ses: true },
+  kontrat: { sure: 30, sayi: 5, sembol: 'yildiz', secili: ['oturma'], odul: 'oyuncak', verme: 'oto', ses: true },
+};
+const COK = { tahta: 2, puan: 4, kontrat: 3 };
+const kacis = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const sureYaz = s => { const d = Math.floor(s / 60), n = s % 60; return [d && `${d} dakika`, n && `${n} saniye`].filter(Boolean).join(' '); };
+const saat = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const bul = (l, id) => l.find(x => x.id === id);
+
+// Ses: kısa ve yumuşak; ani ses yok.
+let ac = null;
+function sesHazir() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume();
+  } catch (e) { ac = null; }
+}
+function cal(notalar) {
+  if (!ac) return;
+  notalar.forEach(([f, t, u = .5]) => {
+    const o = ac.createOscillator(), g = ac.createGain(), b = ac.currentTime + t;
+    o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, b); g.gain.linearRampToValueAtTime(.22, b + .04); g.gain.exponentialRampToValueAtTime(.0001, b + u);
+    o.connect(g).connect(ac.destination); o.start(b); o.stop(b + u);
+  });
+}
+const SES = { sembol: [[660, 0], [880, .12]], bitti: [[523, 0, .9], [659, .25, .9], [784, .5, 1.200]], kazandi: [[523, 0], [659, .15], [784, .3], [1047, .45, 1.100]], arti: [[740, 0, .22]], eksi: [[330, 0, .22]] };
+
+// Daire: f = 0..1 arası kırmızı alan, saat 12'den saat yönünde.
+const dilim = f => f <= 0 ? '' : f >= .9999 ? 'M100 18a82 82 0 1 1-.01 0z'
+  : `M100 100V18A82 82 0 ${f > .5 ? 1 : 0} 1 ${(100 + 82 * Math.sin(f * 2 * Math.PI)).toFixed(2)} ${(100 - 82 * Math.cos(f * 2 * Math.PI)).toFixed(2)}z`;
+const daire = () => `<svg class="daire" viewBox="0 0 200 200" role="img" aria-label="Süre dairesi"><circle cx="100" cy="100" r="95" fill="#fff" stroke="#1F2D46" stroke-width="6"/><path id="dilim" fill="#E0352B"/>${Array.from({ length: 12 }, (_, i) => `<path d="M100 ${i % 3 ? 14 : 12}v${i % 3 ? 7 : 13}" stroke="#1F2D46" stroke-width="${i % 3 ? 2.500 : 4}" stroke-linecap="round" transform="rotate(${i * 30} 100 100)"/>`).join('')}<circle cx="100" cy="100" r="7" fill="#1F2D46"/></svg>`;
+
+// Süre gerçek saatten hesaplanır; ekran kapanıp açılsa da kaymaz.
+function saatKur(sure, ciz_, bitti) {
+  let gecen = 0, bas = 0, kare = 0;
+  const top = sure * 1000, simdi = () => bas ? gecen + Date.now() - bas : gecen;
+  const dur = () => { gecen = Math.min(top, simdi()); bas = 0; cancelAnimationFrame(kare); };
+  const adim = () => { const g = simdi(); ciz_(Math.min(1, g / top), Math.max(0, top - g)); if (g >= top) { dur(); bitti(); } else kare = requestAnimationFrame(adim); };
+  return {
+    baslat() { if (!bas && gecen < top) { bas = Date.now(); adim(); } }, dur,
+    sifirla() { dur(); gecen = 0; ciz_(0, top); }, get acik() { return !!bas; }, get basladi() { return simdi() > 0; },
+  };
+}
+
+function aracAc(id, { kok, depo, GERI, cikis }) {
+  const A = bul(ARACLAR, id), a = { ...VARSAYILAN[id], ...depo.al('arac-' + id, {}) };
+  let ozel = depo.al('davranis-ozel', []), ekranda = 'ayar', saati = null, mesgul = () => false, zamanlar = [];
+  const sakla = () => depo.koy('arac-' + id, a);
+  const dav = d => bul(DAVRANISLAR, d) || (x => x && { ...x, ad: kacis(x.ad), c: OZEL })(bul(ozel, d));
+  if (a.secili) a.secili = a.secili.filter(dav);
+  const seciliDav = () => a.secili.map(dav);
+  const $ = s => kok.querySelector(s);
+  const sonra = (f, ms) => zamanlar.push(setTimeout(f, ms));
+  const temizle = () => { if (saati) saati.dur(); saati = null; zamanlar.forEach(clearTimeout); zamanlar = []; mesgul = () => false; };
+  const ses = k => a.ses && cal(SES[k]);
+
+  // ---------- ayar ekranı ----------
+  const secenek = (ad, deger, l) => `<div class="secenek" role="group">${l.map(([v, t]) => `<button type="button" data-${ad}="${v}" aria-pressed="${v === deger}">${t}</button>`).join('')}</div>`;
+  const resimli = (ad, l, secili, tur) => `<div class="resimli ${tur}" role="group">${l.map(x => `<button type="button" data-${ad}="${x.id}" aria-pressed="${secili.includes(x.id)}">${x.c ? ciz(x.c) : ''}<span>${x.ad}</span></button>`).join('')}</div>`;
+  const adimli = (ad, deger, birim) => `<div class="adimli"><button type="button" data-ad="${ad}" data-y="-1" aria-label="${birim} azalt">−</button><output><b>${deger}</b> ${birim}</output><button type="button" data-ad="${ad}" data-y="1" aria-label="${birim} artır">+</button></div>`;
+  const alan = (b, i, n = '') => `<section class="alan"><h2>${b}</h2>${n && `<p>${n}</p>`}${i}</section>`;
+  const sureAlani = () => alan(id === 'kontrat' ? 'Bir sembol için süre' : 'Süre', `<div class="ikili">${adimli('dk', Math.floor(a.sure / 60), 'dk')}${adimli('sn', a.sure % 60, 'sn')}</div>${secenek('sure', a.sure, HAZIR)}`);
+
+  function ayar(koru) {
+    temizle(); ekranda = 'ayar';
+    const y = koru ? scrollY : 0, b = [];
+    if ('sure' in a) b.push(sureAlani());
+    if (id === 'zaman') b.push(alan('Daire', secenek('yon', a.yon, [['dol', 'Dolsun'], ['bos', 'Boşalsın']])));
+    if ('sayi' in a) b.push(alan('Kaç sembol?', secenek('sayi', a.sayi, SAYILAR.map(n => [n, n]))));
+    if ('hedef' in a) b.push(alan('Puan hedefi', secenek('hedef', a.hedef, HEDEFLER.map(n => [n, n]))));
+    if (COK[id]) b.push(alan('Hedef davranış', resimli('dav', [...DAVRANISLAR, ...ozel.map(x => dav(x.id))], a.secili, 'dav') +
+      `<form class="ekle"><input id="yeni-dav" maxlength="40" placeholder="Başka bir davranış yazın" aria-label="Başka bir davranış" autocomplete="off"><button class="acik">Ekle</button></form>`,
+      id === 'puan' ? 'En az 1, en çok 4 davranış seçin. Her biri ayrı sayılır.' : `En çok ${COK[id]} davranış seçin.`));
+    if ('sembol' in a) b.push(alan('Sembol', resimli('sembol', SEMBOLLER, [a.sembol], 'kucuk')));
+    if ('odul' in a) b.push(alan('Ne kazanacak?', resimli('odul', [...ODULLER, { id: '', ad: 'Ödül gösterme' }], [a.odul], 'kucuk')));
+    if ('verme' in a) b.push(alan('Süre dolunca', secenek('verme', a.verme, [['oto', 'Sembol kendiliğinden gelsin'], ['ben', 'Sembolü ben vereyim']])));
+    b.push(alan('Ses', secenek('ses', a.ses, [[true, 'Açık'], [false, 'Kapalı']])));
+    kok.innerHTML = `<div class="sayfa kartsayfa arac"><div class="ust"><button type="button" class="geri" data-is="cik">${GERI}Davranış yönetimi</button></div><h1>${A.ad}</h1><p class="aciklama">${A.not}</p>${b.join('')}
+      <div class="alt"><button type="button" class="ana buyuk" data-is="basla">${id === 'puan' && Object.values(depo.al('puanlar', {})).some(Boolean) ? 'Puanlara git' : 'Başla'}</button></div></div>`;
+    scrollTo(0, y); denetle();
+  }
+  const denetle = () => { const b = $('[data-is=basla]'); if (b) b.disabled = id === 'puan' && !a.secili.length; };
+
+  function ayarTik(b) {
+    const d = b.dataset;
+    if (d.ad) {
+      const dk = Math.floor(a.sure / 60), sn = a.sure % 60, y = +d.y;
+      a.sure = d.ad === 'dk' ? Math.min(60, Math.max(0, dk + y)) * 60 + sn : dk * 60 + (sn + y * 5 + 60) % 60;
+      a.sure = Math.min(3600, Math.max(5, a.sure));
+    } else if (d.sure) a.sure = +d.sure;
+    else if (d.sayi) a.sayi = +d.sayi;
+    else if (d.hedef) a.hedef = +d.hedef;
+    else if (d.yon) a.yon = d.yon;
+    else if (d.verme) a.verme = d.verme;
+    else if (d.ses) a.ses = d.ses === 'true';
+    else if (d.sembol) a.sembol = d.sembol;
+    else if ('odul' in d) a.odul = d.odul;
+    else if (d.dav) sec(d.dav);
+    else return;
+    const iz = [...b.attributes].filter(x => x.name.startsWith('data-')).map(x => `[${x.name}="${x.value}"]`).join('');
+    sakla(); ayar(true); const e = $(iz); if (e) e.focus({ preventScroll: true });
+  }
+  function sec(d) {
+    if (a.secili.includes(d)) a.secili = a.secili.filter(x => x !== d);
+    else a.secili = [...a.secili, d].slice(-COK[id]);
+  }
+
+  // ---------- öğrenciye gösterilen ekran ----------
+  const cerceve = (ic, sinif = '') => { kok.innerHTML = `<div class="oyun arac-ekran"><div class="cubuk"><button type="button" class="geri" data-is="cik">${GERI}Çık</button><b>${A.ad}</b><button type="button" class="ayarla" data-is="ayar">Ayarlar</button></div><div class="alan-ic ${sinif}">${ic}</div></div>`; };
+  const hedefSatiri = () => a.secili.length ? `<div class="hedef">${seciliDav().map(x => `<div>${ciz(x.c)}<b>${x.ad}</b></div>`).join('')}</div>` : '';
+  const odul = () => bul(ODULLER, a.odul);
+  const pul = () => ciz(bul(SEMBOLLER, a.sembol).c);
+
+  function kazandi(metin, tekrar) {
+    mesgul = () => false; ses('kazandi');
+    const o = 'odul' in a && odul(), k = document.createElement('div');
+    k.className = 'kazandi'; k.setAttribute('role', 'status');
+    k.innerHTML = `<div class="kutlama" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#E8664F', '#F2B84B', '#1F7A72', '#5b7fc7'][i % 4]};animation-delay:${(i * 7 % 11) / 10}s"></i>`).join('')}</div><h2>Kazandın!</h2><p>${metin}</p>${o ? `<div class="odulu">${ciz(o.c)}<b>${o.ad}</b></div>` : pul()}<button type="button" class="ana buyuk" data-is="${tekrar}">Yeniden başla</button>`;
+    $('.arac-ekran').append(k); k.querySelector('button').focus({ preventScroll: true });
+  }
+
+  // Görsel zamanlayıcı
+  function zaman() {
+    cerceve(`${daire()}<div class="yan"><p class="kalan" id="kalan"></p><p class="durum" id="durum" role="status"></p><div class="dugmeler"><button type="button" class="ana buyuk" data-is="oynat" id="oynat">Başlat</button><button type="button" class="acik" data-is="bastan">Baştan al</button></div></div>`, 'zaman');
+    saati = saatKur(a.sure, (f, k) => { $('#dilim').setAttribute('d', dilim(a.yon === 'dol' ? f : 1 - f)); $('#kalan').textContent = saat(k); }, () => { ses('bitti'); $('#durum').textContent = 'Süre doldu'; dugme(); });
+    mesgul = () => saati && saati.acik;
+    saati.sifirla();
+  }
+  const dugme = () => { const b = $('#oynat'); if (!b) return; b.textContent = saati.acik ? 'Duraklat' : saati.basladi && $('#kalan').textContent !== '0:00' ? 'Devam et' : 'Başlat'; b.disabled = $('#kalan').textContent === '0:00'; };
+
+  // Sembol tahtası
+  let verilen = 0;
+  function tahta() {
+    verilen = 0;
+    cerceve(`${hedefSatiri()}<div class="tahta" style="--s:${a.sayi > 5 ? 2 : 1};--r:${a.sayi > 5 ? a.sayi / 2 : a.sayi}"><div class="taraf sol" aria-label="Verilecek semboller">${Array.from({ length: a.sayi }, (_, i) => `<div class="yuva"><button type="button" class="pul" data-pul="${i}" aria-label="Sembolü ver">${pul()}</button></div>`).join('')}</div><div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="taraf sag" aria-label="Kazanılan semboller">${'<div class="yuva"></div>'.repeat(a.sayi)}</div></div>
+      <div class="alt-satir"><p id="sayim" role="status"></p><button type="button" class="acik" data-is="gerial" id="gerial">Geri al</button></div>${odulSatiri()}`, 'tahtali');
+    mesgul = () => verilen > 0 && verilen < a.sayi;
+    sayim();
+  }
+  const odulSatiri = () => odul() ? `<div class="odul-satiri"><span>Kazanınca</span>${ciz(odul().c)}<b>${odul().ad}</b></div>` : '';
+  function sayim() { $('#sayim').innerHTML = `<b>${verilen}</b> / ${a.sayi} sembol`; $('#gerial').disabled = !verilen; }
+  function ver(p) {
+    if (!p || verilen >= a.sayi) return;
+    const y = $('.sag .yuva:empty'); p.style.transform = ''; y.append(p); p.classList.add('oturdu'); p.disabled = true;
+    verilen++; ses('sembol'); sayim();
+    if (verilen === a.sayi) sonra(() => kazandi('Bütün semboller tamam.', 'tekrar'), 700);
+  }
+  function geriAl() {
+    const l = kok.querySelectorAll('.sag .pul'), p = l[l.length - 1]; if (!p || verilen >= a.sayi) return;
+    p.classList.remove('oturdu'); p.disabled = false; $('.sol .yuva:empty').append(p); verilen--; sayim();
+  }
+
+  // Puan sayacı
+  let puanlar = {};
+  function puan() {
+    puanlar = depo.al('puanlar', {});
+    cerceve(`<div class="puanlar n${a.secili.length}">${seciliDav().map(x => `<section class="puan" data-p="${x.id}"><div class="kim">${ciz(x.c)}<h2>${x.ad}</h2></div><p class="sayi" role="status"></p><div class="cizgi"><i></i></div><p class="hedefe"></p><div class="arti-eksi"><button type="button" class="eksi" data-puan="-1" aria-label="${x.ad}: eksi puan">−</button><button type="button" class="arti" data-puan="1" aria-label="${x.ad}: artı puan">+</button></div><button type="button" class="sifirla" data-sifir>Sıfırla</button></section>`).join('')}</div>`, 'puanli');
+    a.secili.forEach(puanYaz);
+  }
+  function puanYaz(d) {
+    const s = kok.querySelector(`[data-p="${d}"]`), n = Math.min(a.hedef, puanlar[d] || 0), t = n >= a.hedef; puanlar[d] = n;
+    s.querySelector('.sayi').textContent = n < 0 ? `−${-n}` : n;
+    s.querySelector('.cizgi i').style.width = Math.max(0, n) / a.hedef * 100 + '%';
+    s.querySelector('.hedefe').textContent = t ? 'Hedef tamam!' : `Hedef ${a.hedef}`;
+    s.querySelector('.arti').disabled = t; s.classList.toggle('tamam', t); s.classList.toggle('eksik', n < 0);
+  }
+  function puanTik(b) {
+    const s = b.closest('.puan'), d = s.dataset.p, sf = s.querySelector('.sifirla');
+    if (b === sf) { if (!b.dataset.emin) { b.dataset.emin = 1; b.textContent = 'Emin misiniz?'; return; } puanlar[d] = 0; }
+    else {
+      puanlar[d] = Math.max(-100, (puanlar[d] || 0) + +b.dataset.puan);
+      ses(puanlar[d] >= a.hedef ? 'kazandi' : +b.dataset.puan > 0 ? 'arti' : 'eksi');
+    }
+    delete sf.dataset.emin; sf.textContent = 'Sıfırla';
+    puanYaz(d); depo.koy('puanlar', puanlar);
+  }
+
+  // Davranış kontratı
+  function kontrat() {
+    verilen = 0;
+    const ne = a.secili.length ? `<b>${seciliDav().map(x => x.ad).join(', ')}</b>: ` : '';
+    cerceve(`<div class="ust-k">${hedefSatiri()}<p class="metin">${ne}${sureYaz(a.sure)} dolunca 1 sembol. ${a.sayi} sembol olunca ${odul() ? `<b>${odul().ad}</b>` : '<b>kazandın</b>'}!</p></div>
+      <div class="orta-k">${daire()}<p class="kalan" id="kalan"></p></div>
+      <div class="yan"><div class="sira n${a.sayi}" aria-label="Kazanılan semboller">${'<div class="yuva"></div>'.repeat(a.sayi)}</div><p class="durum" id="durum" role="status"></p>
+      <div class="dugmeler" id="dugmeler"></div></div>`, 'kontratli');
+    saati = saatKur(a.sure, (f, k) => { $('#dilim').setAttribute('d', dilim(f)); $('#kalan').textContent = saat(k); }, sureDoldu);
+    mesgul = () => verilen < a.sayi && (verilen > 0 || (saati && saati.basladi));
+    saati.sifirla(); kDugme();
+  }
+  function kDugme(bekliyor) {
+    const kk = $('#dugmeler'); if (!kk) return;
+    kk.innerHTML = bekliyor ? '<button type="button" class="ana buyuk" data-is="kver">Sembolü ver</button><button type="button" class="acik" data-is="kvermedi">Bu kez olmadı</button>'
+      : `<button type="button" class="ana buyuk" data-is="koynat">${saati.acik ? 'Duraklat' : saati.basladi || verilen ? 'Devam et' : 'Başlat'}</button><div class="cift"><button type="button" class="acik" data-is="kbastan">Süreyi baştan al</button>${verilen ? '<button type="button" class="acik" data-is="kgeri">Sembolü geri al</button>' : ''}</div>`;
+  }
+  function sureDoldu() { if (a.verme === 'oto') kVer(); else { ses('bitti'); $('#durum').textContent = 'Süre doldu'; kDugme(true); } }
+  function kVer() {
+    const y = $('.sira .yuva:empty'); y.innerHTML = `<span class="pul oturdu">${pul()}</span>`; verilen++; ses('sembol');
+    if (verilen === a.sayi) { $('#dugmeler').innerHTML = ''; $('#durum').textContent = 'Kontrat tamam'; sonra(() => kazandi('Kontratı tamamladın.', 'tekrar'), 900); return; }
+    $('#durum').textContent = `Bir sembol kazandın. ${a.sayi - verilen} sembol kaldı.`; $('#dugmeler').innerHTML = '';
+    sonra(yeniTur, 1800);
+  }
+  function yeniTur() { saati.sifirla(); $('#durum').textContent = ''; saati.baslat(); kDugme(); }
+
+  const EKRAN = { zaman, tahta, puan, kontrat };
+  const basla = () => { temizle(); ekranda = 'calis'; EKRAN[id](); scrollTo(0, 0); };
+  const IS = {
+    cik: cikis, basla, tekrar: basla, ayar: () => { if (mesgul()) { const b = $('[data-is=ayar]'); if (!b.dataset.emin) { b.dataset.emin = 1; b.textContent = 'Bitirilsin mi?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.emin; b.textContent = 'Ayarlar'; } }, 3000); return; } } ayar(); },
+    oynat: () => { saati.acik ? saati.dur() : saati.baslat(); dugme(); },
+    bastan: () => { saati.sifirla(); $('#durum').textContent = ''; dugme(); },
+    gerial: geriAl,
+    koynat: () => { saati.acik ? saati.dur() : saati.baslat(); $('#durum').textContent = ''; kDugme(); },
+    kbastan: () => { const c = saati.acik; saati.sifirla(); if (c) saati.baslat(); $('#durum').textContent = c ? 'Süre baştan başladı.' : ''; kDugme(); },
+    kver: kVer, kvermedi: yeniTur,
+    kgeri: () => { const l = kok.querySelectorAll('.sira .pul'); if (l.length) { l[l.length - 1].remove(); verilen--; kDugme(); } },
+  };
+
+  let suruklendi = false, t = null;
+  const tik = e => {
+    const b = e.target.closest('button'); if (!b || b.type === 'submit') return;
+    sesHazir();
+    if (b.dataset.is) IS[b.dataset.is]();
+    else if (b.dataset.pul) { if (!suruklendi) ver(b); suruklendi = false; }
+    else if (b.dataset.puan || 'sifir' in b.dataset) puanTik(b);
+    else if (ekranda === 'ayar') ayarTik(b);
+  };
+  const ekle = e => {
+    e.preventDefault(); const ad = $('#yeni-dav').value.trim(); if (!ad) return;
+    const x = { id: 'ozel-' + Date.now(), ad }; ozel = [...ozel, x].slice(-12); depo.koy('davranis-ozel', ozel); a.secili = a.secili.filter(dav); sec(x.id); sakla(); ayar(true);
+  };
+  // Sembolü parmakla sürüklemek de dokunmak da olur.
+  const bas_ = e => { suruklendi = false; const p = e.target.closest('.sol .pul'); if (p && !t) { t = { p, x: e.clientX, y: e.clientY, id: e.pointerId }; } };
+  const surukle = e => {
+    if (!t || e.pointerId !== t.id) return; const dx = e.clientX - t.x, dy = e.clientY - t.y;
+    if (!t.oldu && Math.hypot(dx, dy) < 8) return;
+    if (!t.oldu) { t.oldu = true; t.p.classList.add('elde'); try { t.p.setPointerCapture(t.id); } catch (x) {} }
+    t.p.style.transform = `translate(${dx}px,${dy}px) scale(1.080)`;
+  };
+  const birak = e => {
+    if (!t || e.pointerId !== t.id) return; const { p, oldu } = t; t = null; if (!oldu) return;
+    suruklendi = true; setTimeout(() => { suruklendi = false; }, 50); p.classList.remove('elde'); p.style.transform = '';
+    const s = $('.sag'); if (e.type === 'pointerup' && s && e.clientX > s.getBoundingClientRect().left - 10) ver(p);
+  };
+  const olay = [['click', tik], ['submit', ekle], ['pointerdown', bas_], ['pointermove', surukle], ['pointerup', birak], ['pointercancel', birak]];
+  olay.forEach(([o, f]) => kok.addEventListener(o, f));
+  ayar();
+  return {
+    mesgul: () => mesgul(), uyari: () => id === 'zaman' ? 'Süre durur. Ayarlarınız saklanır.' : 'Kazanılan semboller silinir. Ayarlarınız saklanır.',
+    geri: () => ekranda === 'calis' && !mesgul() ? ayar() : cikis(),
+    kapat: () => { temizle(); olay.forEach(([o, f]) => kok.removeEventListener(o, f)); },
+  };
+}
+
+// ---------- sayfa ----------
+// Her aracın kendi adresi vardır: #zamanlayici, #sembol-tahtasi, #puan-sayaci, #davranis-kontrati
+const ADRES = { zaman: 'zamanlayici', tahta: 'sembol-tahtasi', puan: 'puan-sayaci', kontrat: 'davranis-kontrati' };
+const id$ = i => document.getElementById(i), listeEl = id$('liste'), kok = id$('arac'), sor = id$('sor');
+const depo = {
+  al(k, d) { try { return JSON.parse(localStorage.getItem('hadi-' + k)) ?? d; } catch (e) { return d; } },
+  koy(k, v) { try { localStorage.setItem('hadi-' + k, JSON.stringify(v)); } catch (e) {} },
+};
+const GERI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let arac = null, acik = '', kilit = null;
+id$('araclar').innerHTML = ARACLAR.map(a => `<li><button type="button" data-ac="${a.id}"><span style="background:${a.renk}"><svg viewBox="0 0 64 64" aria-hidden="true">${a.ikon}</svg></span><b>${a.ad}</b><small>${a.ozet}</small></button></li>`).join('');
+// Araç açıkken ekranın kararmaması istenir; desteklemeyen tarayıcıda etkisi olmaz.
+const uyanik = async () => { try { if (arac && !document.hidden) kilit = await navigator.wakeLock.request('screen'); } catch (e) {} };
+document.addEventListener('visibilitychange', uyanik);
+function goster() {
+  const id = Object.keys(ADRES).find(k => '#' + ADRES[k] === location.hash) || '';
+  if (id === acik && (arac || !id)) return;
+  if (arac) { arac.kapat(); arac = null; kok.innerHTML = ''; }
+  if (sor.open) sor.close();
+  if (kilit) { kilit.release().catch(() => {}); kilit = null; }
+  acik = id; listeEl.hidden = !!id; kok.hidden = !id;
+  if (id) { arac = aracAc(id, { kok, depo, GERI, cikis }); uyanik(); }
+  document.title = (id ? ARACLAR.find(a => a.id === id).ad : 'Davranış yönetimi araçları') + ' · Hadi';
+  scrollTo(0, 0);
+}
+const kapat = () => { location.hash = 'araclar'; };
+function cikis() { if (!arac.mesgul()) return kapat(); sor.querySelector('p').textContent = arac.uyari(); sor.showModal(); }
+id$('araclar').onclick = e => { const b = e.target.closest('[data-ac]'); if (b) location.hash = ADRES[b.dataset.ac]; };
+id$('kal').onclick = () => sor.close();
+id$('cik').onclick = () => { sor.close(); kapat(); };
+addEventListener('hashchange', goster);
+goster();
+}
+</script>
+</body>
+</html>
