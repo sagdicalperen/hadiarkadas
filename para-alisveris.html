@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadi, alışverişe! · Hadi</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hadi">
+<meta property="og:title" content="Hadi · Online sosyal beceri grupları">
+<meta property="og:description" content="Otizmli ve Aspergerli çocuklar için online sosyal beceri ve arkadaşlık grupları. Ücretsiz araçlar, aile rehberleri.">
+<meta property="og:image" content="https://hadiarkadas.com/hadi-paylasim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hadiarkadas.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hadiarkadas.com/hadi-paylasim.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="claude:search" content="Türk lirasıyla para sayma ve alışveriş oyunu: çocuk marketten ürün seçer ya da restoranda sipariş verir, hesabı toplar, cüzdanından banknot ve bozuk para seçerek öder, para üstünü hesaplar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141C2B);--ink:light-dark(#1F2D46,#F3EDE3);--soft:light-dark(#5A6478,#B5BDCB);--card:light-dark(#FFFFFF,#1D2840);--line:light-dark(#EADFCC,#2C3956);--alt:light-dark(#F3E9DA,#1A2338);--teal:light-dark(#1F7A72,#4FB3A9);--sunbg:light-dark(#FCEBC4,#3A3320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:900;letter-spacing:-.5px}
+button{font:800 16px/1.3 'Nunito',system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
+.bar a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:28px;letter-spacing:-1px;min-height:44px}
+.bar a.back{font-size:16px;font-weight:800;letter-spacing:0;color:var(--teal)}
+</style>
+<div class="bar"><a href="./" aria-label="Hadi ana sayfa"><svg width="40" height="32" viewBox="230 300 630 510" aria-hidden="true"><defs><clipPath id="lg"><circle cx="420" cy="570" r="190"/><polygon points="387,757 264,679 258,798"/></clipPath></defs><circle cx="420" cy="570" r="190" fill="#E8664F"/><polygon points="387,757 264,679 258,798" fill="#E8664F"/><circle cx="670" cy="500" r="170" fill="#1F7A72"/><polygon points="809,597 814,704 700,667" fill="#1F7A72"/><g clip-path="url(#lg)"><circle cx="670" cy="500" r="170" fill="#F2B84B"/><polygon points="809,597 814,704 700,667" fill="#F2B84B"/></g></svg>hadi</a><a class="back" href="./#araclar">← Tüm araçlar</a></div>
+<style>
+main{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
+.lede{color:var(--soft);margin-top:10px;max-width:60ch}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:20px}
+.seg{display:inline-flex;background:var(--alt);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:10px 18px;min-height:46px}
+.seg button[aria-pressed=true]{background:#1F2D46;color:#FBF6EE}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#1F7A72}
+.steps{display:flex;gap:8px;margin:24px 0 14px;flex-wrap:wrap}
+.steps span{padding:6px 14px;border-radius:999px;background:var(--alt);font-weight:800;font-size:15px;color:var(--soft)}
+.steps span.on{background:#F2B84B;color:#1F2D46}.steps span.ok{background:#1F7A72;color:#fff}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(16px,3vw,28px)}
+.row2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+@media(max-width:820px){.row2{grid-template-columns:minmax(0,1fr)}.row2.sel>div:last-child{order:-1}}
+h2{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.15}
+.sub{color:var(--soft);font-weight:700;margin-top:4px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:16px}
+.item{border:2px solid var(--line);background:var(--bg);border-radius:20px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:132px;position:relative}
+.item .e{font-size:44px;line-height:1.1}
+.item .n{font-weight:800;font-size:15px;text-align:center}
+.tag{background:#F2B84B;color:#1F2D46;font-weight:900;border-radius:10px;padding:2px 10px;font-size:16px}
+.item .cnt{position:absolute;top:6px;right:6px;background:#1F7A72;color:#fff;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-weight:900;font-size:14px}
+.item:hover{border-color:#1F7A72}
+.list{background:var(--sunbg);border-radius:20px;padding:16px 18px}
+.list h3{font-size:18px;font-weight:900}
+.list ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.list li{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.list li i{font-style:normal;width:26px;height:26px;border-radius:8px;border:2px solid #1F2D46;display:grid;place-items:center;font-size:15px;flex:none}
+.list li.done i{background:#1F7A72;border-color:#1F7A72;color:#fff}
+.list li.done span{text-decoration:line-through;opacity:.7}
+.basket{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.basket .b{display:flex;justify-content:space-between;gap:10px;font-weight:700;padding:3px 0}
+.basket .b button{border:0;background:none;color:#E8664F;font-weight:900;padding:0 4px;min-height:32px}
+.big{font:900 18px/1 'Nunito',sans-serif;border:0;border-radius:18px;padding:16px 26px;min-height:56px;background:#E8664F;color:#fff;box-shadow:0 5px 0 #B9472F}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #B9472F}
+.big.g{background:#1F7A72;box-shadow:0 5px 0 #145750}.big.s{background:var(--alt);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.big[disabled]{opacity:.45;cursor:not-allowed}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.receipt{background:#fff;color:#1F2D46;border-radius:6px;padding:18px 20px;font:700 17px/1.6 ui-monospace,Menlo,monospace;box-shadow:0 8px 24px rgb(31 45 70/.12);max-width:380px;position:relative}
+.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,transparent 8px,#fff 8.5px) repeat-x;background-size:16px 10px}
+.receipt .r{display:flex;justify-content:space-between;gap:14px}
+.receipt .t{border-top:2px dashed #1F2D46;margin-top:8px;padding-top:8px;font-size:20px}
+.ask{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.ask output{min-width:150px;font:900 34px/1 'Nunito',sans-serif;border:3px solid #1F2D46;border-radius:16px;padding:10px 16px;background:var(--bg);text-align:right}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;margin-top:14px}
+.pad button{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font:900 24px 'Nunito',sans-serif}
+.fb{margin-top:14px;font-weight:800;font-size:18px;min-height:28px}
+.fb.ok{color:#1F7A72}.fb.no{color:#C24A33}
+.hint{margin-top:8px;background:var(--alt);border-radius:14px;padding:10px 14px;font-weight:700}
+/* para */
+.wallet{background:#6B4A33;border-radius:26px;padding:16px;box-shadow:inset 0 -8px 0 rgb(0 0 0/.18)}
+.wallet h3,.tray h3{font-size:17px;font-weight:900;color:#FBF6EE;margin-bottom:10px}
+.money{display:flex;flex-wrap:wrap;gap:10px;min-height:76px;align-items:center}
+.note{--c:#888;position:relative;width:128px;height:68px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;box-shadow:0 3px 0 rgb(0 0 0/.25);overflow:hidden;flex:none}
+.note:before{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;border:3px solid rgb(255 255 255/.35)}
+.note:after{content:"";position:absolute;left:10px;bottom:8px;width:44px;height:6px;border-radius:3px;background:rgb(255 255 255/.35)}
+.note b{font:900 30px/1 'Nunito',sans-serif;position:relative;z-index:1}
+.note small{font:900 15px 'Nunito',sans-serif;position:relative;z-index:1;align-self:flex-start;margin-top:12px}
+.coin{width:62px;height:62px;border-radius:50%;border:0;background:radial-gradient(circle,#E9E9EE 52%,#C9A23B 54% 100%);color:#3B3B46;font:900 18px/1 'Nunito',sans-serif;box-shadow:0 3px 0 rgb(0 0 0/.25);flex:none}
+.tray{background:#1F2D46;border-radius:26px;padding:16px;margin-top:14px}
+.tray .money{min-height:80px;border:2px dashed rgb(255 255 255/.35);border-radius:16px;padding:8px}
+.sum{color:#FBF6EE;font-weight:800;margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sum b{color:#F2B84B}
+.empty{color:rgb(251 246 238/.6);font-weight:700;padding:0 8px}
+.star{font-size:22px}
+.done-card{text-align:center;padding:24px 10px}
+.done-card .e{font-size:64px}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.6);opacity:0}}}
+</style>
+<main>
+<h1>Hadi, alışverişe!</h1>
+<p class="lede">Marketten alışveriş yap ya da restoranda sipariş ver. Hesabı bul, cüzdanından Türk lirasıyla öde, para üstünü hesapla. Fiyatlar örnektir.</p>
+<div class="opts">
+  <div class="seg" role="group" aria-label="Yer"><button data-place="market" aria-pressed="true">🛒 Market</button><button data-place="restoran" aria-pressed="false">🍽️ Restoran</button></div>
+  <div class="seg" role="group" aria-label="Düzey"><button data-lv="1" aria-pressed="true">1 ürün</button><button data-lv="2" aria-pressed="false">2–3 ürün</button><button data-lv="3" aria-pressed="false">4–5 ürün</button></div>
+  <label class="chk"><input type="checkbox" id="free">Listesiz, serbest alışveriş</label>
+  <label class="chk"><input type="checkbox" id="showtot">Toplamı ekranda göster</label>
+</div>
+<div class="steps" id="steps"><span>1. Seç</span><span>2. Hesap</span><span>3. Öde</span><span>4. Para üstü</span></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<p class="sub" style="margin-top:14px">Puanlar: <span id="score">0</span> <span class="star">⭐</span> · Yanlış cevapta puan düşmez, istediğin kadar tekrar deneyebilirsin.</p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:0 auto;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu araç, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const DATA={
+ market:{title:'Market rafı',list:'Alışveriş listen',verb:'Sepete ekle',items:[
+  ['🍞','Ekmek',15],['💧','Su',10],['🥛','Süt',45],['🥚','Yumurta',80],['🍎','Elma',50],['🍌','Muz',75],['🧀','Peynir',140],['🍝','Makarna',30],['🍫','Çikolata',35],['🧃','Meyve suyu',40],['🍪','Bisküvi',25],['🍅','Domates',40],['🥣','Yoğurt',70],['🥨','Simit',20],['🧻','Peçete',30],['🍊','Portakal',55]]},
+ restoran:{title:'Menü',list:'Siparişin',verb:'Sipariş ver',items:[
+  ['🫓','Lahmacun',90],['🥛','Ayran',30],['🍲','Çorba',80],['🍔','Hamburger',190],['🍟','Patates',70],['🥤','Kola',50],['🍕','Pizza',260],['🌯','Dürüm',160],['🥪','Tost',100],['💧','Su',15],['🍮','Sütlaç',90],['🫖','Çay',20],['🍋','Limonata',60],['🥗','Salata',110]]}
+};
+const NOTES=[200,100,50,20,10,5,1];
+const COL={200:'#B05FA6',100:'#3B7DD8',50:'#E8913A',20:'#3E9B5B',10:'#D9534F',5:'#8B6F5C'};
+let place='market',lv=1,score=0,st={};
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const tl=n=>n.toLocaleString('tr-TR')+' TL';
+function moneyEl(v,i,on){
+  const b=document.createElement('button');
+  if(v===1){b.className='coin';b.textContent='1 TL'}
+  else{b.className='note';b.style.setProperty('--c',COL[v]);b.innerHTML=`<b>${v}</b><small>TL</small>`}
+  b.setAttribute('aria-label',v+' lira');b.onclick=()=>on(i);return b;
+}
+function setSteps(n){[...$('steps').children].forEach((s,i)=>{s.className=i<n?'ok':i===n?'on':''})}
+function newRound(){
+  const it=DATA[place].items;
+  const k=lv===1?1:lv===2?2+rnd(2):4+rnd(2);
+  const pick=shuffle([...it.keys()]).slice(0,k);
+  const want={};pick.forEach(i=>want[i]=1);
+  if(lv>1&&Math.random()<.4){want[pick[0]]=2}
+  st={want,cart:{},step:0,tries:0};
+  drawSelect();
+}
+function cartTotal(){return Object.entries(st.cart).reduce((s,[i,c])=>s+DATA[place].items[i][2]*c,0)}
+function listDone(){return Object.entries(st.want).every(([i,c])=>st.cart[i]===c)&&Object.keys(st.cart).every(i=>st.want[i])}
+function drawSelect(){
+  setSteps(0);const D=DATA[place],free=$('free').checked;
+  const L=free?'':`<div class="list"><h3>📝 ${D.list}</h3><ul>${Object.entries(st.want).map(([i,c])=>`<li class="${st.cart[i]===c?'done':''}"><i>${st.cart[i]===c?'✓':''}</i><span>${c>1?c+' ':''}${D.items[i][1]}</span></li>`).join('')}</ul></div>`;
+  const B=Object.keys(st.cart).length?Object.entries(st.cart).map(([i,c])=>`<div class="b"><span>${D.items[i][0]} ${c>1?c+' × ':''}${D.items[i][1]}</span><span>${$('showtot').checked?tl(D.items[i][2]*c):''} <button data-rm="${i}" aria-label="Çıkar">−</button></span></div>`).join(''):'<p class="sub">Henüz bir şey yok.</p>';
+  $('stage').innerHTML=`<div class="row2 sel"><div><h2>${D.title}</h2><p class="sub">${free?'İstediklerine dokun.':'Listedekileri bul ve dokun.'}</p>
+  <div class="shelf">${D.items.map(([e,n,p],i)=>`<button class="item" data-add="${i}">${st.cart[i]?`<span class="cnt">${st.cart[i]}</span>`:''}<span class="e">${e}</span><span class="n">${n}</span><span class="tag">${tl(p)}</span></button>`).join('')}</div></div>
+  <div>${L}<div class="basket"><h3>${place==='market'?'🧺 Sepetin':'🧾 Masan'}</h3>${B}${$('showtot').checked&&Object.keys(st.cart).length?`<div class="b" style="font-weight:900"><span>Toplam</span><span>${tl(cartTotal())}</span></div>`:''}</div>
+  <p class="fb" id="fb"></p><div class="acts"><button class="big g" id="go">${place==='market'?'Kasaya git →':'Hesabı iste →'}</button></div></div></div>`;
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const i=+b.dataset.add;st.cart[i]=(st.cart[i]||0)+1;drawSelect()});
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rm;st.cart[i]--;if(!st.cart[i])delete st.cart[i];drawSelect()});
+  $('go').onclick=()=>{
+    if(!Object.keys(st.cart).length){fb('Önce bir şey seç.','no');return}
+    if(!free&&!listDone()){fb('Listeye bir daha bak: eksik ya da fazla bir şey var.','no');return}
+    drawTotal();
+  };
+}
+function fb(t,c){const f=$('fb');if(f){f.textContent=t;f.className='fb '+(c||'')}}
+function keypad(onOk,label){
+  let val='';
+  const out=$('out');
+  const show=()=>out.textContent=(val||'0')+' TL';
+  document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k;if(k==='del')val=val.slice(0,-1);else if(k==='ok'){onOk(+val||0);return}else if(val.length<5)val=(val+k).replace(/^0+/,'');show()});
+  show();
+}
+const PAD=`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="Sil">⌫</button><button data-k="0">0</button><button data-k="ok" style="background:#1F7A72;color:#fff;border-color:#1F7A72" aria-label="Tamam">✓</button></div>`;
+function receipt(){const D=DATA[place];return `<div class="receipt">${Object.entries(st.cart).map(([i,c])=>`<div class="r"><span>${c>1?c+'×':''}${D.items[i][1]}</span><span>${tl(D.items[i][2]*c)}</span></div>`).join('')}<div class="r t"><span>TOPLAM</span><span>${$('showtot').checked||st.step>1?tl(cartTotal()):'? TL'}</span></div></div>`}
+function drawTotal(){
+  st.step=1;setSteps(1);const T=cartTotal();
+  if($('showtot').checked){st.total=T;drawPay();return}
+  $('stage').innerHTML=`<div class="row2"><div><h2>${place==='market'?'Kasiyer: “Hesabınız ne kadar tuttu?”':'Garson: “Hesabınız ne kadar tuttu?”'}</h2><p class="sub">Fiyatları topla ve cevabını yaz.</p><div style="margin-top:16px">${receipt()}</div></div>
+  <div><div class="ask"><span style="font-weight:800">Toplam:</span><output id="out"></output></div>${PAD}<p class="fb" id="fb"></p><div id="hint"></div></div></div>`;
+  st.tries=0;
+  keypad(v=>{
+    if(v===T){score++;$('score').textContent=score;st.total=T;fb('Doğru! Hesap '+tl(T)+'.','ok');setTimeout(drawPay,900)}
+    else{st.tries++;fb(v<T?'Biraz az. Bir daha topla.':'Biraz fazla. Bir daha topla.','no');
+      if(st.tries>=2){const D=DATA[place];const parts=Object.entries(st.cart).flatMap(([i,c])=>Array(c).fill(D.items[i][2]));$('hint').innerHTML=`<div class="hint">İpucu: ${parts.join(' + ')} = ?</div>`}}
+  });
+}
+// cüzdan: hesabı ödeyecek kadar para, çoğu zaman tam para yok
+function makeWallet(T){
+  const pool=lv===1?[100,50,20,10,10,5,5,1,1]:[200,200,100,100,50,50,20,20,10,10,5,1,1];
+  for(let tries=0;tries<200;tries++){
+    const w=[];let s=0;const cap=lv===1?5:7;
+    while((s<T||w.length<3)&&w.length<cap){const v=pool[rnd(pool.length)];w.push(v);s+=v}
+    if(s>=T)return w.sort((a,b)=>b-a);
+  }
+  const w=[];let s=0;while(s<T){w.push(100);s+=100}return w;
+}
+function best(w,T){ // en az para ile ödeme (alt küme toplamı)
+  let bestS=Infinity,bestSet=null;const n=w.length;
+  for(let m=1;m<(1<<n);m++){let s=0;for(let i=0;i<n;i++)if(m>>i&1)s+=w[i];if(s>=T&&s<bestS){bestS=s;bestSet=m}}
+  return {sum:bestS,set:[...Array(n).keys()].filter(i=>bestSet>>i&1).map(i=>w[i])};
+}
+function drawPay(){
+  st.step=2;setSteps(2);const T=st.total;
+  st.wallet=makeWallet(T);st.tray=[];st.warned=false;
+  renderPay();
+}
+function renderPay(){
+  const T=st.total,paid=st.tray.reduce((a,b)=>a+b,0);
+  $('stage').innerHTML=`<div class="row2"><div><h2>Cüzdanını aç ve öde</h2><p class="sub">Hesap: <b>${tl(T)}</b>. Paraya dokun, kasaya ver. Yanlış verdiysen kasadaki paraya dokunup geri al.</p>
+  <div class="wallet" style="margin-top:14px"><h3>👛 Cüzdanın</h3><div class="money" id="w"></div></div>
+  <div class="tray"><h3>${place==='market'?'🧾 Kasaya verdiğin':'🧾 Hesap tabağı'}</h3><div class="money" id="t"></div><div class="sum"><span>Verdiğin: <b>${tl(paid)}</b></span><span>Hesap: <b>${tl(T)}</b></span></div></div>
+  <p class="fb" id="fb"></p><div id="hint"></div><div class="acts"><button class="big g" id="pay">Öde</button></div></div>
+  <div>${receipt()}</div></div>`;
+  const w=$('w'),t=$('t');
+  st.wallet.forEach((v,i)=>w.appendChild(moneyEl(v,i,i=>{st.tray.push(st.wallet.splice(i,1)[0]);st.warned=false;renderPay()})));
+  if(!st.wallet.length)w.innerHTML='<span class="empty">Cüzdan boş.</span>';
+  st.tray.forEach((v,i)=>{const e=moneyEl(v,i,i=>{st.wallet.push(st.tray.splice(i,1)[0]);st.wallet.sort((a,b)=>b-a);st.warned=false;renderPay()});e.classList.add('pop');t.appendChild(e)});
+  if(!st.tray.length)t.innerHTML='<span class="empty">Henüz para vermedin.</span>';
+  $('pay').onclick=()=>{
+    const paid=st.tray.reduce((a,b)=>a+b,0);
+    if(paid<T){fb('Yetmedi. '+tl(T-paid)+' daha lazım.','no');return}
+    const extra=st.tray.find(v=>paid-v>=T);
+    const all=[...st.wallet,...st.tray],b=best(all,T);
+    if(!st.warned&&(extra||paid>b.sum)){
+      st.warned=true;
+      const msg=extra?`Fazla para verdin: ${tl(extra)}’yi geri alsan da hesap ödenir.`:`Ödeyebilirsin ama daha az parayla da olur: ${b.set.map(tl).join(' + ')} yeter.`;
+      fb('Neredeyse!','no');$('hint').innerHTML=`<div class="hint">${msg} Düzeltmek için paraya dokun ya da yine de “Öde”ye bas.</div>`;return;
+    }
+    if(!extra&&paid===b.sum){score++;$('score').textContent=score}
+    st.paid=paid;drawChange();
+  };
+}
+function drawChange(){
+  const T=st.total,P=st.paid,C=P-T;
+  if(C===0){finish('Tam para verdin, para üstü yok!');return}
+  st.step=3;setSteps(3);st.tries=0;
+  $('stage').innerHTML=`<div class="row2"><div><h2>${place==='market'?'Kasiyer':'Garson'}: “Para üstünüz…”</h2><p class="sub">${tl(P)} verdin, hesap ${tl(T)}. Sana ne kadar para üstü vermeli?</p>
+  <div class="ask"><span style="font-weight:800">Para üstü:</span><output id="out"></output></div>${PAD}<p class="fb" id="fb"></p><div id="hint"></div></div><div>${receipt()}</div></div>`;
+  keypad(v=>{
+    if(v===C){score++;$('score').textContent=score;finish(`Doğru! ${tl(C)} para üstü aldın.`)}
+    else{st.tries++;fb(v<C?'Az oldu. Bir daha düşün.':'Fazla oldu. Bir daha düşün.','no');if(st.tries>=2)$('hint').innerHTML=`<div class="hint">İpucu: ${P} − ${T} = ?</div>`}
+  });
+}
+function change(C){const r=[];for(const v of NOTES){while(C>=v){r.push(v);C-=v}}return r}
+function finish(msg){
+  setSteps(4);const C=(st.paid||st.total)-st.total;
+  $('stage').innerHTML=`<div class="done-card"><div class="e">🎉</div><h2>${msg}</h2>${C?`<p class="sub" style="margin-top:8px">Kasiyerin verdiği para üstü:</p><div class="money" id="ch" style="justify-content:center;margin-top:12px"></div>`:''}<p class="sub" style="margin-top:14px">${place==='market'?'“Teşekkür ederim, iyi günler!” demeyi unutma.':'Garsona “Elinize sağlık, teşekkürler!” diyebilirsin.'}</p><div class="acts" style="justify-content:center"><button class="big" id="again">Yeni alışveriş</button></div></div>`;
+  if(C){const ch=$('ch');change(C).forEach(v=>{const e=moneyEl(v,0,()=>{});e.disabled=true;e.classList.add('pop');ch.appendChild(e)})}
+  $('again').onclick=newRound;
+}
+document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{place=b.dataset.place;document.querySelectorAll('[data-place]').forEach(x=>x.setAttribute('aria-pressed',x===b));newRound()});
+document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{lv=+b.dataset.lv;document.querySelectorAll('[data-lv]').forEach(x=>x.setAttribute('aria-pressed',x===b));newRound()});
+$('free').onchange=()=>{if(st.step===0)drawSelect()};
+$('showtot').onchange=()=>{if(st.step===0)drawSelect()};
+newRound();
+}
+</script>
+</body>
+</html>
