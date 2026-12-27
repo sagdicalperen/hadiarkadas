@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sözüm Sende · Hadi</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hadi">
+<meta property="og:title" content="Hadi · Online sosyal beceri grupları">
+<meta property="og:description" content="Otizmli ve Aspergerli çocuklar için online sosyal beceri ve arkadaşlık grupları. Ücretsiz araçlar, aile rehberleri.">
+<meta property="og:image" content="https://hadiarkadas.com/hadi-paylasim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hadiarkadas.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hadiarkadas.com/hadi-paylasim.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="claude:search" content="Boşluk doldurma ile karşılık verme (intraverbal) çalışması: yetişkin cümleye başlar, çocuk tamamlar. Hayvan sesleri, birlikte gidenler, eylemler, sıralar, sosyal karşılıklar, ne-kim-nerede soruları. İpucu basamakları ve oturum özeti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141C2B);--ink:light-dark(#1F2D46,#F3EDE3);--soft:light-dark(#5A6478,#B5BDCB);--card:light-dark(#FFFFFF,#1D2840);--line:light-dark(#EADFCC,#2C3956);--alt:light-dark(#F3E9DA,#1A2338);--teal:light-dark(#1F7A72,#4FB3A9);--sunbg:light-dark(#FCEBC4,#3A3320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:900;letter-spacing:-.5px}
+button{font:800 16px/1.3 'Nunito',system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
+.bar a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:28px;letter-spacing:-1px;min-height:44px}
+.bar a.back{font-size:16px;font-weight:800;letter-spacing:0;color:var(--teal)}
+</style>
+<div class="bar"><a href="./" aria-label="Hadi ana sayfa"><svg width="40" height="32" viewBox="230 300 630 510" aria-hidden="true"><defs><clipPath id="lg"><circle cx="420" cy="570" r="190"/><polygon points="387,757 264,679 258,798"/></clipPath></defs><circle cx="420" cy="570" r="190" fill="#E8664F"/><polygon points="387,757 264,679 258,798" fill="#E8664F"/><circle cx="670" cy="500" r="170" fill="#1F7A72"/><polygon points="809,597 814,704 700,667" fill="#1F7A72"/><g clip-path="url(#lg)"><circle cx="670" cy="500" r="170" fill="#F2B84B"/><polygon points="809,597 814,704 700,667" fill="#F2B84B"/></g></svg>hadi</a><a class="back" href="./#araclar">← Tüm araçlar</a></div>
+<style>
+[hidden]{display:none!important}
+main{max-width:1060px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
+.em{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;line-height:1;font-weight:400}
+.lede{color:var(--soft);margin-top:10px;max-width:64ch}
+.kicker{display:inline-block;background:var(--sunbg);border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;margin-bottom:12px}
+.lab{font-weight:900;font-size:14px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin:22px 0 8px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cat{--c:#1F2D46;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px 12px 48px;min-height:64px;position:relative}
+.cat:before{content:"";position:absolute;left:14px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:7px;border:2.5px solid var(--c)}
+.cat[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.cat[aria-pressed=true]:before{background:var(--c);box-shadow:inset 0 0 0 3px var(--card)}
+.cat b{display:block;font-size:16.5px;font-weight:900}.cat small{display:block;color:var(--soft);font-weight:700;font-size:12.5px;margin-top:2px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--alt);border-radius:22px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:10px 16px;min-height:46px}
+.seg button[aria-pressed=true]{background:#1F2D46;color:#FBF6EE}
+.row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#1F7A72}
+.big{font:900 18px/1.1 'Nunito',sans-serif;border:0;border-radius:18px;padding:15px 22px;min-height:56px;background:#E8664F;color:#fff;box-shadow:0 5px 0 #B9472F}
+.big.g{background:#1F7A72;box-shadow:0 5px 0 #145750}.big.y{background:#F2B84B;color:#1F2D46;box-shadow:0 5px 0 #C38E2C}.big.s{background:var(--alt);color:var(--ink);box-shadow:0 5px 0 var(--line)}.big.n{background:#1F2D46;box-shadow:0 5px 0 #0E1626}
+.big:active{transform:translateY(3px)}.big:disabled{opacity:.4;transform:none;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+/* deneme ekranı */
+.trial{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+@media(max-width:800px){.trial{grid-template-columns:minmax(0,1fr)}}
+.prog{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--soft);margin-bottom:12px}
+.prog .barp{flex:1;height:10px;border-radius:99px;background:var(--alt);overflow:hidden}.prog .barp i{display:block;height:100%;background:#1F7A72;border-radius:99px;transition:width .3s}
+.bubble{--c:#E8664F;background:var(--card);border:3px solid var(--c);border-radius:32px 32px 32px 8px;padding:clamp(22px,4vw,36px);position:relative;box-shadow:0 10px 0 color-mix(in srgb,var(--c) 18%,transparent)}
+.bubble .ct{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:4px 12px;font-weight:900;font-size:13px}
+.bubble .code{float:right;color:var(--soft);font-weight:800;font-size:12.5px;margin-top:4px}
+.bubble .say{font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1.2;margin-top:18px;clear:both}
+.blank{display:inline-flex;gap:6px;vertical-align:middle;padding:0 6px;border-bottom:4px solid var(--c);min-width:2.2em;height:.9em;align-items:center;justify-content:center}
+.blank i{width:.18em;height:.18em;border-radius:50%;background:var(--c);opacity:.35}
+@media(prefers-reduced-motion:no-preference){.blank i{animation:dot 1.2s infinite}.blank i:nth-child(2){animation-delay:.2s}.blank i:nth-child(3){animation-delay:.4s}@keyframes dot{40%{opacity:1;transform:translateY(-4px)}}}
+.blank.fill{border-bottom-color:#1F7A72;color:#1F7A72;min-width:0;height:auto}
+.hintbox{margin-top:18px;display:flex;gap:14px;align-items:center;min-height:0}
+.hintbox .em{font-size:84px}
+.hintbox .t{font-weight:900;font-size:30px;color:var(--c)}
+.open{margin-top:14px;background:var(--alt);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px}
+.ladder h3,.side h3{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:0 0 10px}
+.lad{display:grid;gap:10px}
+.lad button{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;min-height:56px;font-weight:800}
+.lad button span.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--alt);display:grid;place-items:center;font-weight:900;font-size:14px}
+.lad button[aria-pressed=true]{border-color:#F2B84B;background:var(--sunbg)}
+.lad button[aria-pressed=true] span.n{background:#F2B84B;color:#1F2D46}
+.lad button small{display:block;color:var(--soft);font-weight:700;font-size:13px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.res .big{width:100%}
+.peek{margin-top:14px;font-weight:800;color:var(--soft)}.peek summary{cursor:pointer;min-height:40px;display:flex;align-items:center}.peek b{display:block;color:var(--ink);font-size:18px;margin-top:4px}
+.model{margin-top:16px;background:color-mix(in srgb,#E8664F 10%,var(--card));border:2px dashed #E8664F;border-radius:18px;padding:14px 16px;font-weight:700}
+.model b{font-size:22px;display:block;margin-top:4px}
+.sum{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;max-width:760px;margin-top:8px}
+.sum table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}.sum th,.sum td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.sum th:first-child,.sum td:first-child{text-align:left}
+.sum th{font-size:13px;color:var(--soft);text-transform:uppercase}
+.warn{font-size:14px;color:var(--soft);font-weight:700;margin-top:12px}
+.note{margin-top:30px;background:var(--sunbg);border-radius:22px;padding:18px 20px;max-width:780px}
+.note h3{font-size:18px;font-weight:900;margin:0 0 6px}.note p,.note li{font-size:15.5px}.note ul{margin:6px 0 0;padding-left:20px}
+.pick{margin-top:10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:20px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:130px;font-weight:900;font-size:17px;text-align:center}
+.opt .em{font-size:54px}.opt.ok{border-color:#1F7A72;background:color-mix(in srgb,#1F7A72 15%,var(--card))}.opt.bad{opacity:.4;border-style:dashed}
+</style>
+<main>
+<span class="kicker">Sözel davranış · Karşılık verme</span>
+<h1>Sözüm Sende</h1>
+<p class="lede">Yetişkin cümleye başlar, çocuk tamamlar: “Kaşık ve…” “çatal!”. Ortada resim yok, cevabı çocuk kendi hafızasından bulur. Gerekirse ipucunu adım adım açın; hangi ipucuyla söylediği kendiliğinden kaydedilir.</p>
+<div id="setup">
+<p class="lab">Hangi kartlar?</p>
+<div class="cats" id="cats"></div>
+<p class="lab">Kaç soru?</p>
+<div class="row"><div class="seg" id="lenSeg" role="group" aria-label="Soru sayısı"><button data-n="10" aria-pressed="true">10</button><button data-n="20" aria-pressed="false">20</button><button data-n="0" aria-pressed="false">Hepsi</button></div>
+<label class="chk" id="ttsWrap" hidden><input type="checkbox" id="tts">Cümleyi sesli oku</label>
+<label class="chk"><input type="checkbox" id="pickMode">Çocuk kendisi seçsin (üç seçenek)</label></div>
+<div class="btns"><button class="big" id="go">Başlayalım →</button></div>
+</div>
+<div id="stage" aria-live="polite"></div>
+
+<section class="note">
+<h3>Nasıl kullanılır?</h3>
+<ul>
+<li>Cümleyi doğal bir ses tonuyla okuyun ve <b>3–5 saniye</b> bekleyin. Bu sürede ipucu vermeyin.</li>
+<li>Çocuk söyleyemezse ipuçlarını sırayla açın: önce <b>ilk ses</b> (“ço…”), sonra <b>resim</b>, en son <b>tam söyleme</b>. En az ipucuyla başlamak, çocuğun ipucuna bağımlı kalmasını önler.</li>
+<li>“Söylemedi” derseniz doğru cevap gösterilir: siz söyleyin, çocuk tekrar etsin. Aynı soru birkaç soru sonra yeniden gelir; bu kez ipucusuz söyleyebilir mi, bakın.</li>
+<li>Açık uçlu sorularda (“Bir meyve söyle”) anlamı uygun her cevap doğrudur.</li>
+</ul>
+<p style="margin-top:8px">Kartlar VB-MAPP’in Karşılık Verme alanındaki aşamalara ve ABLLS-R’nin İçsözsel (H) bölümüne göre gruplandı; her kartta ilgili aşama yazar. Oturum özeti çalışmayı takip etmek içindir, VB-MAPP puanlamasının yerine geçmez.</p>
+</section>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:0 auto 24px;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu araç, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+
+</main>
+<script>
+// k: kategori. Her öğe: [boşluklu ifade, cevap(lar, | ile), emoji]. Açık uçlu: cevap '*' ile başlar (örnek cevaplar)
+const CATS={
+ses:{ad:'Sesler',kod:'Karşılık Verme 6-M',renk:'#E8664F',items:[
+['Kedi ___ der.','miyav','🐈'],['Köpek ___ der.','hav hav','🐕'],['İnek ___ der.','möö','🐄'],['Koyun ___ der.','mee','🐑'],
+['Ördek ___ der.','vak vak','🦆'],['Horoz ___ diye öter.','ü-ürü-üü|kukuriku','🐓'],['Kuş ___ diye öter.','cik cik','🐦'],['Arı ___ diye uçar.','vız vız','🐝'],
+['Yılan ___ diye tıslar.','tıss','🐍'],['Aslan ___ diye kükrer.','roar|grr','🦁'],['Saat ___ diye çalışır.','tik tak','⏰'],['Araba kornası ___ der.','düt düt|bip bip','🚗'],
+['Tren ___ diye gider.','çuf çuf','🚂'],['Kapıyı ___ diye çalarız.','tak tak','🚪'],['Telefon ___ diye çalar.','dırın dırın|zırr','📱'],['Yağmur ___ diye yağar.','şıp şıp|pıt pıt','🌧️']
+]},
+ikili:{ad:'Birlikte gidenler',kod:'Karşılık Verme 8-M · ABLLS H7',renk:'#3E9B5B',items:[
+['Ayakkabı ve ___','çorap','🧦'],['Kaşık ve ___','çatal','🍴'],['Anne ve ___','baba','👨'],['Masa ve ___','sandalye','🪑'],
+['Diş fırçası ve ___','diş macunu','🦷'],['Tuz ve ___','biber','🌶️'],['Kalem ve ___','silgi|defter|kâğıt','📓'],['Yastık ve ___','yorgan|battaniye','🛏️'],
+['Bardak ve ___','su|tabak','💧'],['Kova ve ___','kürek','🏖️'],['Sabun ve ___','su|havlu','💧'],['Top ve ___','kale|file','🥅'],
+['Gece ve ___','gündüz','☀️'],['Kız ve ___','erkek','👦'],['Elma ve ___','armut','🍐'],['Simit ve ___','çay|peynir','🫖']
+]},
+eylem:{ad:'Ne yaparız?',kod:'Karşılık Verme 8-M · ABLLS H9',renk:'#1F7A72',items:[
+['Balonu ___','şişiririz|uçururuz','🎈'],['Kapıyı ___','açarız|kapatırız','🚪'],['Topu ___','atarız|tekmeleriz','⚽'],['Suyu ___','içeriz','💧'],
+['Dişlerimizi ___','fırçalarız','🪥'],['Ellerimizi ___','yıkarız','🧼'],['Kitabı ___','okuruz','📖'],['Şarkıyı ___','söyleriz|dinleriz','🎤'],
+['Yatakta ___','uyuruz|yatarız','🛏️'],['Sandalyeye ___','otururuz','🪑'],['Bisiklete ___','bineriz','🚲'],['Mumu ___','üfleriz|söndürürüz','🕯️'],
+['Ceketimizi ___','giyeriz','🧥'],['Resim ___','yaparız|çizeriz','🎨'],['Havuzda ___','yüzeriz','🏊'],['Elmayı ___','yeriz','🍎'],
+['Kâğıdı makasla ___','keseriz','✂️'],['Telefonla ___','konuşuruz|ararız','📱']
+]},
+sira:{ad:'Sayma ve sıralar',kod:'Karşılık Verme 6-M, 8-M',renk:'#D98A1E',items:[
+['Bir, iki, ___','üç','3️⃣'],['Üç, dört, ___','beş','5️⃣'],['Yedi, sekiz, ___','dokuz','9️⃣'],['On, dokuz, sekiz, ___','yedi','7️⃣'],
+['Üç, iki, bir… ___!','başla|haydi','🏁'],['Pazartesi, salı, ___','çarşamba','📅'],['Perşembe, cuma, ___','cumartesi','📅'],['Cumartesi, ___','pazar','📅'],
+['A, B, ___','C','🔤'],['Sabah, öğle, ___','akşam','🌇'],['İlkbahar, yaz, ___','sonbahar','🍂'],['Ocak, şubat, ___','mart','📅'],
+['Kırmızı ışıkta ___','dururuz','🔴'],['Yeşil ışıkta ___','geçeriz','🟢']
+]},
+sosyal:{ad:'Sosyal karşılıklar',kod:'Sosyal Davranış · ABLLS L',renk:'#8E6BBF',items:[
+['“Günaydın!” denince: ___','Günaydın','🌞'],['“Nasılsın?” denince: ___','İyiyim, teşekkürler. Sen nasılsın?|İyiyim','🙂'],['“Hoş geldin!” denince: ___','Hoş bulduk','🏠'],
+['“Afiyet olsun!” denince: ___','Teşekkürler|Sağ ol','🍽️'],['“Çok yaşa!” denince: ___','Sen de gör','🤧'],['“Geçmiş olsun!” denince: ___','Teşekkür ederim|Sağ ol','🤕'],
+['“Kolay gelsin!” denince: ___','Sağ ol|Teşekkürler','💪'],['“Güle güle!” denince: ___','Hoşça kal','👋'],['“İyi geceler!” denince: ___','İyi geceler|Sana da','🌙'],
+['“Doğum günün kutlu olsun!” denince: ___','Teşekkür ederim','🎂'],['“Teşekkür ederim!” denince: ___','Rica ederim|Bir şey değil','🤝'],['“Özür dilerim.” denince: ___','Önemli değil|Tamam','🙇'],
+['“Adın ne?” diye sorunca: ___','*Kendi adını söyler','🪪'],['“Benimle oynar mısın?” denince: ___','Olur, ne oynayalım?|Tamam','🧩'],['“Hadi gel!” denince: ___','Geliyorum','🏃'],
+['“İyi bayramlar!” denince: ___','Sana da|İyi bayramlar','🍬']
+]},
+ne:{ad:'“Ne?” soruları',kod:'Karşılık Verme 9-M · ABLLS H11',renk:'#C2577F',items:[
+['Ne içersin? ___','*su, süt, ayran, meyve suyu','🥛'],['Kahvaltıda ne yersin? ___','*ekmek, peynir, yumurta, zeytin','🍳'],['Neyle yazı yazarsın? ___','kalemle','✏️'],['Neyle saçını tararsın? ___','tarakla','💇'],
+['Yağmur yağınca ne açarsın? ___','şemsiye','☂️'],['Kışın ne giyersin? ___','*mont, bere, atkı, eldiven','🧥'],['Neyle çorba içersin? ___','kaşıkla','🥄'],['Uyurken üstüne ne örtersin? ___','yorgan|battaniye','🛏️'],
+['Doğum gününde ne yeriz? ___','pasta','🎂'],['Gökyüzünde ne uçar? ___','*kuş, uçak, balon, helikopter','✈️'],['Denizde ne yüzer? ___','*balık, gemi, yunus','🐟'],['Parkta ne oynarsın? ___','*kaydırak, salıncak, top','🌳'],
+['Sevdiğin hayvanlar neler? ___','*Kendi seçtiği hayvanlar','🐾'],['Neyle kâğıt keseriz? ___','makasla','✂️'],['Hasta olunca ne içeriz? ___','ilaç|şurup','💊']
+]},
+kimnerede:{ad:'Kim? Nerede?',kod:'Karşılık Verme 10-M',renk:'#3B7DD8',items:[
+['Hastalanınca sana kim bakar? ___','*annem, babam, doktor','🧑‍⚕️'],['Okulda sana kim ders anlatır? ___','öğretmen|öğretmenim','🧑‍🏫'],['Yangını kim söndürür? ___','itfaiyeci|itfaiye','🧑‍🚒'],['Uçağı kim uçurur? ___','pilot','🧑‍✈️'],
+['Yastık nerede durur? ___','yatakta|yatağın üstünde','🛏️'],['Diş fırçan nerede? ___','banyoda','🪥'],['Kaşıklar nerede durur? ___','mutfakta|çekmecede','🥄'],['Balıklar nerede yaşar? ___','denizde|suda','🐠'],
+['Arabayı nereye park ederiz? ___','otoparka|garaja','🅿️'],['Ekmeği nereden alırız? ___','fırından|marketten','🥖'],['Kitapları nereye koyarız? ___','kitaplığa|rafa','📚'],['Seni okula kim götürüyor? ___','*annem, babam, servis','🚌'],
+['En yakın arkadaşın kim? ___','*Arkadaşının adını söyler','🧒'],['Ayakkabılarını nereye koyarsın? ___','ayakkabılığa|kapının önüne','👟']
+]},
+kendim:{ad:'Kendimi anlatıyorum',kod:'Karşılık Verme 7-M · ABLLS H5',renk:'#1F2D46',items:[
+['Adın ne? ___','*Kendi adı','🪪'],['Soyadın ne? ___','*Kendi soyadı','🪪'],['Kaç yaşındasın? ___','*Kendi yaşı','🎂'],['Okulunun adı ne? ___','*Okulunun adı','🏫'],
+['Annenin adı ne? ___','*Annesinin adı','👩'],['Babanın adı ne? ___','*Babasının adı','👨'],['Kardeşin var mı? Adı ne? ___','*Kardeşinin adı','🧒'],['Hangi şehirde yaşıyorsun? ___','*Şehrinin adı','🏙️'],
+['En sevdiğin yemek ne? ___','*Kendi seçimi','🍝'],['En sevdiğin renk ne? ___','*Kendi seçimi','🎨'],['En sevdiğin oyun ne? ___','*Kendi seçimi','🧩'],['Doğum günün ne zaman? ___','*Doğum günü','📅']
+]},
+say:{ad:'Bana söyle',kod:'Karşılık Verme 12-M',renk:'#7A8A2E',items:[
+['Bir meyve söyle: ___','*elma, muz, armut, çilek','🍎'],['Bir hayvan söyle: ___','*kedi, köpek, aslan, kuş','🐾'],['Bir renk söyle: ___','*kırmızı, mavi, sarı, yeşil','🎨'],['Bir taşıt söyle: ___','*araba, otobüs, tren, uçak','🚗'],
+['Giydiğimiz bir şey söyle: ___','*tişört, pantolon, çorap, mont','👕'],['Mutfakta olan bir şey söyle: ___','*tencere, tabak, kaşık, buzdolabı','🍳'],['Üç hayvan say: ___','*Üç farklı hayvan','🐾'],['Üç meyve say: ___','*Üç farklı meyve','🍓'],
+['Okulda kullandığın bir şey söyle: ___','*kalem, defter, silgi, çanta','🎒'],['Uçabilen bir şey söyle: ___','*kuş, uçak, kelebek, arı','🦋'],['Soğuk olan bir şey söyle: ___','*buz, kar, dondurma','🧊'],['Yuvarlak bir şey söyle: ___','*top, portakal, tekerlek','⚽']
+]}
+};
+
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let sel=new Set(['ses','ikili','eylem']),len=10,queue=[],pos=0,log=[],total=0;
+try{const s=JSON.parse(localStorage.getItem('sozum-sel')||'null');if(Array.isArray(s)&&s.length)sel=new Set(s.filter(k=>CATS[k]))}catch(e){}
+function drawCats(){
+  $('cats').innerHTML=Object.entries(CATS).map(([k,c])=>`<button class="cat" style="--c:${c.renk}" data-k="${k}" aria-pressed="${sel.has(k)}"><b>${c.ad}</b><small>${c.kod} · ${c.items.length} kart</small></button>`).join('');
+  document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);if(!sel.size)sel.add(k);try{localStorage.setItem('sozum-sel',JSON.stringify([...sel]))}catch(e){}drawCats()});
+}
+document.querySelectorAll('#lenSeg button').forEach(b=>b.onclick=()=>{len=+b.dataset.n;document.querySelectorAll('#lenSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));voice=v[0]||null;$('ttsWrap').hidden=!voice}catch(e){}}
+try{if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
+function say(t){try{if(!voice||!$('tts').checked)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+const answers=it=>it[1].replace(/^\*/,'').split('|');
+const isOpen=it=>it[1].startsWith('*');
+function firstSound(w){const m=w.match(/^[^aeıioöuüAEIİOÖUÜ]*[aeıioöuüAEIİOÖUÜ]?/);return (m&&m[0]?m[0]:w.slice(0,1))}
+const spoken=it=>it[0].replace('___','…');
+function start(){
+  let all=[];sel.forEach(k=>CATS[k].items.forEach(it=>all.push({k,it})));
+  // kategorileri karıştırarak sırala (aynı türden arka arkaya az gelsin)
+  all=shuffle(all);if(len)all=all.slice(0,len);
+  queue=all.map(x=>({...x,retry:false}));pos=0;log=[];total=queue.length;
+  $('setup').hidden=true;trial();
+}
+function head(){const done=Math.min(pos,queue.length);return `<div class="prog"><span>${done+1} / ${queue.length}</span><span class="barp"><i style="width:${done/queue.length*100}%"></i></span><button class="big s" id="stop" style="min-height:40px;padding:8px 14px;font-size:15px">Bitir</button></div>`}
+function bubble(q,c,filled){
+  const txt=esc(q.it[0]).replace('___',filled?`<span class="blank fill">${esc(filled)}</span>`:'<span class="blank"><i></i><i></i><i></i></span>');
+  return `<div class="bubble" style="--c:${c.renk}"><span class="ct">${c.ad}</span><span class="code">${c.kod}</span><p class="say">${txt}</p>${q.retry?'<p class="open">🔁 Tekrar soru: bu kez ipucusuz söyleyebilir mi?</p>':''}${isOpen(q.it)?'<p class="open">Açık uçlu: anlamı uygun her cevap doğru.</p>':''}<div class="hintbox" id="hb"></div></div>`;
+}
+function trial(){
+  if(pos>=queue.length)return summary();
+  const q=queue[pos],c=CATS[q.k];let lvl=0;
+  const A=answers(q.it);
+  if($('pickMode').checked)return pickTrial(q,c);
+  const open=isOpen(q.it);
+  const steps=open?[['Örnek','Ekranda bir örnek cevap belirir'],['Resim','Konuyu gösteren resim belirir'],['Tam söyle','Bir cevabı söyleyin, çocuk tekrar etsin']]:[['İlk ses','Cevabın ilk hecesi belirir'],['Resim','Cevabın resmi belirir'],['Tam söyle','Cevabı söyleyin, çocuk tekrar etsin']];
+  $('stage').innerHTML=head()+`<div class="trial"><div>${bubble(q,c)}<div class="btns">${voice?'<button class="big s" id="sayB">🔊 Oku</button>':''}</div></div>
+  <div class="ladder"><h3>Gerekirse ipucu</h3><div class="lad">${steps.map((s,i)=>`<button data-l="${i+1}" aria-pressed="false"><span class="n">${i+1}</span><span>${esc(s[0])}<small>${esc(s[1])}</small></span></button>`).join('')}</div>
+  <details class="peek"><summary>👁 Cevabı yalnızca ben göreyim</summary><b>${esc(open?A[0]:A.join(' / '))}</b></details><div class="res"><button class="big g" id="yes">✓ Söyledi</button><button class="big s" id="no">✗ Söylemedi</button></div></div></div>`;
+  say(spoken(q.it));
+  {const r=document.getElementById('stage').getBoundingClientRect();if(r.top<0)document.getElementById('stage').scrollIntoView({block:'start'})}
+  if($('sayB'))$('sayB').onclick=()=>say(spoken(q.it));
+  $('stop').onclick=summary;
+  const hb=$('hb');
+  document.querySelectorAll('.lad button').forEach(b=>b.onclick=()=>{
+    const l=+b.dataset.l;lvl=Math.max(lvl,l);
+    document.querySelectorAll('.lad button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.l<=lvl));
+    let h='';
+    if(lvl>=1)h+=open?`<span class="t" style="font-size:20px">Örnek: ${esc(A[0].split(',')[0])}</span>`:`<span class="t">${esc(firstSound(A[0]))}…</span>`;
+    if(lvl>=2)h=`<span class="em">${q.it[2]}</span>`+h;
+    if(lvl>=3){h=`<span class="em">${q.it[2]}</span><span class="t">${esc(open?A[0]:A[0])}</span>`;say(open?A[0].split(',')[0]:A[0])}
+    else if(lvl===1&&!open)say(firstSound(A[0]));
+    hb.innerHTML=h;
+  });
+  $('yes').onclick=()=>{record(q,['B','K','G','T'][lvl]);pos++;trial()};
+  $('no').onclick=()=>{
+    record(q,'X');
+    const ans=open?A[0]:A.join(' / ');
+    document.querySelector('.say').innerHTML=esc(q.it[0]).replace('___',`<span class="blank fill">${esc(open?A[0].split(',')[0]:A[0])}</span>`);
+    document.querySelector('.ladder').innerHTML=`<div class="model">Doğru cevabı siz söyleyin, çocuk tekrar etsin:<b>${esc(ans)}</b></div><div class="btns"><button class="big" id="nx">Tekrar etti → devam</button></div>`;
+    hb.innerHTML=`<span class="em">${q.it[2]}</span>`;
+    say(open?A[0].split(',')[0]:A[0]);
+    if(!q.retry){const r={...q,retry:true};queue.splice(Math.min(pos+4,queue.length),0,r)}
+    $('nx').onclick=()=>{pos++;trial()};
+  };
+}
+function pickTrial(q,c){
+  // seçenekler: aynı kategoriden iki farklı cevap
+  const others=shuffle(CATS[q.k].items.filter(x=>x!==q.it&&!isOpen(x))).slice(0,2);
+  const A=answers(q.it);
+  if(isOpen(q.it)||others.length<2){pos++;return trial()}
+  const opts=shuffle([[A[0],q.it[2],true],...others.map(o=>[answers(o)[0],o[2],false])]);
+  let tries=0;
+  $('stage').innerHTML=head()+`<div class="trial"><div>${bubble(q,c)}</div><div class="pick"><h3 style="font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)">Hangisi?</h3><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o[2]}"><span class="em">${o[1]}</span>${esc(o[0])}</button>`).join('')}</div><div class="btns"><button class="big" id="nx" hidden>Sonraki →</button></div></div></div>`;
+  say(spoken(q.it));$('stop').onclick=summary;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(b.dataset.ok==='true'){b.classList.add('ok');record(q,tries?'K':'B');document.querySelector('.say').innerHTML=esc(q.it[0]).replace('___',`<span class="blank fill">${esc(A[0])}</span>`);document.querySelectorAll('.opt').forEach(x=>x.disabled=true);$('nx').hidden=false;$('nx').focus();say(A[0])}
+    else{tries++;b.classList.add('bad');b.disabled=true}
+  });
+  $('nx').onclick=()=>{pos++;trial()};
+}
+function record(q,r){log.push({k:q.k,t:q.it[0],r,retry:q.retry})}
+const LBL={B:'Kendiliğinden',K:'İlk ses ipucuyla',G:'Resim ipucuyla',T:'Tam model ile',X:'Söylemedi'};
+function summary(){
+  const first=log.filter(l=>!l.retry);
+  if(!first.length){$('setup').hidden=false;$('stage').innerHTML='';return}
+  const by={};first.forEach(l=>{(by[l.k]=by[l.k]||{n:0,B:0,K:0,G:0,T:0,X:0}).n++;by[l.k][l.r]++});
+  const retr=log.filter(l=>l.retry),retrOk=retr.filter(l=>l.r==='B').length;
+  const B=first.filter(l=>l.r==='B').length;
+  const rows=Object.entries(by).map(([k,v])=>`<tr><td>${esc(CATS[k].ad)}</td><td>${v.n}</td><td>${v.B}</td><td>${v.K+v.G+v.T}</td><td>${v.X}</td><td><b>%${Math.round(v.B/v.n*100)}</b></td></tr>`).join('');
+  const work=[...new Set(first.filter(l=>l.r!=='B').map(l=>l.t.replace('___','…')))];
+  const txt=`Sözüm Sende · ${new Date().toLocaleDateString('tr-TR')}\nKendiliğinden: ${B}/${first.length} (%${Math.round(B/first.length*100)})\n`+Object.entries(by).map(([k,v])=>`${CATS[k].ad}: ${v.B}/${v.n} kendiliğinden, ${v.K+v.G+v.T} ipuçlu, ${v.X} yok`).join('\n')+(retr.length?`\nTekrar sorularında ipucusuz: ${retrOk}/${retr.length}`:'')+(work.length?`\nÇalışılacaklar: ${work.join(' · ')}`:'');
+  $('stage').innerHTML=`<div class="sum"><h2 style="font-size:26px;font-weight:900">🎉 Oturum bitti</h2><p style="font-weight:800;margin-top:6px">${first.length} sorunun ${B} tanesini kendiliğinden tamamladı (%${Math.round(B/first.length*100)}).</p>
+  <table><tr><th>Kartlar</th><th>Soru</th><th>Kendi</th><th>İpuçlu</th><th>Yok</th><th>Kendi %</th></tr>${rows}</table>
+  ${retr.length?`<p style="margin-top:12px;font-weight:700">🔁 Tekrar sorularında ipucusuz söyledi: <b>${retrOk} / ${retr.length}</b></p>`:''}
+  ${work.length?`<p class="open" style="margin-top:14px"><b>Çalışılacaklar:</b> ${work.map(esc).join(' · ')}</p>`:''}
+  <p class="warn">Bu özet çalışma takibi içindir; VB-MAPP aşama puanlaması kılavuzdaki ölçütlerle yapılır.</p>
+  <div class="btns"><button class="big" id="again">Yeni oturum</button><button class="big s" id="copy">Özeti kopyala</button></div><p class="warn" id="cp"></p></div>`;
+  $('again').onclick=()=>{$('setup').hidden=false;$('stage').innerHTML='';window.scrollTo({top:0,behavior:'smooth'})};
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cp').textContent='Kopyalandı.'}catch(e){$('cp').textContent=txt}};
+}
+$('go').onclick=start;
+drawCats();
+}
+</script>
+</body>
+</html>

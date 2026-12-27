@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5N1K Soru Kartları · Hadi</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hadi">
+<meta property="og:title" content="Hadi · Online sosyal beceri grupları">
+<meta property="og:description" content="Otizmli ve Aspergerli çocuklar için online sosyal beceri ve arkadaşlık grupları. Ücretsiz araçlar, aile rehberleri.">
+<meta property="og:image" content="https://hadiarkadas.com/hadi-paylasim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hadiarkadas.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hadiarkadas.com/hadi-paylasim.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="claude:search" content="Ne, kim, nerede, ne zaman, neden, nasıl ve ne lazım sorularıyla resimli soru-cevap kartları. Kart çevirme, resimden seçme ve A4 yazdırma; dil ve konuşma çalışması için.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141C2B);--ink:light-dark(#1F2D46,#F3EDE3);--soft:light-dark(#5A6478,#B5BDCB);--card:light-dark(#FFFFFF,#1D2840);--line:light-dark(#EADFCC,#2C3956);--alt:light-dark(#F3E9DA,#1A2338);--teal:light-dark(#1F7A72,#4FB3A9);--sunbg:light-dark(#FCEBC4,#3A3320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:900;letter-spacing:-.5px}
+button{font:800 16px/1.3 'Nunito',system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
+.bar a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:28px;letter-spacing:-1px;min-height:44px}
+.bar a.back{font-size:16px;font-weight:800;letter-spacing:0;color:var(--teal)}
+</style>
+<div class="bar"><a href="./" aria-label="Hadi ana sayfa"><svg width="40" height="32" viewBox="230 300 630 510" aria-hidden="true"><defs><clipPath id="lg"><circle cx="420" cy="570" r="190"/><polygon points="387,757 264,679 258,798"/></clipPath></defs><circle cx="420" cy="570" r="190" fill="#E8664F"/><polygon points="387,757 264,679 258,798" fill="#E8664F"/><circle cx="670" cy="500" r="170" fill="#1F7A72"/><polygon points="809,597 814,704 700,667" fill="#1F7A72"/><g clip-path="url(#lg)"><circle cx="670" cy="500" r="170" fill="#F2B84B"/><polygon points="809,597 814,704 700,667" fill="#F2B84B"/></g></svg>hadi</a><a class="back" href="./#araclar">← Tüm araçlar</a></div>
+<style>
+[hidden]{display:none!important}
+main{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
+.em{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;line-height:1;font-weight:400}
+.lede{color:var(--soft);margin-top:10px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{--c:#1F2D46;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:48px;font-weight:900;font-size:17px}
+.chip i{font-style:normal;display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.chip[aria-pressed=true] i{background:#fff}
+.bar2{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--alt);border-radius:22px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:10px 16px;min-height:46px}
+.seg button[aria-pressed=true]{background:#1F2D46;color:#FBF6EE}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#1F7A72}
+.stage{margin-top:24px}
+.play{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+@media(max-width:780px){.play{grid-template-columns:minmax(0,1fr);justify-items:center}}
+/* kart */
+.kart{--c:#E8664F;--s:#FCE3DC;width:100%;max-width:400px;aspect-ratio:3/4;background:#fff;border-radius:30px;box-shadow:0 12px 34px rgb(31 45 70/.16);padding:14px;display:flex;flex-direction:column;color:#1F2D46;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.art{flex:1;border-radius:22px;position:relative;overflow:hidden;background:radial-gradient(circle at 22% 24%,#fff8 0 18%,transparent 19%),radial-gradient(circle at 82% 78%,#fff6 0 22%,transparent 23%),radial-gradient(circle at 50% 50%,var(--s) 0 52%,color-mix(in srgb,var(--s) 70%,#fff) 53%)}
+.art:before{content:"";position:absolute;inset:auto -10% -30% -10%;height:55%;background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:50% 50% 0 0}
+.art .e{position:absolute;filter:drop-shadow(0 6px 6px rgb(31 45 70/.15))}
+.art .m{left:50%;top:47%;transform:translate(-50%,-50%);font-size:clamp(110px,36vw,176px)}
+.art.two .m{left:44%}
+.art .s1{right:7%;bottom:7%;font-size:clamp(58px,17vw,88px)}
+.art .s2{left:9%;top:9%;font-size:clamp(44px,12vw,64px)}
+.art .s3{right:10%;top:10%;font-size:clamp(40px,11vw,58px)}
+.art.ans .m{font-size:clamp(120px,40vw,190px)}
+.kart .q{padding:14px 10px 6px;text-align:center;font-weight:900;font-size:clamp(22px,5.6vw,28px);line-height:1.2;min-height:80px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.kart .q b{color:var(--c)}
+.kart .q small{display:block;font-size:.72em;font-weight:800;color:#3A4660}
+.kart .tag{position:absolute;top:24px;left:24px;background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;font-size:13px;color:var(--c);z-index:2}
+.kart .num{position:absolute;top:24px;right:24px;background:#fff;border-radius:999px;padding:4px 10px;font-weight:900;font-size:13px;color:#5A6478;z-index:2}
+.no{position:relative;display:inline-block}
+.no:after{content:"";position:absolute;left:-6%;right:-6%;top:50%;height:12%;background:#D9363E;border-radius:99px;transform:rotate(-35deg);box-shadow:0 0 0 4px #fff}
+/* çevirme */
+.flip{width:100%;max-width:400px;perspective:1400px}
+.inner{display:grid;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.inner>.kart{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.inner>.back{transform:rotateY(180deg)}
+.flip.on .inner{transform:rotateY(180deg)}
+/* paneller */
+.panel h2{font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.2}
+.sub{color:var(--soft);font-weight:700;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.big{font:900 18px/1.1 'Nunito',sans-serif;border:0;border-radius:18px;padding:15px 22px;min-height:56px;background:#E8664F;color:#fff;box-shadow:0 5px 0 #B9472F}
+.big.g{background:#1F7A72;box-shadow:0 5px 0 #145750}.big.y{background:#F2B84B;color:#1F2D46;box-shadow:0 5px 0 #C38E2C}.big.s{background:var(--alt);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.big:active{transform:translateY(3px)}
+.big:disabled{opacity:.45;cursor:default;transform:none}
+.prog{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--soft);margin-bottom:12px}
+.prog .barp{flex:1;height:10px;border-radius:99px;background:var(--alt);overflow:hidden}.prog .barp i{display:block;height:100%;background:#1F7A72;border-radius:99px;transition:width .3s}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:22px;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:150px;font-weight:900;font-size:17px;line-height:1.2;text-align:center}
+.opt .em{font-size:64px}
+.opt:hover{border-color:#1F7A72}
+.opt.ok{border-color:#1F7A72;background:color-mix(in srgb,#1F7A72 16%,var(--card))}
+.opt.bad{opacity:.4;border-style:dashed}
+@media(prefers-reduced-motion:no-preference){.opt.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}}
+.fb{margin-top:14px;font-weight:900;font-size:19px;min-height:28px}.fb.ok{color:#1F7A72}.fb.no{color:#C24A33}
+.tip{background:var(--alt);border-radius:16px;padding:12px 16px;font-weight:700;margin-top:14px;font-size:15px}
+.sum{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;max-width:640px}
+.sum table{width:100%;border-collapse:collapse;margin-top:10px}.sum td{padding:6px 0;border-bottom:1px solid var(--line);font-weight:700}.sum td:last-child{text-align:right;font-weight:900}
+.prevgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:18px}
+.prevgrid .kart{max-width:none;border-radius:18px;padding:8px;box-shadow:0 4px 14px rgb(31 45 70/.1)}
+.prevgrid .kart .q{font-size:14px;min-height:46px;padding:8px 4px 2px}
+.prevgrid .art .m{font-size:64px}.prevgrid .art .s1{font-size:34px}.prevgrid .art .s2,.prevgrid .art .s3{font-size:28px}
+.prevgrid .kart .tag,.prevgrid .kart .num{top:14px;font-size:10px;padding:2px 8px}.prevgrid .kart .tag{left:14px}.prevgrid .kart .num{right:14px}
+.note{margin-top:30px;background:var(--sunbg);border-radius:22px;padding:18px 20px;max-width:760px}
+.note h3{font-size:18px;font-weight:900;margin:0 0 6px}.note p,.note li{font-size:15.5px}.note ul{margin:6px 0 0;padding-left:20px}
+#print{display:none}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff!important}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  .pp{display:grid;grid-template-columns:90mm 90mm;grid-auto-rows:126mm;gap:8mm;justify-content:center;page-break-after:always;break-after:page}
+  .pp:last-child{page-break-after:auto;break-after:auto}
+  .pp .kart{max-width:none;width:90mm;height:126mm;aspect-ratio:auto;box-shadow:none;border:0.4mm dashed #9AA3B5;border-radius:6mm;padding:3.5mm}
+  .pp .art{border-radius:4mm}
+  .pp .art .m{font-size:40mm}.pp .art.ans .m{font-size:46mm}.pp .art .s1{font-size:20mm}.pp .art .s2,.pp .art .s3{font-size:16mm}
+  .pp .kart .q{font-size:6.6mm;min-height:22mm;padding:3mm 2mm 1mm}
+  .pp .kart .tag,.pp .kart .num{top:6mm;font-size:3.2mm}.pp .kart .tag{left:6mm}.pp .kart .num{right:6mm}
+}
+</style>
+<main>
+<h1>5N1K Soru Kartları</h1>
+<p class="lede">Ne? Kim? Nerede? Ne zaman? Neden? Nasıl? Bir de “Ne lazım?”. Resme bakıp soruyu cevaplayın, kartı çevirip doğru cevabı görün. Yetişkinle birlikte, kendi başına ya da yazdırıp masada oynanır.</p>
+<div class="chips" id="chips" role="group" aria-label="Soru türü"></div>
+<div class="bar2">
+  <div class="seg" role="group" aria-label="Oynama biçimi" id="modeSeg"><button data-m="kart" aria-pressed="true">🃏 Kart çevir</button><button data-m="sec" aria-pressed="false">👆 Seç</button><button data-m="yazdir" aria-pressed="false">🖨️ Yazdır</button></div>
+  <label class="chk" id="ttsWrap" hidden><input type="checkbox" id="tts">Soruyu sesli oku</label>
+</div>
+<div class="stage" id="stage" aria-live="polite"></div>
+
+<section class="note">
+<h3>Nasıl kullanılır?</h3>
+<ul>
+<li><b>Kart çevir:</b> Yetişkin soruyu okur, çocuk cevabı söyler. Kartı çevirip cevaba birlikte bakarsınız. Çocuğun cevabını tek dokunuşla işaretleyin: kendi söyledi, ipucuyla söyledi, henüz değil. Destenin sonunda kısa bir özet çıkar.</li>
+<li><b>Seç:</b> Çocuk üç resimden doğru cevabı seçer. Henüz konuşarak cevap veremeyen ya da kendi başına çalışan çocuklar için.</li>
+<li><b>Yazdır:</b> Seçtiğiniz seti A4’e soru ve cevap kartları olarak yazdırın, kesip masada eşleştirme oyunu oynayın.</li>
+</ul>
+<p style="margin-top:8px">Önce çocuğun en kolay cevapladığı türle başlayın, genellikle “Ne?” ve “Nerede?”. “Ne zaman?” ve “Neden?” soruları zaman ve neden-sonuç kavramı istediği için daha sonra gelir. Cevap tam cümle olmak zorunda değil; önce anlamın doğru olması yeter.</p>
+</section>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:0 auto 24px;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu araç, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+
+</main>
+<div id="print"></div>
+<script>
+// [sahne, soru, cevap, cevapEmoji, [yanlış, emoji], [yanlış, emoji], durum(ne lazım için)]
+// Cevap emojisinin başındaki "!" = üstü çizili (yok anlamında)
+const SETS={
+ne:{ad:'Ne?',renk:'#E8664F',soft:'#FCE3DC',kelime:/\b(ne|neyi|neye|neyle)\b/i,items:[
+['🐇','Tavşan ne yer?','Havuç','🥕',['Et','🍖'],['Balık','🐟']],
+['🐈','Kedi ne yer?','Balık','🐟',['Muz','🍌'],['Ot','🌿']],
+['🐒','Maymun ne yer?','Muz','🍌',['Peynir','🧀'],['Kemik','🦴']],
+['🐕','Köpek ne kemirir?','Kemik','🦴',['Çiçek','🌸'],['Dondurma','🍦']],
+['🐝','Arı ne yapar?','Bal','🍯',['Süt','🥛'],['Ekmek','🍞']],
+['🐔','Tavuk ne verir?','Yumurta','🥚',['Süt','🥛'],['Yün','🧶']],
+['🐄','İnek ne verir?','Süt','🥛',['Yumurta','🥚'],['Bal','🍯']],
+['🐑','Koyun ne verir?','Yün','🧶',['Bal','🍯'],['Yumurta','🥚']],
+['👀','Gözümüze ne takarız?','Gözlük','👓',['Eldiven','🧤'],['Çorap','🧦']],
+['🥶 🧊','Kışın elimize ne takarız?','Eldiven','🧤',['Gözlük','👓'],['Terlik','🩴']],
+['🦶','Ayağımıza ne giyeriz?','Ayakkabı','👟',['Şapka','🧢'],['Eldiven','🧤']],
+['🙂 ☀️','Güneşte başımıza ne takarız?','Şapka','🧢',['Çorap','🧦'],['Ayakkabı','👟']],
+['🦷','Dişlerimizi neyle fırçalarız?','Diş fırçası','🪥',['Kaşık','🥄'],['Kalem','✏️']],
+['🍲','Çorbayı neyle içeriz?','Kaşık','🥄',['Makas','✂️'],['Kalem','✏️']],
+['📄','Kâğıdı neyle keseriz?','Makas','✂️',['Kaşık','🥄'],['Fırça','🖌️']],
+['🖼️','Neyle resim yaparız?','Boya kalemi','🖍️',['Çekiç','🔨'],['Kaşık','🥄']],
+['📱','Telefonla ne yaparız?','Konuşuruz','🗣️',['Yeriz','🍽️'],['Yüzeriz','🏊']],
+['📖','Kitapla ne yaparız?','Okuruz','🤓',['Yeriz','🍽️'],['Uyuruz','😴']],
+['🌃','Gece gökyüzünde ne çıkar?','Ay','🌙',['Güneş','☀️'],['Gökkuşağı','🌈']],
+['🎉','Doğum gününde ne yeriz?','Pasta','🎂',['Çorba','🍲'],['Pilav','🍚']],
+['⛄','Kışın ne yağar?','Kar','❄️',['Yaprak','🍂'],['Çiçek','🌸']],
+['🥵','Susayınca ne içeriz?','Su','💧',['Ekmek','🍞'],['Kek','🍰']],
+['🌷','Çiçeğe ne veririz?','Su','💧',['Süt','🥛'],['Kola','🥤']],
+['👶','Bebek neyle süt içer?','Biberon','🍼',['Fincan','☕'],['Kova','🪣']],
+['🤒','Hasta olunca ne içeriz?','İlaç','💊',['Kola','🥤'],['Kahve','☕']],
+['🐟','Balık suda ne yapar?','Yüzer','🏊',['Uçar','🦅'],['Koşar','🏃']],
+['⏰','Saat ne gösterir?','Zamanı','🕒',['Hava durumunu','🌦️'],['Yolu','🗺️']],
+['🧺 🍉','Pikniğe giderken sepete ne koyarız?','Yiyecek','🥪',['Yastık','🛏️'],['Televizyon','📺']]
+]},
+kim:{ad:'Kim?',renk:'#3E9B5B',soft:'#DDF0E3',kelime:/\b(kim|kime|kimden|kimin)\b/i,items:[
+['🔥 🏠','Yangını kim söndürür?','İtfaiyeci','🧑‍🚒',['Aşçı','🧑‍🍳'],['Pilot','🧑‍✈️']],
+['🤒','Hastaları kim muayene eder?','Doktor','🧑‍⚕️',['Polis','👮'],['Çiftçi','🧑‍🌾']],
+['✈️','Uçağı kim uçurur?','Pilot','🧑‍✈️',['Öğretmen','🧑‍🏫'],['Doktor','🧑‍⚕️']],
+['🍳 🍽️','Lokantada yemeği kim pişirir?','Aşçı','🧑‍🍳',['Pilot','🧑‍✈️'],['İtfaiyeci','🧑‍🚒']],
+['🏫 📚','Okulda dersi kim anlatır?','Öğretmen','🧑‍🏫',['Aşçı','🧑‍🍳'],['Çiftçi','🧑‍🌾']],
+['🚓','Trafiği kim düzenler?','Polis','👮',['Ressam','🧑‍🎨'],['Aşçı','🧑‍🍳']],
+['🥕 🌱','Tarlada sebzeyi kim yetiştirir?','Çiftçi','🧑‍🌾',['Pilot','🧑‍✈️'],['Astronot','🧑‍🚀']],
+['🚀 🌍','Uzaya kim gider?','Astronot','🧑‍🚀',['Çiftçi','🧑‍🌾'],['Aşçı','🧑‍🍳']],
+['🎨','Tuvale resmi kim yapar?','Ressam','🧑‍🎨',['İtfaiyeci','🧑‍🚒'],['Polis','👮']],
+['🎤 🎶','Konserde kim şarkı söyler?','Şarkıcı','🧑‍🎤',['Doktor','🧑‍⚕️'],['Çiftçi','🧑‍🌾']],
+['🏗️ 🧱','Binaları kim yapar?','İnşaat işçisi','👷',['Pilot','🧑‍✈️'],['Şarkıcı','🧑‍🎤']],
+['💇','Saçımızı kim keser?','Kuaför','💈',['Polis','👮'],['Çiftçi','🧑‍🌾']],
+['💻','Bilgisayar oyunlarını kim yapar?','Yazılımcı','🧑‍💻',['Aşçı','🧑‍🍳'],['Çiftçi','🧑‍🌾']],
+['🐕 🤕','Hasta hayvanlara kim bakar?','Veteriner','🩺',['Pilot','🧑‍✈️'],['Ressam','🧑‍🎨']],
+['📚','Kitapları kim yazar?','Yazar','✍️',['Pilot','🧑‍✈️'],['İtfaiyeci','🧑‍🚒']],
+['⚽ 🏟️','Maçta düdüğü kim çalar?','Hakem','🟨',['Aşçı','🧑‍🍳'],['Ressam','🧑‍🎨']],
+['🐟 🌊','Denizde balığı kim tutar?','Balıkçı','🎣',['Pilot','🧑‍✈️'],['Kuaför','💈']],
+['✉️ 📦','Kargoyu kapımıza kim getirir?','Kargocu','🚚',['Astronot','🧑‍🚀'],['Hakem','🟨']],
+['👶 🍼','Bebeğe kim bakar?','Annesi ya da babası','👩‍🍼',['Astronot','🧑‍🚀'],['Hakem','🟨']],
+['🏫 🤕','Okulda düşersen kime söylersin?','Öğretmenime','🧑‍🏫',['Hiç kimseye','🤐'],['Kediye','🐈']],
+['🛒 😟','Markette kaybolursan kimden yardım istersin?','Kasadaki görevliden','🧑‍💼',['Kimseden','🤐'],['Güvercinden','🕊️']],
+['🎂 🎁','Doğum gününde hediyeyi kime veririz?','Doğum günü olan kişiye','🥳',['Kendimize','🙋'],['Postacıya','📮']],
+['🌳 🍎','Ağaçtaki elmayı kim toplar?','Bahçıvan','🧑‍🌾',['Pilot','🧑‍✈️'],['Hakem','🟨']],
+['🦷','Dişlerimize kim bakar?','Diş hekimi','🧑‍⚕️',['Aşçı','🧑‍🍳'],['Pilot','🧑‍✈️']]
+]},
+nerede:{ad:'Nerede?',renk:'#1F7A72',soft:'#D6EEEA',kelime:/\b(nerede|nereden|nereye)\b/i,items:[
+['🐠','Balık nerede yaşar?','Denizde','🌊',['Ağaçta','🌳'],['Çölde','🏜️']],
+['🐧','Penguen nerede yaşar?','Buzulların üstünde','🧊',['Çölde','🏜️'],['Ormanda','🌳']],
+['🐫','Deve nerede yaşar?','Çölde','🏜️',['Denizde','🌊'],['Karlı dağda','🏔️']],
+['🐒','Maymun nerede yaşar?','Ormanda','🌴',['Denizde','🌊'],['Buzulda','🧊']],
+['🐄','İnek nerede yaşar?','Çiftlikte','🚜',['Denizde','🌊'],['Okulda','🏫']],
+['🐦','Kuş yuvasını nereye yapar?','Ağaca','🌳',['Denize','🌊'],['Buzdolabına','🧊']],
+['✈️','Uçak nerede uçar?','Gökyüzünde','☁️',['Denizde','🌊'],['Yolda','🛣️']],
+['🚢','Gemi nerede gider?','Denizde','🌊',['Havada','☁️'],['Rayda','🛤️']],
+['🚆','Tren nerede gider?','Rayda','🛤️',['Denizde','🌊'],['Havada','☁️']],
+['🚗','Araba nerede gider?','Yolda','🛣️',['Denizde','🌊'],['Rayda','🛤️']],
+['🧑‍🏫','Öğretmen nerede çalışır?','Okulda','🏫',['Hastanede','🏥'],['Çiftlikte','🚜']],
+['🧑‍⚕️','Doktor nerede çalışır?','Hastanede','🏥',['Okulda','🏫'],['Fırında','🥖']],
+['🍞','Ekmeği nereden alırız?','Fırından','🥖',['Eczaneden','💊'],['Kütüphaneden','📚']],
+['💊','İlacı nereden alırız?','Eczaneden','⚕️',['Fırından','🥖'],['Oyuncakçıdan','🧸']],
+['🥦 🍅','Sebzeyi nereden alırız?','Manavdan','🧺',['Eczaneden','💊'],['Kütüphaneden','📚']],
+['📚','Kitapları nereden ödünç alırız?','Kütüphaneden','🏛️',['Denizden','🌊'],['Fırından','🥖']],
+['🥚','Yumurtayı nerede pişiririz?','Tavada','🍳',['Bardakta','🥛'],['Çantada','🎒']],
+['🍦','Dondurmayı nerede saklarız?','Dondurucuda','🧊',['Fırında','🔥'],['Çantada','🎒']],
+['🪥','Diş fırçası nerede durur?','Banyoda','🛁',['Bahçede','🌳'],['Arabada','🚗']],
+['😴','Nerede uyuruz?','Yatakta','🛏️',['Küvette','🛁'],['Masada','🪑']],
+['🧒 ⚽','Çocuklar nerede oynar?','Parkta','🌳',['Hastanede','🏥'],['Mutfakta','🍳']],
+['✉️','Mektubu nereye atarız?','Posta kutusuna','📮',['Çöpe','🗑️'],['Havuza','🏊']],
+['🍌','Muz kabuğunu nereye atarız?','Çöp kutusuna','🗑️',['Denize','🌊'],['Masaya','🪑']],
+['✈️ 🧳','Uçağa nereden bineriz?','Havalimanından','🛫',['Limandan','⚓'],['Hastaneden','🏥']],
+['💵','Parayı nerede taşırız?','Cüzdanda','👛',['Buzdolabında','🧊'],['Saksıda','🪴']],
+['🏊','Nerede yüzeriz?','Havuzda','🌊',['Yatakta','🛏️'],['Markette','🛒']],
+['🍎','Elma nerede yetişir?','Ağaçta','🌳',['Denizde','🌊'],['Buzdolabında','🧊']],
+['🚗 🌙','Gece araba nerede durur?','Otoparkta','🅿️',['Mutfakta','🍳'],['Havuzda','🏊']]
+]},
+nezaman:{ad:'Ne zaman?',renk:'#D98A1E',soft:'#FCEBCB',kelime:/\b(ne zaman)\b/i,items:[
+['☂️','Ne zaman şemsiye açarız?','Yağmur yağınca','🌧️',['Güneşli havada','☀️'],['Uyurken','😴']],
+['🧥','Ne zaman mont giyeriz?','Hava soğuyunca','🥶',['Hava çok sıcakken','🥵'],['Banyoda','🛁']],
+['🏖️','Ne zaman denize gireriz?','Yazın','☀️',['Kışın','❄️'],['Gece uyurken','🌙']],
+['🥤','Ne zaman su içeriz?','Susayınca','🥵',['Uykumuz gelince','😴'],['Hapşırınca','🤧']],
+['🍽️','Ne zaman yemek yeriz?','Acıkınca','😋',['Üşüyünce','🥶'],['Hapşırınca','🤧']],
+['🧼','Ne zaman ellerimizi yıkarız?','Yemekten önce','🍽️',['Uyurken','😴'],['Şarkı söylerken','🎤']],
+['🛏️','Ne zaman yatarız?','Gece olunca','🌙',['Acıkınca','😋'],['Okul zili çalınca','🔔']],
+['⏰','Ne zaman uyanırız?','Sabah olunca','🌅',['Gece yarısı','🌌'],['Yemek yerken','🍽️']],
+['🧻','Ne zaman mendil kullanırız?','Hapşırınca','🤧',['Gülünce','😂'],['Koşunca','🏃']],
+['💡','Ne zaman ışığı yakarız?','Hava kararınca','🌃',['Güneş doğunca','🌅'],['Yemek yerken','🍽️']],
+['🧑‍⚕️','Ne zaman doktora gideriz?','Hastalanınca','🤒',['Doğum gününde','🎂'],['Acıkınca','😋']],
+['🕯️','Ne zaman mum üfleriz?','Doğum gününde','🎂',['Banyoda','🛁'],['Derste','🏫']],
+['🌞 🗣️','Ne zaman “Günaydın” deriz?','Sabah','🌅',['Gece yatarken','🌙'],['Akşam yemeğinde','🍽️']],
+['🙂 🗣️','Ne zaman “Teşekkür ederim” deriz?','Biri bize yardım edince','🤝',['Biri bize kızınca','😠'],['Uyurken','😴']],
+['✋ 🏫','Ne zaman parmak kaldırırız?','Sınıfta söz isteyince','🙋',['Yemek yerken','🍽️'],['Yüzerken','🏊']],
+['❄️','Ne zaman kar yağar?','Kışın','⛄',['Yazın','🏖️'],['İlkbaharda','🌷']],
+['🍂','Ne zaman yapraklar dökülür?','Sonbaharda','🌬️',['Yazın','☀️'],['İlkbaharda','🌷']],
+['🌷','Ne zaman çiçekler açar?','İlkbaharda','🌱',['Kışın','❄️'],['Gece','🌙']],
+['🕶️','Ne zaman güneş gözlüğü takarız?','Güneş parlayınca','☀️',['Yağmurda','🌧️'],['Gece','🌙']],
+['🚦 🚶','Ne zaman karşıya geçeriz?','Yeşil ışık yanınca','🟢',['Kırmızı ışık yanınca','🔴'],['Araba gelirken','🚗']],
+['🪥','Ne zaman dişlerimizi fırçalarız?','Yatmadan önce','🌙',['Yüzerken','🏊'],['Koşarken','🏃']],
+['🤫','Ne zaman sessiz oluruz?','Bebek uyurken','👶',['Gol olunca','⚽'],['Doğum günü şarkısında','🎉']],
+['🙇','Ne zaman özür dileriz?','Birinin canını yanlışlıkla acıtınca','🤕',['Hediye alınca','🎁'],['Gol atınca','⚽']],
+['💺','Ne zaman emniyet kemerini takarız?','Arabaya binince','🚗',['Yatağa girince','🛏️'],['Parka gidince','🌳']],
+['🎒','Ne zaman çantamızı hazırlarız?','Okula gitmeden önce','🏫',['Banyo yaparken','🛁'],['Uyurken','😴']]
+]},
+neden:{ad:'Neden?',renk:'#8E6BBF',soft:'#ECE4F6',kelime:/\b(neden)\b/i,items:[
+['🧍 ☂️','Neden şemsiye açtı?','Çünkü yağmur yağıyor.','🌧️',['Çünkü acıktı.','😋'],['Çünkü uykusu geldi.','😴']],
+['🧒 🧥','Neden mont giydi?','Çünkü hava soğuk.','🥶',['Çünkü hava sıcak.','🥵'],['Çünkü yüzecek.','🏊']],
+['🧒 🍝','Neden yemek yiyor?','Çünkü acıkmış.','😋',['Çünkü üşümüş.','🥶'],['Çünkü hapşırmış.','🤧']],
+['🧒 🏥','Neden doktora gitti?','Çünkü hasta.','🤒',['Çünkü doğum günü.','🎂'],['Çünkü maç var.','⚽']],
+['🥱','Neden esniyor?','Çünkü uykusu geldi.','😴',['Çünkü acıktı.','😋'],['Çünkü gol attı.','⚽']],
+['😂','Neden gülüyor?','Çünkü komik bir şey gördü.','🤡',['Çünkü düştü.','🤕'],['Çünkü ilacı acı.','💊']],
+['😣 🙉','Neden kulaklarını kapattı?','Çünkü ses çok yüksek.','📢',['Çünkü acıktı.','😋'],['Çünkü güneş battı.','🌇']],
+['🩹','Neden yara bandı yapıştırdı?','Çünkü düşüp dizini yaraladı.','🤕',['Çünkü kar yağdı.','❄️'],['Çünkü pasta yedi.','🎂']],
+['💡','Neden ışığı yaktı?','Çünkü hava karardı.','🌃',['Çünkü güneş doğdu.','🌅'],['Çünkü susadı.','🥤']],
+['🧻','Neden mendil aldı?','Çünkü hapşırdı.','🤧',['Çünkü güldü.','😂'],['Çünkü koştu.','🏃']],
+['🐈 🌳','Kedi neden ağaca çıktı?','Çünkü köpekten korktu.','🐕',['Çünkü dondurma istedi.','🍦'],['Çünkü kitap okuyacak.','📖']],
+['🥀','Çiçek neden soldu?','Çünkü kimse ona su vermedi.','!💧',['Çünkü çok güldü.','😂'],['Çünkü müzik dinledi.','🎵']],
+['🚗 🚦','Arabalar neden durdu?','Çünkü ışık kırmızı.','🔴',['Çünkü ışık yeşil.','🟢'],['Çünkü saat beş.','🕔']],
+['👶 😭','Bebek neden ağlıyor?','Çünkü acıkmış.','🍼',['Çünkü gol oldu.','⚽'],['Çünkü güneş açtı.','☀️']],
+['🪟','Neden pencereyi açtı?','Çünkü içerisi çok sıcak.','🥵',['Çünkü dışarıda kar var.','❄️'],['Çünkü uykusu geldi.','😴']],
+['🏃 🚌','Neden koşuyor?','Çünkü servisi kaçırmak üzere.','⏰',['Çünkü uyuyor.','😴'],['Çünkü resim yapıyor.','🎨']],
+['🧼','Neden ellerini yıkıyor?','Çünkü yemek yiyecek.','🍽️',['Çünkü top oynayacak.','⚽'],['Çünkü şarkı söyleyecek.','🎤']],
+['😞','Neden üzgün?','Çünkü balonu uçup gitti.','🎈',['Çünkü pasta yedi.','🎂'],['Çünkü oyunu kazandı.','🏆']],
+['😄','Neden mutlu?','Çünkü hediye aldı.','🎁',['Çünkü dizi kanadı.','🤕'],['Çünkü oyuncağı kırıldı.','💔']],
+['😨','Neden korktu?','Çünkü gök gürledi.','⛈️',['Çünkü dondurma yedi.','🍦'],['Çünkü güneş açtı.','☀️']],
+['🙇 🧒','Arkadaşına neden “Özür dilerim” dedi?','Çünkü yanlışlıkla ona çarptı.','💥',['Çünkü ona hediye verdi.','🎁'],['Çünkü acıktı.','😋']],
+['👟','Ayakkabılarını neden çıkardı?','Çünkü eve girdi.','🏠',['Çünkü okula gidiyor.','🏫'],['Çünkü yürüyüşe çıkacak.','🚶']],
+['🍦 🧊','Dondurmayı neden dondurucuya koydu?','Çünkü erimesin istedi.','💧',['Çünkü ısınsın istedi.','🔥'],['Çünkü uyusun istedi.','😴']],
+['📱 🔔','Telefon neden çalıyor?','Çünkü biri arıyor.','📞',['Çünkü yağmur yağıyor.','🌧️'],['Çünkü acıktı.','😋']],
+['🤫 🚶','Neden sessizce yürüyor?','Çünkü kardeşi uyuyor.','👶',['Çünkü maç izliyor.','⚽'],['Çünkü acıkmış.','😋']],
+['🧒 🤝','Neden arkadaşına yardım etti?','Çünkü arkadaşı kutuyu taşıyamıyordu.','📦',['Çünkü hava güneşliydi.','☀️'],['Çünkü dondurma yedi.','🍦']]
+]},
+nasil:{ad:'Nasıl?',renk:'#3B7DD8',soft:'#DCE8F8',kelime:/\b(nasıl)\b/i,items:[
+['⚽','Topa nasıl vururuz?','Ayağımızla tekmeleyerek','🦶',['Kulağımızla','👂'],['Burnumuzla','👃']],
+['🪜','Merdivenden nasıl çıkarız?','Basamak basamak','👣',['Yüzerek','🏊'],['Uçarak','🦅']],
+['🐟','Balık nasıl ilerler?','Yüzerek','🏊',['Yürüyerek','🚶'],['Uçarak','🦅']],
+['🐦','Kuş nasıl gider?','Uçarak','🪶',['Sürünerek','🐍'],['Bisikletle','🚲']],
+['🐍','Yılan nasıl ilerler?','Sürünerek','〰️',['Uçarak','🪶'],['Zıplayarak','🦘']],
+['🍞','Ekmeği nasıl keseriz?','Bıçakla keserek','🔪',['Kaşıkla','🥄'],['Ayağımızla','🦶']],
+['📞 🧒','Uzaktaki arkadaşımızla nasıl konuşuruz?','Telefonla arayarak','📱',['Bağırarak','📢'],['Uyuyarak','😴']],
+['🌑','Karanlık odayı nasıl aydınlatırız?','Işığı yakarak','💡',['Su içerek','💧'],['Gözlerimizi kapatarak','🙈']],
+['🎈','Balonu nasıl şişiririz?','Üfleyerek','💨',['Yiyerek','🍽️'],['Uyuyarak','😴']],
+['🦷','Dişlerimizi nasıl temizleriz?','Fırçalayarak','🪥',['Üfleyerek','💨'],['Şarkı söyleyerek','🎤']],
+['🖐️','Ellerimizi nasıl temizleriz?','Sabunla yıkayarak','🧼',['Pantolona silerek','👖'],['Sallayarak','👋']],
+['🏫','Okula nasıl gideriz?','Servisle','🚌',['Uçakla','✈️'],['Gemiyle','🚢']],
+['🏙️ 🧳','Çok uzak bir şehre nasıl gideriz?','Uçakla','✈️',['Kaykayla','🛹'],['Patenle','🛼']],
+['🍲','Sıcak çorbayı nasıl soğuturuz?','Üfleyerek','💨',['Ocağa koyarak','🔥'],['Tuz ekleyerek','🧂']],
+['🚲','Bisikleti nasıl sürer?','Pedal çevirerek','🦵',['Üfleyerek','💨'],['Yüzerek','🏊']],
+['🥅','Gol nasıl atılır?','Topu kaleye vurarak','⚽',['Topu saklayarak','🙈'],['Oturarak','🪑']],
+['🧒 🧒','Yeni bir arkadaşla nasıl tanışırız?','“Merhaba, benim adım…” diyerek','👋',['Arkamızı dönerek','🙅'],['Bağırarak','📢']],
+['👤 👆','Birinin dikkatini nasıl çekeriz?','Adını söyleyerek','🗣️',['İterek','💥'],['Saklanarak','🙈']],
+['😠','Öfkelenince nasıl sakinleşiriz?','Derin nefes alarak','🌬️',['Eşya fırlatarak','💥'],['Bağırarak','📢']],
+['🧍 🧍 🧍','Sırada nasıl bekleriz?','Sıramız gelene kadar sabırla','⏳',['Öne geçerek','⏩'],['İterek','💥']],
+['✏️ 🧒','Arkadaşımızın kalemini nasıl isteriz?','“Kalemini alabilir miyim?” diye sorarak','🙋',['Sormadan alarak','🤚'],['Ağlayarak','😭']],
+['🧴','Şişenin kapağını nasıl açarız?','Çevirerek','🔄',['Isırarak','🦷'],['Üfleyerek','💨']],
+['❄️ 🧤','Kartopunu nasıl yaparız?','Karı avucumuzda sıkıştırarak','🤲',['Pişirerek','🍳'],['Suya atarak','💧']],
+['🎁','Hediyeyi nasıl açarız?','Paketini yırtarak ya da açarak','🎀',['Suya batırarak','💧'],['Üstüne oturarak','🪑']]
+]},
+nelazim:{ad:'Ne lazım?',renk:'#C2577F',soft:'#F7DFE8',kelime:/\b(ne lazım)\b/i,items:[
+['🧒 🖼️','Ne lazım?','Boya kalemleri','🖍️',['Kaşık','🥄'],['Çekiç','🔨'],'Çocuk resim yapacak.'],
+['📄','Ne lazım?','Makas','✂️',['Diş fırçası','🪥'],['Top','⚽'],'Çocuk kâğıdı kesecek.'],
+['🌧️ 🚪','Ne lazım?','Şemsiye','☂️',['Güneş gözlüğü','🕶️'],['Mayo','🩱'],'Yağmur yağıyor, dışarı çıkacak.'],
+['🏖️','Ne lazım?','Mayo','🩱',['Mont','🧥'],['Atkı','🧣'],'Denize girecek.'],
+['❄️ 🧒','Ne lazım?','Mont','🧥',['Mayo','🩱'],['Terlik','🩴'],'Kar yağıyor, dışarı çıkacak.'],
+['🦷','Ne lazım?','Diş fırçası','🪥',['Makas','✂️'],['Kaşık','🥄'],'Dişlerini fırçalayacak.'],
+['🍲','Ne lazım?','Kaşık','🥄',['Makas','✂️'],['Kalem','✏️'],'Çorba içecek.'],
+['🪵 🔩','Ne lazım?','Çekiç','🔨',['Kaşık','🥄'],['Fırça','🖌️'],'Tahtaya çivi çakacak.'],
+['📓','Ne lazım?','Kalem','✏️',['Çatal','🍴'],['Top','⚽'],'Defterine yazı yazacak.'],
+['🌑 🚶','Ne lazım?','El feneri','🔦',['Güneş gözlüğü','🕶️'],['Şemsiye','☂️'],'Karanlıkta yolunu bulacak.'],
+['🛒','Ne lazım?','Para','💵',['Diş fırçası','🪥'],['Top','⚽'],'Markette alışverişini ödeyecek.'],
+['🌻','Ne lazım?','Su','💧',['Kola','🥤'],['Kalem','✏️'],'Çiçeği sulayacak.'],
+['🚪','Ne lazım?','Anahtar','🔑',['Kaşık','🥄'],['Kalem','✏️'],'Kapıyı kilitleyecek.'],
+['😴 🌅','Ne lazım?','Çalar saat','⏰',['Top','⚽'],['Şemsiye','☂️'],'Sabah erken uyanacak.'],
+['🥚','Ne lazım?','Tava','🍳',['Kitap','📖'],['Top','⚽'],'Yumurta pişirecek.'],
+['🎁','Ne lazım?','Kurdele','🎀',['Çekiç','🔨'],['Kaşık','🥄'],'Hediyeyi süsleyecek.'],
+['🤒','Ne lazım?','Termometre','🌡️',['Makas','✂️'],['Top','⚽'],'Ateşini ölçecek.'],
+['🏃 🥅','Ne lazım?','Top','⚽',['Kaşık','🥄'],['Şemsiye','☂️'],'Futbol oynayacak.'],
+['🧒 👵','Ne lazım?','Telefon','📱',['Çekiç','🔨'],['Kaşık','🥄'],'Babaannesini arayacak.'],
+['🚲','Ne lazım?','Kask','⛑️',['Mayo','🩱'],['Atkı','🧣'],'Bisiklete binecek.'],
+['✉️','Ne lazım?','Posta kutusu','📮',['Top','⚽'],['Kaşık','🥄'],'Mektup gönderecek.'],
+['📐 📄','Ne lazım?','Cetvel','📏',['Kaşık','🥄'],['Şemsiye','☂️'],'Düz bir çizgi çizecek.'],
+['🍌','Ne lazım?','Çöp kutusu','🗑️',['Vazo','🏺'],['Cüzdan','👛'],'Muz kabuğunu atacak.'],
+['✈️ 🏖️','Ne lazım?','Bavul','🧳',['Tencere','🍲'],['Kova','🪣'],'Tatile gidecek, kıyafetlerini koyacak.'],
+['🐕 🌳','Ne lazım?','Tasma','🦮',['Tava','🍳'],['Kalem','✏️'],'Köpeğini parka götürecek.']
+]}
+};
+
+{
+const $=i=>document.getElementById(i);
+const ORDER=['ne','kim','nerede','nezaman','neden','nasil','nelazim'];
+const MIX={ad:'Karışık',renk:'#1F2D46',soft:'#E3E7EF'};
+let tur='ne',mode='kart',deck=[],idx=0,rec=[];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// konuşma
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));voice=v[0]||null;$('ttsWrap').hidden=!voice}catch(e){}}
+try{if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
+function say(t){try{if(!voice||!$('tts').checked)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+// çizim
+const emo=e=>e.startsWith('!')?`<span class="no">${e.slice(1)}</span>`:e;
+function hi(q,set){return esc(q).replace(set.kelime,m=>`<b>${m}</b>`)}
+function cardQ(it,n){
+  const set=SETS[it.k],sc=it[0].split(' ');
+  const cls=['m','s1','s2','s3'];
+  return `<div class="kart" style="--c:${set.renk};--s:${set.soft}"><span class="tag">${set.ad}</span><span class="num">${n}</span><div class="art${sc.length>1?' two':''}">${sc.map((e,i)=>`<span class="e em ${cls[i]}">${emo(e)}</span>`).join('')}</div><div class="q">${it[6]?`<small>${esc(it[6])}</small>`:''}<span>${hi(it[1],set)}</span></div></div>`;
+}
+function cardA(it,n){
+  const set=SETS[it.k];
+  return `<div class="kart back" style="--c:${set.renk};--s:${set.soft}"><span class="tag">Cevap</span><span class="num">${n}</span><div class="art ans"><span class="e em m">${emo(it[3])}</span></div><div class="q"><span>${esc(it[2])}</span></div></div>`;
+}
+function chips(){
+  $('chips').innerHTML=[...ORDER.map(k=>[k,SETS[k]]),['karisik',MIX]].map(([k,s])=>`<button class="chip" data-k="${k}" style="--c:${s.renk}" aria-pressed="${k===tur}"><i></i>${s.ad}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{tur=b.dataset.k;chips();start()});
+}
+function build(){
+  if(tur==='karisik'){let all=[];ORDER.forEach(k=>SETS[k].items.forEach(it=>{const c=[...it];c.k=k;all.push(c)}));return shuffle(all).slice(0,20)}
+  return shuffle(SETS[tur].items.map(it=>{const c=[...it];c.k=tur;return c}));
+}
+const spoken=it=>(it[6]?it[6]+' ':'')+it[1];
+function progress(){return `<div class="prog"><span>${idx+1} / ${deck.length}</span><span class="barp"><i style="width:${(idx)/deck.length*100}%"></i></span></div>`}
+function start(){deck=build();idx=0;rec=[];if(mode==='kart')drawKart();else if(mode==='sec')drawSec();else drawPrint()}
+// --- Kart çevir
+function drawKart(){
+  if(idx>=deck.length)return summary();
+  const it=deck[idx],n=idx+1;
+  $('stage').innerHTML=`<div class="play"><div class="flip" id="fl"><div class="inner">${cardQ(it,n)}${cardA(it,n)}</div></div>
+  <div class="panel">${progress()}<h2 id="ph">Soruyu sorun, cevabı bekleyin.</h2><p class="sub" id="ps">Çocuk düşünürken acele etmeyin; birkaç saniye beklemek çok işe yarar.</p>
+  <div class="btns" id="b1"><button class="big y" id="flipB">Kartı çevir ↻</button>${voice?'<button class="big s" id="sayB">🔊 Oku</button>':''}<button class="big s" id="skipB">Geç</button></div>
+  <div class="btns" id="b2" hidden><button class="big g" data-r="b">✓ Kendi söyledi</button><button class="big y" data-r="i">İpucuyla söyledi</button><button class="big s" data-r="h">Henüz değil</button></div></div></div>`;
+  say(spoken(it));
+  {const r=document.getElementById('stage').getBoundingClientRect();if(r.top<0)document.getElementById('stage').scrollIntoView({block:'start'})}
+  const fl=$('fl');
+  const turn=()=>{fl.classList.toggle('on');if(fl.classList.contains('on')){$('b2').hidden=false;$('ph').textContent='Cevap: '+it[2];$('ps').textContent='Çocuğun cevabını işaretleyin. Anlamı doğruysa, farklı kelimelerle söylemesi de doğrudur.';say(it[2])}};
+  fl.onclick=turn;$('flipB').onclick=turn;
+  if($('sayB'))$('sayB').onclick=()=>say(spoken(it));
+  $('skipB').onclick=()=>{idx++;drawKart()};
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rec.push([it,b.dataset.r]);idx++;drawKart()});
+}
+function summary(){
+  const c={b:0,i:0,h:0};rec.forEach(r=>c[r[1]]++);const t=rec.length||1;
+  const later=rec.filter(r=>r[1]!=='b').map(r=>r[0][1]);
+  const set=tur==='karisik'?MIX:SETS[tur];
+  const txt=`${set.ad} kartları · ${new Date().toLocaleDateString('tr-TR')}\nKendi söyledi: ${c.b}/${rec.length} (%${Math.round(c.b/t*100)})\nİpucuyla: ${c.i}\nHenüz değil: ${c.h}${later.length?'\nTekrar çalışılacaklar: '+later.join(' · '):''}`;
+  $('stage').innerHTML=`<div class="sum"><h2 style="font-size:26px;font-weight:900">🎉 Deste bitti!</h2><table><tr><td>✓ Kendi söyledi</td><td>${c.b} (%${Math.round(c.b/t*100)})</td></tr><tr><td>İpucuyla söyledi</td><td>${c.i}</td></tr><tr><td>Henüz değil</td><td>${c.h}</td></tr></table>${later.length?`<p class="tip"><b>Tekrar çalışılacaklar:</b> ${later.map(esc).join(' · ')}</p>`:''}<div class="btns"><button class="big" id="again">Yeniden karıştır</button>${later.length?'<button class="big y" id="redo">Sadece zorlananlar</button>':''}<button class="big s" id="copy">Özeti kopyala</button></div><p class="sub" id="cp"></p></div>`;
+  $('again').onclick=start;
+  if($('redo'))$('redo').onclick=()=>{deck=shuffle(rec.filter(r=>r[1]!=='b').map(r=>r[0]));idx=0;rec=[];drawKart()};
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cp').textContent='Kopyalandı. Not defterinize ya da veli mesajına yapıştırabilirsiniz.'}catch(e){$('cp').textContent=txt}};
+}
+// --- Seç
+let score=0;
+function drawSec(){
+  if(idx>=deck.length){$('stage').innerHTML=`<div class="sum"><h2 style="font-size:26px;font-weight:900">🎉 Bitti! ${score} / ${deck.length} ilk denemede doğru.</h2><div class="btns"><button class="big" id="again">Yeniden oyna</button></div></div>`;$('again').onclick=()=>{score=0;start()};return}
+  if(idx===0)score=0;
+  const it=deck[idx],n=idx+1;let tries=0;
+  const opts=shuffle([[it[2],it[3],true],[...it[4],false],[...it[5],false]]);
+  $('stage').innerHTML=`<div class="play"><div class="flip">${cardQ(it,n)}</div><div class="panel">${progress()}<h2>Doğru cevabı seç.</h2><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o[2]}"><span class="em">${emo(o[1])}</span>${esc(o[0])}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="btns">${voice?'<button class="big s" id="sayB">🔊 Oku</button>':''}<button class="big" id="nx" hidden>Sonraki →</button></div></div></div>`;
+  say(spoken(it));
+  {const r=document.getElementById('stage').getBoundingClientRect();if(r.top<0)document.getElementById('stage').scrollIntoView({block:'start'})}
+  if($('sayB'))$('sayB').onclick=()=>say(spoken(it));
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(b.dataset.ok==='true'){b.classList.add('ok');if(!tries)score++;$('fb').textContent=tries?'Şimdi buldun!':'Doğru! Aferin.';$('fb').className='fb ok';document.querySelectorAll('.opt').forEach(x=>x.disabled=true);$('nx').hidden=false;$('nx').focus();say(it[2])}
+    else{tries++;b.classList.add('bad','shake');b.disabled=true;$('fb').textContent='Bir daha düşün.';$('fb').className='fb no'}
+  });
+  $('nx').onclick=()=>{idx++;drawSec()};
+}
+// --- Yazdır
+function drawPrint(){
+  const items=tur==='karisik'?deck:SETS[tur].items.map(it=>{const c=[...it];c.k=tur;return c});
+  $('stage').innerHTML=`<div class="panel"><h2>${items.length} soru kartı, ${items.length} cevap kartı</h2><p class="sub">A4 kâğıda her sayfada iki soru ve iki cevap kartı çıkar. Yazdırma ayarlarında “Arka plan grafikleri” açık olsun. Kartları kesip soruyla cevabını eşleştirebilirsiniz.</p>
+  <label class="chk" style="margin-top:10px"><input type="checkbox" id="withA" checked>Cevap kartlarını da yazdır</label>
+  <div class="btns"><button class="big g" id="pr">🖨️ Yazdır</button></div>
+  <div class="prevgrid">${items.slice(0,8).map((it,i)=>cardQ(it,(i+1)+'S')).join('')}</div>${items.length>8?`<p class="sub" style="margin-top:10px">… ve ${items.length-8} kart daha.</p>`:''}</div>`;
+  $('pr').onclick=()=>{
+    const withA=$('withA').checked;let cards=[];
+    items.forEach((it,i)=>{cards.push(cardQ(it,(i+1)+'S'));if(withA)cards.push(cardA(it,(i+1)+'C').replace('kart back','kart'))});
+    let html='';for(let i=0;i<cards.length;i+=4)html+=`<div class="pp">${cards.slice(i,i+4).join('')}</div>`;
+    $('print').innerHTML=html;setTimeout(()=>window.print(),300);
+  };
+}
+document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#modeSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));start()});
+const h=(location.hash||'').slice(1);if(SETS[h]||h==='karisik')tur=h;
+chips();start();
+}
+</script>
+</body>
+</html>
