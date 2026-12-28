@@ -123,7 +123,7 @@ main{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
 </style>
 <main>
 <h1>5N1K Soru Kartları</h1>
-<p class="lede">Ne? Kim? Nerede? Ne zaman? Neden? Nasıl? Bir de “Ne lazım?”. Resme bakıp soruyu cevaplayın, kartı çevirip doğru cevabı görün. Yetişkinle birlikte, kendi başına ya da yazdırıp masada oynanır.</p>
+<p class="lede">Ne? Kim? Nerede? Ne zaman? Neden? Nasıl? Bir de “Nasıl hissetti?” ve “Ne lazım?”. Resme bakıp soruyu cevaplayın, kartı çevirip doğru cevabı görün. Yetişkinle birlikte, kendi başına ya da yazdırıp masada oynanır.</p>
 <div class="chips" id="chips" role="group" aria-label="Soru türü"></div>
 <div class="bar2">
   <div class="seg" role="group" aria-label="Oynama biçimi" id="modeSeg"><button data-m="kart" aria-pressed="true">🃏 Kart çevir</button><button data-m="sec" aria-pressed="false">👆 Seç</button><button data-m="yazdir" aria-pressed="false">🖨️ Yazdır</button></div>
@@ -316,6 +316,36 @@ nasil:{ad:'Nasıl?',renk:'#3B7DD8',soft:'#DCE8F8',kelime:/\b(nasıl)\b/i,items:[
 ['❄️ 🧤','Kartopunu nasıl yaparız?','Karı avucumuzda sıkıştırarak','🤲',['Pişirerek','🍳'],['Suya atarak','💧']],
 ['🎁','Hediyeyi nasıl açarız?','Paketini yırtarak ya da açarak','🎀',['Suya batırarak','💧'],['Üstüne oturarak','🪑']]
 ]},
+duygu:{ad:'Nasıl hissetti?',renk:'#B4473A',soft:'#F9DFD9',kelime:/(ne hisset\S*|nasıl hisset\S*|neden|ne yapabilir\S*|ne diyebilir\S*|ne demek\S*|nereden)/i,items:[
+['🎁 🧒','Çocuk istediği hediyeyi alınca nasıl hissetti?','Mutlu','😄',['Kızgın','😠'],['Korkmuş','😨']],
+['🍦 😮','Dondurması yere düşen çocuk nasıl hissetti?','Üzgün','😢',['Uykulu','😴'],['Gururlu','😌']],
+['⚡ 🛏️','Gök gürleyince yatağa saklanan çocuk nasıl hissetti?','Korkmuş','😨',['Mutlu','😄'],['Sıkılmış','🥱']],
+['🧩 💥','Yapbozu bilerek bozulan çocuk nasıl hissetti?','Kızgın','😠',['Uykulu','😴'],['Mutlu','😄']],
+['🏆 🧒','Kupayı kazanan çocuk nasıl hissetti?','Gururlu','🥹',['Utanmış','😳'],['Korkmuş','😨']],
+['🎉 🚪','Sürpriz partiyi görünce nasıl hissetti?','Şaşkın','😲',['Sıkılmış','🥱'],['Kızgın','😠']],
+['🎤 😳','Sahnede sözünü unutup kızaran çocuk nasıl hissetti?','Utanmış','😳',['Mutlu','😄'],['Uykulu','😴']],
+['🌙 🥱','Gece geç saatte esneyen çocuk nasıl hissetti?','Uykulu','😴',['Kızgın','😠'],['Şaşkın','😲']],
+['⏳ 🧍','Çok uzun süre bekleyen çocuk nasıl hissetti?','Sıkılmış','🥱',['Korkmuş','😨'],['Gururlu','🥹']],
+['✈️ 👋','En yakın arkadaşı taşınan çocuk nasıl hissetti?','Üzgün','😢',['Gururlu','🥹'],['Mutlu','😄']],
+['🔊 🙉','Çok gürültülü bir yerde kulağını kapatan çocuk nasıl hissetti?','Rahatsız','😣',['Sevinçli','😄'],['Uykulu','😴']],
+['🐕 🏠','Kaybolan köpeği dönen çocuk nasıl hissetti?','Rahatlamış ve mutlu','😊',['Kızgın','😠'],['Sıkılmış','🥱']],
+['😢 ⚽','Ömer neden üzgün?','Oyuna çağrılmadığı için','🚫',['Güneş açtığı için','☀️'],['Pasta yediği için','🎂'],'Arkadaşları oyun kurdu, Ömer’i çağırmadı.'],
+['😠 ✏️','Ela neden kızgın?','Kalemi sorulmadan alındığı için','🤚',['Kalemi güzel olduğu için','✨'],['Resim yaptığı için','🎨'],'Biri Ela’nın kalemini sormadan aldı.'],
+['😄 📖','Can neden mutlu?','Tek başına okuyabildiği için','💪',['Kitap yırtıldığı için','💔'],['Uykusu geldiği için','😴'],'Can ilk kez bir kitabı tek başına bitirdi.'],
+['😨 🏬','Nil neden korktu?','Annesini göremediği için','👀',['Oyuncak gördüğü için','🧸'],['Karnı tok olduğu için','😌'],'Nil kalabalık bir mağazada annesini göremedi.'],
+['😳 👕','Mert neden utandı?','Tişörtünü ters giydiği için','🙃',['Yemek yediği için','🍽️'],['Şarkı dinlediği için','🎵'],'Mert okulda tişörtünün ters olduğunu fark etti.'],
+['😢 🧒','Arkadaşın ağlıyor. Ne yapabilirsin?','“İyi misin?” diye sorarım','💬',['Gülerim','😂'],['Bağırırım','📢']],
+['😠 🌬️','Çok kızdın. Ne yapabilirsin?','Derin nefes alırım','🌬️',['Eşya atarım','💥'],['Vururum','👊']],
+['😨 🌑','Karanlıktan korktun. Ne yapabilirsin?','Gece lambasını açarım','💡',['Dışarı koşarım','🏃'],['Kimseye söylemem','🤐']],
+['🥱 📚','Derste çok yoruldun. Ne diyebilirsin?','“Kısa bir mola alabilir miyim?”','🙋',['“Susun!”','📢'],['Hiçbir şey','🤐']],
+['🔊 😣','Ses sana fazla geldi. Ne diyebilirsin?','“Ses bana fazla geldi”','🙉',['“Daha çok bağırın”','📢'],['Hiçbir şey','🤐']],
+['🥳 🧒','Arkadaşın yarışı kazandı. Ne diyebilirsin?','“Tebrikler!”','👏',['“Bana ne!”','😒'],['“Hile yaptın!”','😠']],
+['🙇 🧒','Arkadaşını yanlışlıkla ittin. Ne diyebilirsin?','“Özür dilerim, iyi misin?”','🙏',['“Çekilseydin!”','😤'],['Hiçbir şey','🤐']],
+['😄 👀','Birinin mutlu olduğunu nereden anlarız?','Gülümsemesinden','😊',['Ayakkabısından','👟'],['Çantasından','🎒']],
+['😠 👀','Birinin kızgın olduğunu nereden anlarız?','Çatık kaşlarından','😠',['Saçının renginden','💇'],['Boyundan','📏']],
+['😢 👀','Birinin üzgün olduğunu nereden anlarız?','Dolu gözlerinden','🥺',['Gözlüğünden','👓'],['Tişörtünden','👕']],
+['😊 😢','İnsan aynı anda hem sevinip hem üzülürse bu ne demek?','İki duygu bir arada olabilir','💞',['Hastadır','🤒'],['Yalan söylüyordur','🤥'],'Okul bitti: Tatil başladı ama arkadaşlarını özleyecek.']
+]},
 nelazim:{ad:'Ne lazım?',renk:'#C2577F',soft:'#F7DFE8',kelime:/\b(ne lazım)\b/i,items:[
 ['🧒 🖼️','Ne lazım?','Boya kalemleri','🖍️',['Kaşık','🥄'],['Çekiç','🔨'],'Çocuk resim yapacak.'],
 ['📄','Ne lazım?','Makas','✂️',['Diş fırçası','🪥'],['Top','⚽'],'Çocuk kâğıdı kesecek.'],
@@ -347,7 +377,7 @@ nelazim:{ad:'Ne lazım?',renk:'#C2577F',soft:'#F7DFE8',kelime:/\b(ne lazım)\b/i
 
 {
 const $=i=>document.getElementById(i);
-const ORDER=['ne','kim','nerede','nezaman','neden','nasil','nelazim'];
+const ORDER=['ne','kim','nerede','nezaman','neden','nasil','duygu','nelazim'];
 const MIX={ad:'Karışık',renk:'#1F2D46',soft:'#E3E7EF'};
 let tur='ne',mode='kart',deck=[],idx=0,rec=[];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

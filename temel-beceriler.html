@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Temel Beceriler: Ayırt Etme ve Eşleme · Hadi</title>
-<meta name="description" content="Çocuklar için ücretsiz ayırt etme ve eşleme çalışmaları: meyveler, hayvanlar, taşıtlar, araç gereçler, eylemler, şekiller, renkler ve rakamlar.">
+<title>Temel Beceriler: Eşleme, Gölge, İlişkilendirme · Hadi</title>
+<meta name="description" content="Çocuklar için ücretsiz temel beceri çalışmaları: ayırt etme, eşleme, gölge eşleme, ilişkilendirme, parça-bütün, gruplama, farklı olanı bulma ve duyguları tanıma. 18 konu.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hadi">
-<meta property="og:title" content="Temel Beceriler: Ayırt Etme ve Eşleme · Hadi">
-<meta property="og:description" content="Üç resim arasından söyleneni gösterme ve resmi sürükleyip eşinin üstüne götürme. Sekiz konu, ücretsiz.">
+<meta property="og:title" content="Temel Beceriler: Eşleme, Gölge, İlişkilendirme · Hadi">
+<meta property="og:description" content="Ayırt etme, eşleme, gölge eşleme, ilişkilendirme, parça-bütün, gruplama, farklı olanı bulma ve duyguları tanıma. 18 konu, ücretsiz.">
 <meta property="og:image" content="https://hadiarkadas.com/hadi-paylasim.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hadiarkadas.com/hadi-paylasim.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="claude:search" content="Temel beceriler modülü: üç resim arasından söyleneni ayırt etme ve resmi sürükleyip eşinin üstüne götürme. Meyveler, hayvanlar, taşıtlar, araç gereçler, eylemler, şekiller, renkler, rakamlar.">
+<meta name="claude:search" content="Temel beceriler modülü: ayırt etme, eşleme, gölge eşleme, ilişkilendirme (anahtar-ev, tavşan-havuç), parça-bütün, gruplama, farklı olanı bulma ve olaydan duyguyu bulma. Meyveler, hayvanlar, taşıtlar, araç gereçler, eylemler, şekiller, renkler, rakamlar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -64,6 +64,14 @@ button.par:active{cursor:grabbing}.par.don{transition:transform .3s}.par.sec{bor
 .lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}.lst div{text-align:center;font-weight:800;background:var(--soft);border-radius:16px;overflow:hidden;padding-bottom:8px}.lst .g{margin-bottom:6px}
 @media(max-width:560px) and (orientation:portrait){.uc.dik{grid-template-columns:minmax(0,1fr);justify-items:center}.uc.dik .kt{width:min(100%,calc((100svh - 330px)/3*1.333))}.kt{border-width:4px;border-radius:16px}}
 @media(max-height:520px){.uc{max-width:120vh}}
+.cz{object-fit:contain}.gol{background:none;filter:brightness(0);opacity:.8}.kt.ok .gol{filter:none;opacity:1}
+.cift,.dortlu{display:grid;grid-template-columns:1fr 1fr;align-items:center}.cift .g,.dortlu .g{background:none}.cift{place-items:center}
+.dortlu .g{height:100%;aspect-ratio:auto}.dortlu{grid-template-rows:minmax(0,1fr) minmax(0,1fr);padding:4%}
+.zum{position:relative;overflow:hidden}.zum img{position:absolute;width:280%;height:280%;max-width:none}
+.et{display:block;padding:4px 6px 10px;font:800 clamp(15px,2.2vw,22px)/1.15 "Baloo 2",sans-serif;color:var(--ink)}
+.soru.olay h2{font-size:clamp(22px,3.2vw,32px);text-align:left;max-width:26ch}.soru.olay .g{width:clamp(96px,20vw,190px);flex:none;border-radius:20px}
+.dort .g{min-width:0}.mod{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+@media(max-width:560px){.mod{grid-template-columns:1fr 1fr;gap:8px}.mod button{padding:12px}.mod b{font-size:20px;line-height:1.1}.mod small{font-size:14px}.kat{grid-template-columns:1fr 1fr}.kat button{font-size:18px}.soru.olay{flex-wrap:wrap}.soru.olay h2{flex:1 1 100%;text-align:center;max-width:none}}
 </style>
 </head>
 <body>
@@ -88,7 +96,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 const trSes=()=>{try{return speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}catch(e){return null}};
 const sus=()=>{sira++;try{calan&&calan.stop()}catch(e){}calan=null;try{speechSynthesis.cancel()}catch(e){}};
-async function soyle(k,t){sus();if(!O.ses)return;const id=sira,[n,b,d]=SES[k];let p=null;try{p=await yukle(n)}catch(e){}if(id!==sira)return;
+async function soyle(k,t){sus();if(!O.ses)return;const id=sira,[n,b,d]=SES[k]||[];let p=null;if(n)try{p=await yukle(n)}catch(e){}if(id!==sira)return;
   if(p){const c=acAl(),s=c.createBufferSource();s.buffer=p;s.connect(c.destination);s.start(0,b,d);calan=s;return new Promise(r=>setTimeout(r,d*1000))}
   const v=trSes();if(!v)return;return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=.9;u.onend=u.onerror=r;speechSynthesis.speak(u);setTimeout(r,1500+t.length*110)}catch(e){r()}})}
 /* [kimlik, ad, yönerge] */
@@ -104,41 +112,194 @@ eylem:['Eylemler',F('uyumak:Uyumak:Uyuyan çocuğu|yemek:Yemek yemek:Yemek yiyen
 sekil:['Şekiller',C('daire:Daire:Daireyi|kare:Kare:Kareyi|ucgen:Üçgen:Üçgeni|dikdortgen:Dikdörtgen:Dikdörtgeni|yildiz:Yıldız:Yıldızı|kalp:Kalp:Kalbi|oval:Oval:Ovali|besgen:Beşgen:Beşgeni',v=>`<g fill="#1b56a8">${SK[v]}</g>`)],
 renk:['Renkler',C('kirmizi:Kırmızı:Kırmızıyı:#e02424|sari:Sarı:Sarıyı:#ffd60a|mavi:Mavi:Maviyi:#1f6fe0|yesil:Yeşil:Yeşili:#1fa347|turuncu:Turuncu:Turuncuyu:#ff8a00|mor:Mor:Moru:#7b2fbe|pembe:Pembe:Pembeyi:#ff7ab8|kahverengi:Kahverengi:Kahverengiyi:#7a4a21|siyah:Siyah:Siyahı:#111111|beyaz:Beyaz:Beyazı:#ffffff',v=>`<path fill="#d5dde6" d="M0 0h200v150H0z"/><rect x="30" y="20" width="140" height="110" rx="18" fill="${v}"/>`)],
 rakam:['Rakamlar',C('r0:0:Sıfırı:0|r1:1:Biri:1|r2:2:İkiyi:2|r3:3:Üçü:3|r4:4:Dördü:4|r5:5:Beşi:5|r6:6:Altıyı:6|r7:7:Yediyi:7|r8:8:Sekizi:8|r9:9:Dokuzu:9',v=>`<text x="100" y="119" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="128" fill="#10294a">${v}</text>`)]};
-const MOD={ayirt:['Ayırt etme','Üç resim çıkar. Söylenen resme dokunur.'],esle:['Eşleme','Alttaki resmi sürükler, eşinin üstüne götürür.']},OV=[['aferin','Aferin!'],['guzel','Çok güzel!'],['harika','Harika!']];
+/* Çizim konuları: resimler/cizim (Microsoft Fluent Emoji, MIT) */
+const cz=(k,c='')=>`<img class="g cz ${c}" src="resimler/cizim/${k}.webp" alt="" width="400" height="300" draggable="false">`;
+const Z=t=>t.split('|').map(x=>{const[k,ad,yo]=x.split(':');return{k,ad,yo:yo+' göster',r:cz(k),c:1}});
+Object.assign(K,{
+vahsi:['Başka hayvanlar',Z('aslan:Aslan:Aslanı|zurafa:Zürafa:Zürafayı|maymun:Maymun:Maymunu|kaplumbaga:Kaplumbağa:Kaplumbağayı|penguen:Penguen:Pengueni|kelebek:Kelebek:Kelebeği|ordek:Ördek:Ördeği|yilan:Yılan:Yılanı|kurbaga:Kurbağa:Kurbağayı|deve:Deve:Deveyi|salyangoz:Salyangoz:Salyangozu|ari:Arı:Arıyı')],
+sebze:['Sebzeler',Z('havuc:Havuç:Havucu|domates:Domates:Domatesi|misir:Mısır:Mısırı|patlican:Patlıcan:Patlıcanı|brokoli:Brokoli:Brokoliyi|salatalik:Salatalık:Salatalığı|patates:Patates:Patatesi|sogan:Soğan:Soğanı|biber:Biber:Biberi')],
+yiyecek:['Yiyecekler',Z('ekmek:Ekmek:Ekmeği|peynir:Peynir:Peyniri|yumurta:Yumurta:Yumurtayı|pizza:Pizza:Pizzayı|pasta:Pasta:Pastayı|dondurma:Dondurma:Dondurmayı|kurabiye:Kurabiye:Kurabiyeyi|sut:Süt:Sütü|hamburger:Hamburger:Hamburgeri')],
+giysi:['Giysiler',Z('tisort:Tişört:Tişörtü|pantolon:Pantolon:Pantolonu|elbise:Elbise:Elbiseyi|corap:Çorap:Çorapları|ayakkabi:Ayakkabı:Ayakkabıyı|sapka:Şapka:Şapkayı|eldiven:Eldiven:Eldiveni|atki:Atkı:Atkıyı|mont:Mont:Montu|gozluk:Gözlük:Gözlüğü')],
+vucut:['Vücudumuz',Z('goz:Göz:Gözü|kulak:Kulak:Kulağı|burun:Burun:Burnu|agiz:Ağız:Ağzı|el:El:Eli|ayak:Ayak:Ayağı|dis:Diş:Dişi|bacak:Bacak:Bacağı')],
+ev:['Ev eşyaları',Z('yatak:Yatak:Yatağı|sandalye:Sandalye:Sandalyeyi|kapi:Kapı:Kapıyı|ampul:Ampul:Ampulü|saat:Çalar saat:Çalar saati|televizyon:Televizyon:Televizyonu|telefon:Telefon:Telefonu|kuvet:Küvet:Küveti|ayna:Ayna:Aynayı|supurge:Süpürge:Süpürgeyi')],
+oyuncak:['Oyuncaklar',Z('top:Top:Topu|balon:Balon:Balonu|ayicik:Oyuncak ayı:Oyuncak ayıyı|ucurtma:Uçurtma:Uçurtmayı|yapboz:Yapboz:Yapbozu|davul:Davul:Davulu|gitar:Gitar:Gitarı|zar:Zar:Zarı|kaykay:Kaykay:Kaykayı|robot:Robot:Robotu')],
+doga:['Doğa ve gökyüzü',Z('gunes:Güneş:Güneşi|ay:Ay:Gökteki Ay’ı|yildizg:Yıldız:Gökteki yıldızı|bulut:Bulut:Bulutu|kar:Kar tanesi:Kar tanesini|gokkusagi:Gökkuşağı:Gökkuşağını|agac:Ağaç:Ağacı|cicek:Çiçek:Çiçeği|yaprak:Yaprak:Yaprakları|dag:Dağ:Dağı')],
+meslek:['Meslekler',Z('itfaiyeci:İtfaiyeci:İtfaiyeciyi|doktor:Doktor:Doktoru|pilot:Pilot:Pilotu|asci:Aşçı:Aşçıyı|ogretmen:Öğretmen:Öğretmeni|ciftci:Çiftçi:Çiftçiyi|ressam:Ressam:Ressamı|astronot:Astronot:Astronotu|polis:Polis:Polisi|sarkici:Şarkıcı:Şarkıcıyı|insaatci:İnşaat işçisi:İnşaat işçisini')],
+duygu:['Duygular',Z('mutlu:Mutlu:Mutlu yüzü|uzgun:Üzgün:Üzgün yüzü|kizgin:Kızgın:Kızgın yüzü|korkmus:Korkmuş:Korkmuş yüzü|saskin:Şaşkın:Şaşkın yüzü|uykulu:Uykulu:Uykulu yüzü|hasta:Hasta:Hasta yüzü|utanmis:Utanmış:Utanmış yüzü')]});
+/* Çizimlerin adı tek yerde: gölge, ilişki, parça ve gruplama buradan alır */
+const AD={};Object.values(K).forEach(([,L])=>L.forEach(x=>{if(x.c)AD[x.k]=x.ad}));
+'e_kedi:Kedi|e_kopek:Köpek|e_at:At|e_inek:İnek|e_koyun:Koyun|e_tavuk:Horoz|e_tavsan:Tavşan|e_fil:Fil|e_balik:Balık|fare:Fare|kus:Kuş|orumcek:Örümcek|sincap:Sincap|e_araba:Araba|e_otobus:Otobüs|e_kamyon:Kamyon|e_bisiklet:Bisiklet|e_motosiklet:Motosiklet|e_tren:Tren|e_ucak:Uçak|e_gemi:Gemi|e_helikopter:Helikopter|roket:Roket|traktor:Traktör|itfaiye:İtfaiye aracı|yelkenli:Yelkenli|polisarabasi:Polis arabası|e_elma:Elma|e_muz:Muz|e_uzum:Üzüm|e_armut:Armut|e_kiraz:Kiraz|e_cilek:Çilek|e_karpuz:Karpuz|ananas:Ananas|e_limon:Limon|e_portakal:Portakal|e_anahtar:Anahtar|ev:Ev|tekerlek:Tekerlek|firca:Diş fırçası|kalem:Kalem|defter:Defter|kasik:Kaşık|corba:Çorba|sabun:Sabun|boyafirca:Boya fırçası|palet:Boya paleti|mum:Mum|olta:Olta|kale:Kale|ok:Ok ve yay|hedef:Hedef tahtası|mektup:Mektup|postakutusu:Posta kutusu|para:Para|cuzdan:Cüzdan|bebek:Bebek|biberon:Biberon|anahtaringiliz:İngiliz anahtarı|vida:Vida|fincan:Fincan|caydanlik:Çaydanlık|kemik:Kemik|bal:Bal|yun:Yün|yuva:Kuş yuvası|ag:Örümcek ağı|kestane:Kestane|stetoskop:Stetoskop|tava:Tava|okul:Okul|mikrofon:Mikrofon|tugla:Tuğla|yagmur:Yağmur|semsiye:Şemsiye|gunesgozlugu:Güneş gözlüğü|gece:Gece|fener:El feneri|deniz:Deniz|mayo:Mayo|ruzgar:Rüzgâr|ilac:İlaç|hediye:Hediye|kulaklik:Kulaklık|yuzuk:Yüzük|canta:Çanta|kitap:Kitap|kupa:Kupa'.split('|').forEach(x=>{const[k,a]=x.split(':');AD[k]=a});
+const W=t=>t.split(' ');
+/* Gölge: dış çizgisi birbirine çok benzeyenler aynı soruda yan yana gelmez */
+const GOL={hayvan:['Hayvanlar',W('e_kedi e_kopek e_at e_inek e_tavuk e_tavsan e_fil e_balik zurafa maymun kaplumbaga penguen kelebek ordek yilan deve salyangoz fare orumcek sincap')],
+tasit:['Taşıtlar',W('e_araba e_otobus e_kamyon e_bisiklet e_motosiklet e_tren e_ucak e_gemi e_helikopter roket traktor yelkenli')],
+meyve:['Meyve ve sebzeler',W('e_muz e_uzum e_armut e_kiraz e_cilek e_karpuz ananas e_elma havuc misir brokoli salatalik patlican biber')],
+esya:['Eşyalar',W('e_anahtar semsiye makina caydanlik firca kasik canta kupa kulaklik supurge saat ampul sandalye televizyon kuvet mikrofon'.replace('makina ',''))],
+giysi:['Giysiler',W('tisort pantolon elbise corap ayakkabi sapka eldiven atki mont gozluk')],
+oyuncak:['Oyuncaklar',W('ayicik ucurtma yapboz davul gitar kaykay robot balon zar')]};
+const BENZER=['e_kedi e_kopek e_at e_inek','e_tavsan sincap fare','e_araba e_otobus e_kamyon e_tren traktor','e_bisiklet e_motosiklet','e_gemi yelkenli','e_uzum e_cilek e_elma biber','salatalik patlican havuc misir','firca kasik supurge mikrofon e_anahtar','tisort mont','ordek penguen','saat ampul'].map(W);
+const benzer=(a,b)=>BENZER.some(g=>g.includes(a)&&g.includes(b));
+/* İlişkilendirme: sürüklenen > eşi > cümle > (varsa) aynı soruda çıkmayacak seçenekler */
+const I=t=>t.trim().split('\n').map(x=>{const[a,b,c,y]=x.split('>');return{a,b,c,y:y?W(y):[]}});
+const ILI={
+birlikte:['Birlikte kullanılanlar',I(`e_anahtar>ev>Anahtar evin kapısını açar.
+tekerlek>e_araba>Araba tekerlekle gider.
+corap>ayakkabi>Önce çorap, sonra ayakkabı giyilir.
+firca>dis>Diş fırçası dişleri temizler.
+kalem>defter>Kalemle deftere yazarız.>canta
+kasik>corba>Çorbayı kaşıkla içeriz.>fincan
+sabun>el>Ellerimizi sabunla yıkarız.>fincan
+boyafirca>palet>Fırçayı paletteki boyaya batırırız.
+mum>pasta>Mumlar doğum günü pastasına konur.
+top>kale>Topu kaleye atarız.
+ok>hedef>Oku hedefe atarız.
+mektup>postakutusu>Mektup posta kutusuna atılır.
+para>cuzdan>Para cüzdana konur.
+biberon>bebek>Bebek biberonla süt içer.
+anahtaringiliz>vida>İngiliz anahtarı vidayı sıkar.
+caydanlik>fincan>Çaydanlıktan fincana çay koyarız.
+kitap>canta>Okula giderken kitabı çantaya koyarız.>defter`)],
+hayvan:['Hayvanlar',I(`e_tavsan>havuc>Tavşan havuç yer.>cicek
+maymun>e_muz>Maymun muz sever.
+e_kopek>kemik>Köpek kemik kemirir.
+ari>bal>Arı bal yapar.>cicek
+e_kedi>e_balik>Kedi balık yer.>sut yun
+fare>peynir>Çizgi filmlerde fare peynire koşar.>kestane
+e_inek>sut>İnek süt verir.
+e_koyun>yun>Koyunun tüyünden yün ip yapılır.
+kus>yuva>Kuş yuvada yaşar.
+orumcek>ag>Örümcek ağ örer.
+sincap>kestane>Sincap kestane toplar.
+kelebek>cicek>Kelebek çiçeğe konar.>bal`)],
+meslek:['Meslekler',I(`itfaiyeci>itfaiye>İtfaiyeci yangına itfaiye aracıyla gider.
+doktor>stetoskop>Doktor kalbimizi stetoskopla dinler.
+pilot>e_ucak>Pilot uçağı uçurur.
+asci>tava>Aşçı tavada yemek pişirir.
+ogretmen>okul>Öğretmen okulda ders anlatır.
+ciftci>traktor>Çiftçi tarlada traktör kullanır.
+ressam>palet>Ressam paletteki boyalarla resim yapar.
+astronot>roket>Astronot uzaya roketle gider.
+polis>polisarabasi>Polis, polis arabasına biner.
+sarkici>mikrofon>Şarkıcı mikrofona şarkı söyler.
+insaatci>tugla>İnşaat işçisi tuğladan duvar örer.`)],
+hava:['Ne zaman ne lazım?',I(`yagmur>semsiye>Yağmur yağınca şemsiye açarız.>eldiven
+gunes>gunesgozlugu>Güneşte güneş gözlüğü takarız.>mayo semsiye
+kar>eldiven>Kar yağınca eldiven giyeriz.
+deniz>mayo>Denize girerken mayo giyeriz.>gunesgozlugu
+ruzgar>ucurtma>Rüzgâr esince uçurtma uçurabiliriz.
+gece>yatak>Gece olunca yatağa gideriz.>fener
+simsek>fener>Fırtınada elektrik kesilirse feneri açarız.>semsiye yatak
+hasta>ilac>Hasta olunca doktorun verdiği ilacı alırız.>yatak
+okul>canta>Okula giderken çantamızı alırız.`)],
+vucut:['Vücudumuz',I(`gozluk>goz>Gözlük göze takılır.
+corap>ayak>Çorap ayağa giyilir.
+kulaklik>kulak>Kulaklık kulağa takılır.
+yuzuk>el>Yüzük ele, parmağa takılır.
+firca>dis>Dişlerimizi diş fırçasıyla fırçalarız.>agiz
+cicek>burun>Çiçeği burnumuzla koklarız.>goz el
+kasik>agiz>Yemeği kaşıkla ağzımıza götürürüz.>el dis
+ayakkabi>ayak>Ayakkabı ayağa giyilir.
+eldiven>el>Eldiven ele giyilir.
+televizyon>goz>Televizyonu gözümüzle izleriz.>kulak`)]};
+AD.simsek='Fırtına';
+/* Parça-bütün: [resim, büyütülecek yerin yüzde konumu, grup] */
+const PAR=W('e_fil,24,55,h zurafa,52,48,h kelebek,30,40,h kaplumbaga,50,35,h e_inek,55,45,h ari,50,55,h aslan,50,50,h e_tavuk,72,38,h ordek,38,30,h yilan,55,75,h penguen,50,45,h e_kedi,62,45,h e_muz,40,72,y e_karpuz,48,45,y ananas,55,62,y e_cilek,50,55,y misir,60,35,y brokoli,60,35,y pizza,60,50,y hamburger,50,50,y pasta,50,40,y e_uzum,55,60,y e_bisiklet,22,65,t e_ucak,60,45,t e_tren,30,60,t itfaiye,70,30,t e_helikopter,35,45,t roket,55,45,t traktor,68,65,t e_gemi,55,55,t top,50,50,o davul,50,75,o gitar,35,72,o robot,50,45,o ucurtma,35,35,o zar,40,55,o').map(x=>{const[k,x1,y1,g]=x.split(',');return{k,x:+x1,y:+y1,g}});
+const zum=q=>`<span class="g zum"><img src="resimler/cizim/${q.k}.webp" alt="" draggable="false" style="left:${50-q.x*2.8}%;top:${50-q.y*2.8}%"></span>`;
+/* Gruplar */
+const GR={meyve:['Meyveler','meyve',W('e_elma e_muz e_uzum e_armut e_kiraz e_cilek e_karpuz ananas e_limon e_portakal')],sebze:['Sebzeler','sebze',W('havuc patlican brokoli salatalik patates sogan biber misir')],hayvan:['Hayvanlar','hayvan',W('e_kedi e_kopek e_at e_inek e_koyun e_tavsan e_fil e_balik aslan zurafa maymun kaplumbaga penguen ordek deve')],tasit:['Taşıtlar','taşıt',W('e_araba e_otobus e_kamyon e_bisiklet e_motosiklet e_tren e_ucak e_gemi e_helikopter traktor')],giysi:['Giysiler','giysi',W('tisort pantolon elbise corap ayakkabi sapka eldiven atki mont')],oyuncak:['Oyuncaklar','oyuncak',W('top balon ayicik ucurtma yapboz zar robot')],ev:['Ev eşyaları','ev eşyası',W('yatak sandalye ampul saat televizyon kuvet ayna supurge')],vucut:['Vücudumuz','vücudumuzun bir parçası',W('goz kulak burun agiz el ayak dis')]};
+const kolaj=(g,h)=>`<span class="g dortlu">${kar(GR[g][2].filter(x=>x!==h)).slice(0,4).map(k=>cz(k)).join('')}</span><span class="et">${GR[g][0]}</span>`;
+/* Nasıl hisseder? resim > olay > duygu > neden > aynı soruda çıkmayacak duygular */
+const DUY=`dondurma>Elif’in dondurması yere düştü.>uzgun>Sevdiğimiz bir şeyi kaybedince üzülürüz.>kizgin saskin
+hediye>Can’a çok istediği hediye geldi.>mutlu>İstediğimiz bir şey olunca seviniriz.>saskin
+yapboz>Kardeşi, Deniz’in yapbozunu bilerek bozdu.>kizgin>Biri emeğimizi bilerek bozarsa kızarız.>uzgun saskin
+simsek>Gök çok yüksek sesle gürledi. Nil yorganın altına saklandı.>korkmus>Çok yüksek sesler bizi korkutabilir.>saskin
+ay>Saat çok geç oldu. Ali durmadan esniyor.>uykulu>Esnemek uykumuzun geldiğini gösterir.>hasta
+ilac>Defne’nin ateşi var, boğazı ağrıyor.>hasta>Ateşi olan ve boğazı ağrıyan biri hastadır.>uzgun uykulu
+balon>Balon birden “pat!” diye patladı. Mert bunu hiç beklemiyordu.>saskin>Beklemediğimiz bir şey olunca şaşırırız.>korkmus uzgun utanmis
+mikrofon>Ece herkesin önünde kelimeleri karıştırdı. Yanakları kızardı.>utanmis>Herkesin önünde yanlış yapınca utanabiliriz. Bu herkesin başına gelir.>uzgun saskin korkmus
+kupa>Arda’nın takımı kazandı. Arda kupayı havaya kaldırdı.>mutlu>Kazanınca sevinir, gurur duyarız.>saskin
+bavul>En yakın arkadaşı başka bir şehre taşındı.>uzgun>Sevdiğimiz biri uzağa gidince üzülürüz.>kizgin saskin
+e_kopek>Kocaman bir köpek havlayarak Umut’a doğru koştu.>korkmus>Bize zarar gelecek sanınca korkarız.>saskin kizgin
+kaydirak>Biri, Selin’i itip kaydırakta önüne geçti.>kizgin>Haksızlık olunca kızarız.>uzgun saskin
+hayalet>Kaan karanlık odada garip bir ses duydu.>korkmus>Karanlıkta ne olduğunu bilmediğimiz bir ses bizi korkutabilir.>saskin
+yilbasi>Kapıyı açtı. Herkes birden “Sürpriz!” diye bağırdı.>saskin>Sürpriz, beklemediğimiz bir şeydir.>mutlu korkmus utanmis
+robot>Ada’nın en sevdiği oyuncağı kırıldı.>uzgun>Değer verdiğimiz bir şey kırılınca üzülürüz.>kizgin saskin
+kitap>Zeynep kitap okuyor ama gözleri kapanıyor.>uykulu>Uykumuz gelince gözlerimiz kapanır.>hasta
+pantolon>Baran’ın pantolonu okulda yırtıldı ve herkes gördü.>utanmis>Herkes bize bakınca utanabiliriz.>uzgun kizgin saskin korkmus
+kopekyuz>Kaybolan köpeği eve geri döndü.>mutlu>Özlediğimiz birine kavuşunca seviniriz.>saskin
+pizza>Akşam yemeğinde en sevdiği yemek var.>mutlu>Sevdiğimiz bir şeyi yiyecek olmak bizi mutlu eder.>saskin
+kurabiye>Emir çok fazla kurabiye yedi. Şimdi midesi bulanıyor.>hasta>Mide bulantısı hasta hissettirir.>uzgun
+ucurtma>Uçurtması ilk denemede havalandı.>mutlu>Bir işi başarınca seviniriz.>saskin
+top>Arkadaşları oyun kurdu ama Ömer’i çağırmadı.>uzgun>Oyunun dışında kalmak insanı üzer. Onu çağırmak iyi gelir.>kizgin saskin
+telefon>Abisi, sormadan telefonunu aldı ve geri vermiyor.>kizgin>Eşyamız izinsiz alınınca kızarız.>uzgun saskin
+sihirli>Sihirbazın boş şapkasından bir tavşan çıktı!>saskin>Olmaz sandığımız bir şeyi görünce şaşırırız.>mutlu korkmus utanmis
+orumcek>Derin’in koluna bir örümcek çıktı. Derin çığlık attı.>korkmus>Çığlık atmak çoğu zaman korkunun işaretidir.>saskin
+e_otobus>Uzun geziden döndüler. Berk otobüste başını cama yasladı, esnedi.>uykulu>Yorulunca uykumuz gelir.>hasta uzgun
+okul>Asya öğretmenine yanlışlıkla “Anne” dedi. Yüzü kızardı.>utanmis>Yüzümüzün kızarması utandığımızı gösterir.>uzgun saskin korkmus
+kardanadam>Kar yağmış! Efe hemen bahçeye koştu.>mutlu>Sevdiğimiz bir şeyi yapacak olmak bizi sevindirir.>saskin
+yagmur>Piknik yapacaklardı ama yağmur başladı.>uzgun>Beklediğimiz bir plan bozulunca üzülürüz.>kizgin saskin
+kar>Barış karda montsuz gezdi. Şimdi titriyor ve öksürüyor.>hasta>Öksürmek ve titremek hastalık işareti olabilir.>uzgun korkmus
+defter>Kardeşi, Asya’nın bitmiş ödevini bilerek karaladı.>kizgin>Emeğimiz bilerek bozulunca kızarız.>uzgun saskin
+ag>Lina ormanda yolunu kaybetti ve hava karardı.>korkmus>Kaybolunca korkmak çok normaldir. Bir yetişkinden yardım isteriz.>uzgun saskin`.replace('\nag>','\nagac>').split('\n').map(x=>{const[p,t,d,n,y]=x.split('>');return{p,t,d,n,y:W(y||'')}});
+const DU=K.duygu[1],duy=k=>DU.find(x=>x.k===k),YAKIN=[['saskin','utanmis'],['saskin','korkmus']],yakin=(a,b)=>YAKIN.some(g=>g.includes(a)&&g.includes(b));
+const MOD={ayirt:['Ayırt etme','Söylenen resme dokunur.'],esle:['Eşleme','Resmi sürükler, eşinin üstüne götürür.'],golge:['Gölge eşleme','Resmi kendi gölgesinin üstüne götürür.'],iliski:['İlişkilendirme','Anahtarı eve, havucu tavşana… Birlikte olanı bulur.'],parca:['Parça ve bütün','Küçük parçanın hangi resme ait olduğunu bulur.'],grup:['Gruplama','Meyve mi, hayvan mı, taşıt mı? Resmi grubuna götürür.'],farkli:['Farklı olanı bul','Üç resimden gruba uymayana dokunur.'],duygu:['Nasıl hisseder?','Olayı dinler, uygun yüzü seçer.']},OV=[['aferin','Aferin!'],['guzel','Çok güzel!'],['harika','Harika!']];
+/* Çalışmanın konuları: [kimlik, ad, kapak resmi] */
+const KONU=m=>m==='ayirt'||m==='esle'?Object.keys(K).map(k=>[k,K[k][0],K[k][1][0].r]):m==='golge'?Object.keys(GOL).map(k=>[k,GOL[k][0],cz(GOL[k][1][0],'gol')]):m==='iliski'?Object.keys(ILI).map(k=>[k,ILI[k][0],`<span class="g cift">${cz(ILI[k][1][0].a)}${cz(ILI[k][1][0].b)}</span>`]):[];
 let O={mod:'ayirt',say:10,ses:1,...depo.al('temel')},S=null,tur=0;
 const bek=ms=>new Promise(r=>setTimeout(r,ms));
-const kapak=k=>K[k][1].slice(0,1)[0].r;
+function konular(){const L=KONU(O.mod);$('kn').innerHTML=L.length?`<h2 style="margin:26px 0 0">Hangi konu?</h2><div class="kat">${L.map(([k,a,r])=>`<button data-k="${k}">${r}${a}</button>`).join('')}<button data-k="hep"><span class="dort">${kar(L).slice(0,4).map(x=>x[2]).join('')}</span>Karışık</button></div>`:`<div class="row" style="margin-top:24px"><button class="big" data-k="hep">${MOD[O.mod][0]} çalışmasına başla</button></div>`;
+  $('kn').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{try{acAl();if(O.ses){yukle(1);yukle(2)}}catch(e){}kur(b.dataset.k)})}
 function basla(){tur++;sus();if(!MOD[O.mod])O.mod='ayirt';
   show(`<h1>Temel Beceriler</h1><p class="lead">Önce çalışmayı, sonra konuyu seçin.</p>
   <div class="mod" role="group" aria-label="Çalışma">${Object.entries(MOD).map(([k,m])=>`<button data-m="${k}" aria-pressed="${k===O.mod}"><b>${m[0]}</b><small>${m[1]}</small></button>`).join('')}</div>
-  <h2 style="margin:26px 0 0">Hangi konu?</h2><div class="kat">${Object.keys(K).map(k=>`<button data-k="${k}">${kapak(k)}${K[k][0]}</button>`).join('')}<button data-k="hep"><span class="dort">${['kopek','araba'].map(k=>`<img class="g" src="resimler/temel/${k}.webp" alt="">`).join('')}${K.renk[1][0].r}${K.rakam[1][3].r}</span>Karışık</button></div>
+  <div id="kn"></div>
   <form class="box set" id="f"><fieldset><legend>Kaç soru olsun?</legend>${seg('say',[[5,'5'],[10,'10'],[15,'15']],O.say)}</fieldset><fieldset><legend>Yönerge sesli okunsun mu?</legend>${seg('ses',[[1,'Evet'],[0,'Hayır, ben söyleyeceğim']],O.ses)}</fieldset></form>
-  <div class="box not"><p><b>Yetişkine not:</b> Yanlışta ceza ya da olumsuz ses yoktur. Ayırt etmede yanlış resim soluklaşır, eşlemede resim yerine döner ve yönerge tekrarlanır. Eşlemede ikinci yanlıştan sonra doğru yer parlar. Sonunda ilk denemede kaç tanesini bildiği ve hangilerini tekrar etmeniz gerektiği görünür.</p></div>`);
-  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{O.mod=b.dataset.m;depo.koy('temel',O);app.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('f').onchange=()=>{O.say=+$('f').say.value;O.ses=+$('f').ses.value;depo.koy('temel',O)};
-  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{try{acAl();if(O.ses){yukle(1);yukle(2)}}catch(e){}kur(b.dataset.k)})}
-function kur(k){const kt=k==='hep'?Object.keys(K):[k];let L=[];
-  /* Her resim bir kez sorulmadan aynısı tekrar gelmez; art arda aynı resim sorulmaz. */
-  if(k==='hep'){const h=Object.fromEntries(kt.map(x=>[x,kar(K[x][1])]));while(L.length<O.say)for(const x of kar(kt))L.push([x,h[x].pop()||K[x][1][0]])}
-  else while(L.length<O.say){let p=kar(K[k][1]);if(L.length&&p[0]===L.at(-1)[1])p.push(p.shift());L.push(...p.map(q=>[k,q]))}
-  S={k,L:L.slice(0,O.say),i:0,ilk:0,zor:[],yer:[]};soru()}
+  <div class="box not"><p><b>Yetişkine not:</b> Yanlışta ceza ya da olumsuz ses yoktur. Dokunmalı çalışmalarda yanlış resim soluklaşır, sürüklemeli çalışmalarda resim yerine döner ve yönerge tekrarlanır. İkinci yanlıştan sonra doğru yer parlar.</p><p style="margin-top:8px"><b>Hangi sırayla?</b> Eşleme ve ayırt etmeyle başlayın, sonra gölge ve parça-bütüne geçin. İlişkilendirme, gruplama ve farklı olanı bulma daha çok düşünme ister. Doğru cevaptan sonra “Neden?” diye sorun, çıkan cümleyi birlikte söyleyin.</p><p style="margin-top:8px"><b>Nasıl hisseder?</b> Aynı olayda insanlar farklı hissedebilir. Çocuk başka bir duygu söylerse nedenini dinleyin; açıklaması uygunsa cevabı da doğrudur.</p></div>`);
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{O.mod=b.dataset.m;depo.koy('temel',O);app.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));konular()});
+  $('f').onchange=()=>{O.say=+$('f').say.value;O.ses=+$('f').ses.value;depo.koy('temel',O)};konular()}
+/* Havuz: her çalışma için sorulacakların listesi. uret: havuzdaki öğeden ekrandaki soruyu kurar.
+   Soru: {st: yazı, sk: ses kaydı, D: üç seçenek, dg: doğrunun yeri, par: sürüklenecek resim, acik: doğru cevaptan sonraki cümle, ref: tekrar listesi} */
+const sec3=(h,L)=>{let y=Math.random()*3|0;const s=S.yer;if(s.length>1&&s.at(-1)===y&&s.at(-2)===y)y=(y+1+(Math.random()*2|0))%3;s.push(y);const D=L.slice(0,2);D.splice(y,0,h);return{D,dg:y}};
+const CO=(k,c)=>({k,ad:AD[k],r:cz(k,c)});
+/* a ile ve birbiriyle çakışmayan iki seçenek */
+const iki=(L,cak,h)=>{const s=[];for(const x of kar(L))if(!cak(h,x)&&!s.some(y=>cak(y,x))){s.push(x);if(s.length===2)break}for(const x of kar(L))if(s.length<2&&x!==h&&!s.includes(x))s.push(x);return s};
+const havuz={
+ ayirt:k=>K[k][1].map(h=>({k,h,id:h.k})),esle:k=>K[k][1].map(h=>({k,h,id:h.k})),
+ golge:k=>GOL[k][1].map(h=>({k,h,id:h})),iliski:k=>ILI[k][1].map(h=>({k,h,id:h.a+h.b})),
+ parca:()=>PAR.map(h=>({h,id:h.k})),grup:()=>Object.keys(GR).flatMap(g=>kar(GR[g][2]).slice(0,4).map(h=>({g,h,id:h}))),
+ farkli:()=>{const g=Object.keys(GR);return g.flatMap(a=>kar(g.filter(b=>b!==a&&!(a==='meyve'&&b==='sebze')&&!(a==='sebze'&&b==='meyve'))).slice(0,3).map(b=>{const f=kar(GR[b][2])[0];return{a,b,f,id:f+a}}))},
+ duygu:()=>DUY.map(h=>({h,id:h.p+h.t}))};
+const uret={
+ ayirt:q=>({st:q.h.yo,sk:q.h.k,...sec3(q.h,iki(K[q.k][1],(a,b)=>a===b||(q.k==='duygu'&&yakin(a.k,b.k)),q.h)),ref:q.h}),
+ esle:q=>({...uret.ayirt(q),st:'Eşinin üstüne götür',sk:'esle',par:q.h}),
+ golge:q=>({st:'Gölgesinin üstüne götür',...sec3(CO(q.h,'gol'),iki(GOL[q.k][1],(a,b)=>a===b||benzer(a,b),q.h).map(x=>CO(x,'gol'))),par:CO(q.h),ref:CO(q.h)}),
+ iliski:q=>{const h=q.h,B=[...new Set(ILI[q.k][1].map(x=>x.b))].filter(b=>b!==h.b&&b!==h.a&&!h.y.includes(b));return{st:'Hangisiyle birlikte olur?',...sec3(CO(h.b),kar(B).slice(0,2).map(x=>CO(x))),par:CO(h.a),acik:h.c,ref:{ad:AD[h.a]+' ve '+AD[h.b].toLocaleLowerCase('tr'),r:`<span class="g cift">${cz(h.a)}${cz(h.b)}</span>`}}},
+ parca:q=>({st:'Bu parça hangi resmin?',...sec3(CO(q.h.k),kar(PAR.filter(x=>x.g===q.h.g&&x!==q.h)).slice(0,2).map(x=>CO(x.k))),par:{ad:'Resmin bir parçası',r:zum(q.h)},acik:AD[q.h.k]+'!',ref:CO(q.h.k)}),
+ grup:q=>({st:'Hangi gruba ait?',...sec3({ad:GR[q.g][0],r:kolaj(q.g,q.h)},kar(Object.keys(GR).filter(g=>g!==q.g)).slice(0,2).map(g=>({ad:GR[g][0],r:kolaj(g)}))),par:CO(q.h),acik:`${AD[q.h]}: ${GR[q.g][1]}.`,ref:CO(q.h)}),
+ farkli:q=>{const c=kar(GR[q.a][2]).slice(0,2);return{st:'Farklı olanı göster',...sec3(CO(q.f),c.map(x=>CO(x))),acik:`${AD[q.f]} farklı. Diğerleri: ${GR[q.a][0].toLocaleLowerCase('tr')}.`,ref:{ad:AD[q.f]+' farklı',r:cz(q.f)}}},
+ duygu:q=>{const h=q.h,d=duy(h.d);return{st:h.t+' Nasıl hisseder?',sahne:cz(h.p),...sec3(d,iki(DU.filter(x=>!h.y.includes(x.k)),(a,b)=>a===b||yakin(a.k,b.k),d)),acik:h.n,ref:{ad:h.t,r:cz(h.p)},etiket:1}}};
+function kur(k){const m=O.mod,ks=KONU(m).map(x=>x[0]);let L=[];
+  /* Her soru bir kez sorulmadan aynısı tekrar gelmez; art arda aynısı sorulmaz. */
+  if(k==='hep'&&ks.length){const h=Object.fromEntries(ks.map(x=>[x,kar(havuz[m](x))]));while(L.length<O.say)for(const x of kar(ks)){if(!h[x].length)h[x]=kar(havuz[m](x));L.push(h[x].pop())}}
+  else while(L.length<O.say){const p=kar(havuz[m](k));if(L.length&&p[0].id===L.at(-1).id)p.push(p.shift());L.push(...p)}
+  S={k,mod:m,L:L.slice(0,O.say),i:0,ilk:0,zor:[],yer:[],ad:MOD[m][0]+(ks.length?' · '+(k==='hep'?'Karışık':KONU(m).find(x=>x[0]===k)[1]):'')};soru()}
 const HOP='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="#fff"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
-function soru(){tur++;const[k,h]=S.L[S.i],es=O.mod==='esle';
-  let y=Math.random()*3|0;const s=S.yer;if(s.length>1&&s.at(-1)===y&&s.at(-2)===y)y=(y+1+(Math.random()*2|0))%3;s.push(y);
-  const D=kar(K[k][1].filter(x=>x!==h)).slice(0,2);D.splice(y,0,h);S.D=D;S.y=0;S.bit=0;
-  const[sk,st]=es?['esle','Eşinin üstüne götür']:[h.k,h.yo];S.ses=()=>soyle(sk,st);
-  show(`<div class="ust"><span>${S.k==='hep'?'Karışık':K[k][0]}</span><span>${S.i+1} / ${S.L.length}</span></div>
-  <div class="soru"><button id="hop" aria-label="Yönergeyi tekrar dinle" ${O.ses?'':'hidden'}>${HOP}</button><h2>${st}</h2></div>
-  <div class="uc ${es?'':'dik'}" id="uc">${D.map((x,i)=>es?`<button class="kt" data-j="${i}" aria-label="${x.ad}, üstteki ${i+1}. resim">${x.r}</button>`:`<button class="kt" data-j="${i}" aria-label="${x.ad}">${x.r}</button>`).join('')}</div>
-  ${es?`<div class="tas"><button class="kt par" id="par" aria-label="${h.ad}, sürüklenecek resim">${h.r}</button></div>`:''}
+function soru(){tur++;const q=S.q=uret[S.mod](S.L[S.i]),es=!!q.par,D=q.D;S.y=0;S.bit=0;
+  S.ses=()=>soyle(q.sk,q.st);
+  show(`<div class="ust"><span>${S.ad}</span><span>${S.i+1} / ${S.L.length}</span></div>
+  <div class="soru ${q.sahne?'olay':''}">${q.sahne||''}<button id="hop" aria-label="Yönergeyi tekrar dinle" ${O.ses?'':'hidden'}>${HOP}</button><h2>${q.st}</h2></div>
+  <div class="uc ${es||q.etiket?'':'dik'}" id="uc">${D.map((x,i)=>`<button class="kt" data-j="${i}" aria-label="${es?`${S.mod==='golge'?'Gölge':x.ad}, üstteki ${i+1}. resim`:x.ad}">${x.r}${q.etiket?`<span class="et">${x.ad}</span>`:''}</button>`).join('')}</div>
+  ${es?`<div class="tas"><button class="kt par" id="par" aria-label="${q.par.ad}, sürüklenecek resim">${q.par.r}</button></div>`:''}
   <p class="ovgu" id="ov" role="status"></p><div class="row" style="margin-top:6px"><button class="l" id="ck">Bitir</button></div>`);
   $('ck').onclick=()=>{S.i?son():basla()};$('hop').onclick=()=>{if(!S.bit)S.ses()};
   const T=[...app.querySelectorAll('[data-j]')];
-  if(es)surukle(T,D.indexOf(h));else T.forEach((b,i)=>b.onclick=()=>{if(S.bit)return;if(D[i]===h)dogru(b);else{b.disabled=true;yanlis()}});
+  if(es)surukle(T,q.dg);else T.forEach((b,i)=>b.onclick=()=>{if(S.bit)return;if(i===q.dg)dogru(b);else{b.disabled=true;yanlis();if(S.y>1)T[q.dg].classList.add('ip')}});
   S.ses()}
 async function yanlis(){S.y++;const id=tur;$('ov').textContent='Bir daha bakalım';await soyle('tekrar','Bir daha bakalım');if(id!==tur||S.bit)return;await bek(200);if(id===tur&&!S.bit)S.ses()}
-async function dogru(b){S.bit=1;const id=tur,[k,t]=OV[Math.random()*3|0];if(!S.y)S.ilk++;else S.zor.push(S.L[S.i][1]);b.classList.add('ok');b.classList.remove('ip','uz');$('ov').textContent=t;
-  await Promise.all([soyle(k,t),bek(1500)]);if(id!==tur)return;++S.i<S.L.length?soru():son()}
+async function dogru(b){S.bit=1;const id=tur,q=S.q,[k,t]=OV[Math.random()*3|0];if(!S.y)S.ilk++;else S.zor.push(q.ref);b.classList.add('ok');b.classList.remove('ip','uz');$('ov').textContent=q.acik||t;
+  await Promise.all([soyle(k,t),bek(q.acik?1100:1500)]);if(id!==tur)return;
+  if(q.acik){await Promise.all([soyle(0,q.acik),bek(1500+q.acik.length*38)]);if(id!==tur)return}
+  ++S.i<S.L.length?soru():son()}
 function surukle(T,dg){const p=$('par'),olc=()=>{p.style.width=T[0].offsetWidth+'px'};olc();const id=tur,ro=()=>id===tur?olc():removeEventListener('resize',ro);addEventListener('resize',ro);
   let b=null,oy=0,sc=0;const ko=(x,y)=>p.style.transform=x||y?`translate(${x}px,${y}px)`:'',sec=v=>{sc=v;p.classList.toggle('sec',v)};
   /* Bırakılan yer: resmin ortasına en yakın kart; parmak kartın üstündeyse o kart. */
@@ -153,11 +314,11 @@ function surukle(T,dg){const p=$('par'),olc=()=>{p.style.width=T[0].offsetWidth+
   /* Sürükleyemeyen çocuk ve klavye için: önce alttaki resme, sonra eşine dokunulur. */
   p.onclick=()=>{if(oy){oy=0;return}if(!S.bit)sec(!sc)};
   T.forEach((t,i)=>t.onclick=()=>{if(!S.bit&&sc)koy(i)})}
-function son(){tur++;sus();const n=S.i,z=[...new Set(S.zor)];
-  show(`<div class="box c"><h2>Bugünlük bitti, eline sağlık!</h2><div class="say"><div><b>${S.ilk} / ${n}</b>ilk denemede</div><div><b>${n-S.ilk}</b>tekrar deneyerek</div></div><div class="row"><button id="yn">Tekrar</button><button class="l" id="dg">Bu konuda ${O.mod==='esle'?'ayırt etme':'eşleme'} yap</button><button class="l" id="bs">Başka konu seç</button></div></div>
+function son(){tur++;sus();const n=S.i,z=[...new Map(S.zor.map(x=>[x.ad,x])).values()],EV={ayirt:'Masaya üç eşya koyun, birini isteyin.',esle:'İki eş kaşığı, iki eş çorabı buldurun.',golge:'Akşam bir lambayla duvarda gölge yapın, hangi eşya olduğunu tahmin edin.',iliski:'“Çorbayı neyle içeriz?” diye sorup çekmeceden eşyayı getirmesini isteyin.',parca:'Bir eşyanın çoğunu havluyla kapatın, görünen parçadan ne olduğunu bulsun.',grup:'Alışverişten gelenleri birlikte ayırın: meyveler buraya, sebzeler şuraya.',farkli:'Yan yana iki çorap ve bir kaşık koyun. “Hangisi farklı? Neden?” diye sorun.',duygu:'Film izlerken durdurup “Şimdi ne hissediyor? Nereden anladın?” diye sorun.'};
+  show(`<div class="box c"><h2>Bugünlük bitti, eline sağlık!</h2><div class="say"><div><b>${S.ilk} / ${n}</b>ilk denemede</div><div><b>${n-S.ilk}</b>tekrar deneyerek</div></div><div class="row"><button id="yn">Tekrar</button><button class="l" id="bs">Başka çalışma seç</button></div></div>
   ${z.length?`<div class="box"><h3>Bunları birlikte tekrar edin</h3><div class="lst">${z.map(x=>`<div>${x.r}${x.ad}</div>`).join('')}</div></div>`:''}
-  <div class="box not"><p><b>Gün içinde deneyin:</b> Aynı şeyi gerçek eşyalarla sürdürün. Masaya üç eşya koyun, birini isteyin; ya da iki eş kaşığı, iki eş çorabı buldurun.</p></div>`);
-  $('yn').onclick=()=>kur(S.k);$('dg').onclick=()=>{O.mod=O.mod==='esle'?'ayirt':'esle';depo.koy('temel',O);kur(S.k)};$('bs').onclick=basla}
+  <div class="box not"><p><b>Gün içinde deneyin:</b> ${EV[S.mod]}</p></div>`);
+  $('yn').onclick=()=>kur(S.k);$('bs').onclick=basla}
 const ad=()=>{const h=location.hash.slice(1);if(MOD[h])O.mod=h};ad();addEventListener('hashchange',()=>{ad();basla()});
 basla();
 }
