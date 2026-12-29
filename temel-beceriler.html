@@ -81,6 +81,7 @@ button.par:active{cursor:grabbing}.par.don{transition:transform .3s}.par.sec{bor
 <p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
 <p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
 </main>
+<script src="ses/v/m.js"></script><script src="ses/hses.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),app=$('app'),show=h=>{app.innerHTML=h;scrollTo(0,0)};
@@ -96,7 +97,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 const trSes=()=>{try{return speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}catch(e){return null}};
 const sus=()=>{sira++;try{calan&&calan.stop()}catch(e){}calan=null;try{speechSynthesis.cancel()}catch(e){}};
-async function soyle(k,t){sus();if(!O.ses)return;const id=sira,[n,b,d]=SES[k]||[];let p=null;if(n)try{p=await yukle(n)}catch(e){}if(id!==sira)return;
+async function soyle(k,t){sus();if(!O.ses)return;const id=sira,[n,b,d]=[];let p=null;if(n)try{p=await yukle(n)}catch(e){}if(id!==sira)return;
   if(p){const c=acAl(),s=c.createBufferSource();s.buffer=p;s.connect(c.destination);s.start(0,b,d);calan=s;return new Promise(r=>setTimeout(r,d*1000))}
   const v=trSes();if(!v)return;return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='tr-TR';u.rate=.9;u.onend=u.onerror=r;speechSynthesis.speak(u);setTimeout(r,1500+t.length*110)}catch(e){r()}})}
 /* [kimlik, ad, yönerge] */
