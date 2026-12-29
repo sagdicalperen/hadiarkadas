@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hadiarkadas.com/hadi-paylasim.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="claude:search" content="Grupla oynanan bilgi yarışması: oyuncuları ekle, hazır soru bankasından (hayvanlar, Türkiye, uzay, yiyecekler, duygular, meslekler, doğa) ya da kendi fotoğraflı sorularından seç; müzik, yıldız, kürsü ve birlikte modu.">
+<meta name="claude:search" content="Otizmli ve Aspergerli çocuklar için grup bilgi yarışması: hazır sorular, öğretmen soru ekleme, yıldızlar ve sesli sorular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
@@ -167,7 +167,7 @@ main{max-width:1120px;margin:0 auto;padding:clamp(18px,3.5vw,40px) max(4vw,14px)
 <div class="row"><div class="seg" id="goalSeg"><button data-v="yaris" aria-pressed="true">🏆 Yarışma</button><button data-v="birlikte" aria-pressed="false">🤝 Birlikte</button></div></div>
 <p class="sub" id="goalHelp"></p>
 <div class="row"><span style="font-weight:900">Süre</span><div class="seg" id="tSeg"><button data-v="0" aria-pressed="true">Yok</button><button data-v="20" aria-pressed="false">20 sn</button><button data-v="30" aria-pressed="false">30 sn</button></div></div>
-<div class="row"><label class="chk"><input type="checkbox" id="optMusic" checked>Müzik çalsın</label><label class="chk"><input type="checkbox" id="optSfx" checked>Doğru / yanlış sesleri</label><label class="chk" id="ttsWrap" hidden><input type="checkbox" id="optTts" checked>Soruyu sesli oku</label></div></div>
+<div class="row"><label class="chk"><input type="checkbox" id="optMusic" checked>Müzik çalsın</label><label class="chk"><input type="checkbox" id="optSfx" checked>Doğru / yanlış sesleri</label><label class="chk" id="ttsWrap"><input type="checkbox" id="optTts" checked>Soruyu sesli oku</label></div></div>
 
 <div class="row" style="margin-top:22px"><button class="big" id="start" style="font-size:22px;padding:18px 34px">Hadi başlayalım! ▶</button><span class="sub" id="startMsg"></span></div>
 
@@ -338,19 +338,34 @@ function schedule(){if(!AC)return;while(nextT<AC.currentTime+.25){const bar=Math
   const pat=[1,2,3,4,3,2,3,1][i];tone(N(ch[pat]+12),nextT,.32,'triangle',.28,musicGain);
   if(i===4)tone(N(ch[0]),nextT,.6,'sine',.22,musicGain);
   nextT+=60/100/2;step++}}
-function musicOn(){if(!AC||!S.music||muted)return;if(musicTimer)return;nextT=AC.currentTime+.1;musicTimer=setInterval(schedule,80)}
-function musicOff(){clearInterval(musicTimer);musicTimer=null}
-function sfx(kind){if(!AC||!S.sfx||muted)return;const t=AC.currentTime+.01;
+const SES='ses/yarisma/';
+let bgm=null,bgmFail=false,vq=[],vcur=null;
+function bgmEl(){if(!bgm&&!bgmFail){bgm=new Audio(SES+'muzik.mp3');bgm.loop=true;bgm.volume=.22;bgm.onerror=()=>{bgmFail=true;bgm=null}}return bgm}
+function duck(on){if(bgm)bgm.volume=on?.07:.22;if(musicGain)musicGain.gain.value=on?.015:.05}
+function playClip(k,vol){return new Promise(res=>{try{const a=new Audio(SES+k+'.mp3');a.volume=vol??1;a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false));return a}catch(e){res(false)}})}
+function stopVoice(){vq=[];if(vcur){try{vcur.pause()}catch(e){}vcur=null}try{speechSynthesis.cancel()}catch(e){}duck(false)}
+// konuşma: kayıtlı sesler sırayla; kaydı olmayan metin cihazın Türkçe sesine düşer
+function speak(items){if(!S.tts||muted)return;stopVoice();vq=[...items];next();
+  function next(){if(!vq.length){duck(false);return}const it=vq.shift();duck(true);
+    if(it.k){const a=new Audio(SES+it.k+'.mp3');vcur=a;a.onended=next;a.onerror=()=>{if(it.t)say(it.t);next()};a.play().catch(()=>{if(it.t)say(it.t);next()})}
+    else if(it.t){say(it.t);setTimeout(next,Math.min(6000,400+it.t.length*70))}else next()}}
+const PRAISE=['p-dogru1','p-dogru2','p-dogru3'];
+function musicOn(){if(!S.music||muted)return;const b=bgmEl();if(b){b.play().catch(()=>{bgmFail=true;bgm=null;musicOnSynth()});return}musicOnSynth()}
+function musicOnSynth(){if(!AC||!S.music||muted)return;if(musicTimer)return;nextT=AC.currentTime+.1;musicTimer=setInterval(schedule,80)}
+function musicOff(){clearInterval(musicTimer);musicTimer=null;if(bgm)try{bgm.pause()}catch(e){}}
+const SFXF={ok:'sfx-dogru',no:'sfx-yanlis',star:'sfx-yildiz',tick:'sfx-tik',end:'sfx-son'};
+function sfx(kind){if(!S.sfx||muted)return;playClip(SFXF[kind],kind==='tick'?.5:.8).then(ok=>{if(!ok)sfxSynth(kind)})}
+function sfxSynth(kind){if(!AC||!S.sfx||muted)return;const t=AC.currentTime+.01;
   if(kind==='ok')[72,76,79,84].forEach((n,i)=>tone(N(n),t+i*.08,.35,'square',.07));
   else if(kind==='no')[[60,.0],[56,.18]].forEach(([n,d])=>tone(N(n),t+d,.35,'triangle',.18));
   else if(kind==='star')tone(N(91),t,.25,'sine',.15);
   else if(kind==='tick')tone(N(84),t,.06,'sine',.08);
   else if(kind==='end')[[67,0],[72,.15],[76,.3],[79,.45],[84,.65],[79,.85],[84,1.0]].forEach(([n,d])=>tone(N(n),t+d,.45,'square',.08));}
-$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';$('mute').setAttribute('aria-label',muted?'Sesi aç':'Müziği kapat');if(muted){musicOff();try{speechSynthesis.cancel()}catch(e){}}else if(S.music)musicOn()};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';$('mute').setAttribute('aria-label',muted?'Sesi aç':'Müziği kapat');if(muted){musicOff();stopVoice()}else if(S.music)musicOn()};
 let voice=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));voice=v[0]||null;$('ttsWrap').hidden=!voice}catch(e){}}
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));voice=v[0]||null}catch(e){}}
 try{if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
-function say(t){try{if(!voice||!S.tts||muted)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.92;if(musicGain)musicGain.gain.value=.015;u.onend=()=>{if(musicGain)musicGain.gain.value=.05};speechSynthesis.speak(u)}catch(e){}}
+function say(t){try{if(!voice||!S.tts||muted)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
 // ---------- kurulum ----------
 function drawPlayers(){
   $('players').innerHTML=S.players.map((p,i)=>`<span class="pl" style="--c:${p.col}"><button class="av em" data-i="${i}" aria-label="Resmi değiştir">${p.av}</button>${esc(p.name)}<button class="x" data-x="${i}" aria-label="${esc(p.name)} çıkar">×</button></span>`).join('')||'<p class="sub">Henüz kimse yok. En az bir çocuk ekleyin.</p>';
@@ -420,7 +435,7 @@ function closeEditor(){$('editor').hidden=true;$('setup').hidden=false;drawCats(
 $('edBack').onclick=closeEditor;
 // ---------- oyun ----------
 let G=null;
-function pool(){let all=[];S.cats.forEach(k=>{if(k.startsWith('set:')){const s=SETS.find(x=>'set:'+x.id===k);if(s)s.qs.forEach(q=>all.push({q:q.q,e:q.e,img:q.img,a:q.a.map((a,i)=>({t:a.t,e:a.e,img:a.img,ok:i===q.c}))}))}else if(BANK[k])BANK[k].qs.forEach(q=>all.push({q:q.q,e:q.e,a:q.a.map(([t,e],i)=>({t,e,ok:i===q.c}))}))});return all}
+function pool(){let all=[];S.cats.forEach(k=>{if(k.startsWith('set:')){const s=SETS.find(x=>'set:'+x.id===k);if(s)s.qs.forEach(q=>all.push({q:q.q,e:q.e,img:q.img,a:q.a.map((a,i)=>({t:a.t,e:a.e,img:a.img,ok:i===q.c}))}))}else if(BANK[k])BANK[k].qs.forEach((q,qi)=>all.push({id:k+'-'+qi,q:q.q,e:q.e,a:q.a.map(([t,e],i)=>({t,e,ok:i===q.c}))}))});return all}
 $('start').onclick=()=>{
   if(!S.players.length){$('startMsg').textContent='Önce en az bir çocuk ekleyin.';$('pname').focus();return}
   const all=pool();if(!all.length){$('startMsg').textContent='En az bir soru konusu seçin.';return}
@@ -437,33 +452,33 @@ function question(){
   const sira=S.mode==='sira';
   $('game').innerHTML=`<div class="gbar"><div class="left">Soru ${G.i+1} / ${G.qs.length}</div><button class="sm" id="quit">Oyunu bitir</button></div>${scores(false)}
   ${sira?`<div class="turn"><span class="em">${P.av}</span>Sıra ${esc(P.name)}’de!</div>`:'<div class="turn"><span class="em">🙋</span>Herkes cevaplasın!</div>'}
-  <div class="qcard"><span class="pic">${pic(q)}</span><p>${esc(q.q)}</p>${voice?'<button class="say" id="sayQ" aria-label="Soruyu oku">🔊</button>':''}</div>
+  <div class="qcard"><span class="pic">${pic(q)}</span><p>${esc(q.q)}</p>${(voice||q.id)?'<button class="say" id="sayQ" aria-label="Soruyu oku">🔊</button>':''}</div>
   ${S.t?'<div class="timer"><i id="tbar"></i></div>':''}
   <div class="ans">${q.a.map((a,i)=>`<button class="an" data-i="${i}" style="--c:${ANSC[i%4]}"><span class="sh ${SHP[i%4]}"></span>${(a.img||a.e)?`<span class="pic">${pic(a)}</span>`:''}<span>${esc(a.t)}</span></button>`).join('')}</div>
   <p class="msg" id="msg"></p>
   <div id="who"></div>
   <div class="ctrl">${sira&&q.a.length>2?'<button class="big y" id="hint">💡 Bir yanlışı ele</button>':''}${sira?'':'<button class="big n" id="reveal">Cevabı göster</button>'}<button class="big" id="next" hidden>Sonraki soru →</button></div>`;
   $('quit').onclick=finish;
-  const lead=sira?`Sıra ${P.name}’de. `:'';say(lead+q.q);if($('sayQ'))$('sayQ').onclick=()=>say(q.q);
+  const qv=q.id?{k:'q/'+q.id,t:q.q}:{t:q.q};const intro=G.i===0?[{k:'p-basla'},...(sira?[]:[{k:'p-herkes'}])]:[];speak([...intro,...(sira?[{t:`Sıra ${P.name}’de.`}]:[]),qv]);if($('sayQ'))$('sayQ').onclick=()=>speak([qv]);
   const btns=[...document.querySelectorAll('.an')];
   const correctBtn=btns.find(b=>q.a[+b.dataset.i].ok);
   let timeoutFn=()=>{};
   const showNext=()=>{done=true;clearInterval(tmr);$('next').hidden=false;if($('hint'))$('hint').remove();$('next').focus()};
-  if(S.t){let left=S.t*10;const bar=$('tbar');tmr=setInterval(()=>{left--;bar.style.transform=`scaleX(${left/(S.t*10)})`;if(left<=50&&left%10===0&&left>0)sfx('tick');if(left<=0){clearInterval(tmr);if(!done){if(sira){reveal();$('msg').textContent='Süre doldu! Doğru cevap bu.';$('msg').className='msg no';showNext()}else timeoutFn()}}},100)}
+  if(S.t){let left=S.t*10;const bar=$('tbar');tmr=setInterval(()=>{left--;bar.style.transform=`scaleX(${left/(S.t*10)})`;if(left<=50&&left%10===0&&left>0)sfx('tick');if(left<=0){clearInterval(tmr);if(!done){if(sira){reveal();$('msg').textContent='Süre doldu! Doğru cevap bu.';$('msg').className='msg no';speak([{k:'p-sure'}]);showNext()}else timeoutFn()}}},100)}
   function reveal(){btns.forEach(b=>{b.disabled=true;if(b!==correctBtn)b.classList.add('no')});correctBtn.classList.add('ok')}
   if(sira){
     btns.forEach(b=>b.onclick=()=>{if(done)return;const a=q.a[+b.dataset.i];
-      if(a.ok){reveal();const st=hint||tries?1:2;give(G.turn%G.pl.length,st,correctBtn);$('msg').textContent=`${st===2?'Harika':'Doğru'}, ${P.name}! +${st} ⭐`;$('msg').className='msg ok';sfx('ok');say(`Doğru! ${a.t}`);showNext()}
+      if(a.ok){reveal();const st=hint||tries?1:2;give(G.turn%G.pl.length,st,correctBtn);$('msg').textContent=`${st===2?'Harika':'Doğru'}, ${P.name}! +${st} ⭐`;$('msg').className='msg ok';sfx('ok');setTimeout(()=>speak([{k:PRAISE[Math.floor(Math.random()*3)]}]),600);showNext()}
       else{tries++;b.classList.add('no','shake');b.disabled=true;sfx('no');
-        if(tries>=(q.a.length>2?2:1)){reveal();$('msg').textContent=`Doğru cevap: ${correctBtn.innerText.trim()}. Bir dahakine!`;$('msg').className='msg no';say('Doğru cevap '+q.a.find(x=>x.ok).t);showNext()}
-        else{$('msg').textContent='Bir şans daha!';$('msg').className='msg no'}}});
+        if(tries>=(q.a.length>2?2:1)){reveal();$('msg').textContent=`Doğru cevap: ${correctBtn.innerText.trim()}. Bir dahakine!`;$('msg').className='msg no';speak([{k:'p-olsun'}]);showNext()}
+        else{$('msg').textContent='Bir şans daha!';$('msg').className='msg no';setTimeout(()=>speak([{k:'p-sans'}]),500)}}});
     if($('hint'))$('hint').onclick=()=>{const wrong=btns.filter(b=>!q.a[+b.dataset.i].ok&&!b.classList.contains('gone')&&!b.disabled);if(wrong.length){const w=wrong[Math.floor(Math.random()*wrong.length)];w.classList.add('gone');hint=true;$('hint').remove()}};
   }else{
-    const doReveal=()=>{if(done)return;reveal();sfx('ok');say('Doğru cevap '+q.a.find(x=>x.ok).t);done=true;clearInterval(tmr);$('reveal').remove();
+    const doReveal=()=>{if(done)return;reveal();sfx('ok');speak([{t:'Doğru cevap: '+q.a.find(x=>x.ok).t}]);done=true;clearInterval(tmr);$('reveal').remove();
       const yes=new Set();$('who').innerHTML=`<div class="who"><h3>Kim doğru bildi? Adlarına dokunun.</h3>${scores(true)}<div class="ctrl"><button class="big g" id="give">⭐ Yıldızları ver</button><button class="big s" id="all">Herkes bildi!</button></div></div>`;
       document.querySelectorAll('#who .sc.pick').forEach(c=>c.onclick=()=>{const i=+c.dataset.p;if(isNaN(i))return;yes.has(i)?yes.delete(i):yes.add(i);c.classList.toggle('yes')});
       $('all').onclick=()=>{document.querySelectorAll('#who .sc.pick').forEach(c=>{const i=+c.dataset.p;if(!isNaN(i)){yes.add(i);c.classList.add('yes')}})};
-      $('give').onclick=()=>{[...yes].forEach(i=>give(i,2,document.querySelector(`#who .sc[data-p="${i}"]`)));sfx(yes.size?'star':'no');$('msg').textContent=yes.size?`${[...yes].map(i=>G.pl[i].name).join(', ')}: +2 ⭐`:'Bu soruyu kimse bilemedi, sorun değil!';$('msg').className='msg ok';$('who').innerHTML='';$('next').hidden=false;$('next').focus()}};
+      $('give').onclick=()=>{[...yes].forEach(i=>give(i,2,document.querySelector(`#who .sc[data-p="${i}"]`)));sfx(yes.size?'star':'no');speak([{k:yes.size?PRAISE[Math.floor(Math.random()*3)]:'p-kimse'}]);$('msg').textContent=yes.size?`${[...yes].map(i=>G.pl[i].name).join(', ')}: +2 ⭐`:'Bu soruyu kimse bilemedi, sorun değil!';$('msg').className='msg ok';$('who').innerHTML='';$('next').hidden=false;$('next').focus()}};
     timeoutFn=doReveal;$('reveal').onclick=doReveal;btns.forEach(b=>b.onclick=doReveal);
   }
   $('next').onclick=()=>{G.i++;if(sira)G.turn++;if(G.i>=G.qs.length)finish();else{question();window.scrollTo({top:0,behavior:'smooth'})}};
@@ -474,7 +489,7 @@ function give(i,n,fromEl){const p=G.pl[i];p.stars+=n;p.right++;G.team+=n;
   setTimeout(()=>{const sc=document.querySelector(`.scores .sc[data-p="${i}"] .st`);if(sc){sc.textContent='⭐ '+p.stars;sc.parentElement.classList.add('pop')}const tm=[...document.querySelectorAll('.scores .sc')].pop();if(S.goal==='birlikte'&&tm)tm.querySelector('.st').textContent='⭐ '+G.team},700);
 }
 function finish(){
-  clearInterval(tmr);musicOff();sfx('end');
+  clearInterval(tmr);musicOff();stopVoice();sfx('end');setTimeout(()=>speak([{k:'p-bitti'}]),900);
   G.pl.forEach(p=>p.stars+=1);G.team+=G.pl.length;
   const book=mem.get('hy-book',{});G.pl.forEach(p=>book[p.name]=(book[p.name]||0)+p.stars);mem.set('hy-book',book);
   $('game').hidden=true;$('end').hidden=false;window.scrollTo(0,0);
@@ -506,6 +521,5 @@ drawPlayers();drawCats();
 window.__hy={get G(){return G},S};
 }
 </script>
-<script data-goatcounter="https://hadiarkadas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
