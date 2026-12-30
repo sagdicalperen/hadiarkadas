@@ -22,12 +22,14 @@
 :root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141C2B);--ink:light-dark(#1F2D46,#F3EDE3);--soft:light-dark(#5A6478,#B5BDCB);--card:light-dark(#FFFFFF,#1D2840);--line:light-dark(#EADFCC,#2C3956);--alt:light-dark(#F3E9DA,#1A2338);--teal:light-dark(#1F7A72,#4FB3A9);--sunbg:light-dark(#FCEBC4,#3A3320)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 HadiEmoji,'Nunito',system-ui,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:900;letter-spacing:-.5px}
-button{font:800 16px/1.3 'Nunito',system-ui,sans-serif;color:inherit;cursor:pointer}
+button{font:800 16px/1.3 HadiEmoji,'Nunito',system-ui,sans-serif;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi/emoji.css">
 </head>
 <body>
 <style>
@@ -69,37 +71,37 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.15}
 .basket{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
 .basket .b{display:flex;justify-content:space-between;gap:10px;font-weight:700;padding:3px 0}
 .basket .b button{border:0;background:none;color:#E8664F;font-weight:900;padding:0 4px;min-height:32px}
-.big{font:900 18px/1 'Nunito',sans-serif;border:0;border-radius:18px;padding:16px 26px;min-height:56px;background:#E8664F;color:#fff;box-shadow:0 5px 0 #B9472F}
+.big{font:900 18px/1 HadiEmoji,'Nunito',sans-serif;border:0;border-radius:18px;padding:16px 26px;min-height:56px;background:#E8664F;color:#fff;box-shadow:0 5px 0 #B9472F}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 #B9472F}
 .big.g{background:#1F7A72;box-shadow:0 5px 0 #145750}.big.s{background:var(--alt);color:var(--ink);box-shadow:0 5px 0 var(--line)}
 .big[disabled]{opacity:.45;cursor:not-allowed}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.receipt{background:#fff;color:#1F2D46;border-radius:6px;padding:18px 20px;font:700 17px/1.6 ui-monospace,Menlo,monospace;box-shadow:0 8px 24px rgb(31 45 70/.12);max-width:380px;position:relative}
+.receipt{background:#fff;color:#1F2D46;border-radius:6px;padding:18px 20px;font:700 17px/1.6 HadiEmoji,ui-monospace,Menlo,monospace;box-shadow:0 8px 24px rgb(31 45 70/.12);max-width:380px;position:relative}
 .receipt:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,transparent 8px,#fff 8.5px) repeat-x;background-size:16px 10px}
 .receipt .r{display:flex;justify-content:space-between;gap:14px}
 .receipt .t{border-top:2px dashed #1F2D46;margin-top:8px;padding-top:8px;font-size:20px}
 .ask{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
-.ask output{min-width:150px;font:900 34px/1 'Nunito',sans-serif;border:3px solid #1F2D46;border-radius:16px;padding:10px 16px;background:var(--bg);text-align:right}
+.ask output{min-width:150px;font:900 34px/1 HadiEmoji,'Nunito',sans-serif;border:3px solid #1F2D46;border-radius:16px;padding:10px 16px;background:var(--bg);text-align:right}
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;margin-top:14px}
-.pad button{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font:900 24px 'Nunito',sans-serif}
+.pad button{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font:900 24px HadiEmoji,'Nunito',sans-serif}
 .fb{margin-top:14px;font-weight:800;font-size:18px;min-height:28px}
 .fb.ok{color:#1F7A72}.fb.no{color:#C24A33}
 .hint{margin-top:8px;background:var(--alt);border-radius:14px;padding:10px 14px;font-weight:700}
-/* para */
-.wallet{background:#6B4A33;border-radius:26px;padding:16px;box-shadow:inset 0 -8px 0 rgb(0 0 0/.18)}
-.wallet h3,.tray h3{font-size:17px;font-weight:900;color:#FBF6EE;margin-bottom:10px}
-.money{display:flex;flex-wrap:wrap;gap:10px;min-height:76px;align-items:center}
-.note{--c:#888;position:relative;width:128px;height:68px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;box-shadow:0 3px 0 rgb(0 0 0/.25);overflow:hidden;flex:none}
-.note:before{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;border:3px solid rgb(255 255 255/.35)}
-.note:after{content:"";position:absolute;left:10px;bottom:8px;width:44px;height:6px;border-radius:3px;background:rgb(255 255 255/.35)}
-.note b{font:900 30px/1 'Nunito',sans-serif;position:relative;z-index:1}
-.note small{font:900 15px 'Nunito',sans-serif;position:relative;z-index:1;align-self:flex-start;margin-top:12px}
-.coin{width:62px;height:62px;border-radius:50%;border:0;background:radial-gradient(circle,#E9E9EE 52%,#C9A23B 54% 100%);color:#3B3B46;font:900 18px/1 'Nunito',sans-serif;box-shadow:0 3px 0 rgb(0 0 0/.25);flex:none}
-.tray{background:#1F2D46;border-radius:26px;padding:16px;margin-top:14px}
-.tray .money{min-height:80px;border:2px dashed rgb(255 255 255/.35);border-radius:16px;padding:8px}
-.sum{color:#FBF6EE;font-weight:800;margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.sum b{color:#F2B84B}
-.empty{color:rgb(251 246 238/.6);font-weight:700;padding:0 8px}
+/* para: TCMB örnek banknotları, gerçek en-boy oranıyla (--mm) */
+.stage{--k:1.4px}
+@media(max-width:480px){.stage{--k:.86px}}
+.wallet,.tray{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:16px}
+.tray{margin-top:14px;border-color:#1F7A72}
+.wallet h3,.tray h3{font-size:18px;font-weight:900;margin:0 0 10px}
+.money{display:flex;flex-wrap:wrap;gap:14px 12px;min-height:96px;align-items:flex-end}
+.para{border:0;background:none;padding:0;display:grid;justify-items:center;gap:4px;flex:none;border-radius:8px;color:var(--ink);font:900 17px/1.2 HadiEmoji,'Nunito',sans-serif}
+.para img{display:block;width:calc(var(--mm)*var(--k));height:auto;border-radius:3px;box-shadow:0 2px 6px rgb(31 45 70/.3)}
+.para.coin img{width:64px;border-radius:50%}
+.para:not([disabled]):hover img{outline:3px solid #1F7A72;outline-offset:2px}
+.para[disabled]{cursor:default}
+.sum{font-weight:800;font-size:18px;margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.empty{color:var(--soft);font-weight:700;align-self:center}
+.kaynak{font-size:14px;color:var(--soft);font-weight:600;margin-top:8px}
 .star{font-size:22px}
 .done-card{text-align:center;padding:24px 10px}
 .done-card .e{font-size:64px}
@@ -117,8 +119,9 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.15}
 <div class="steps" id="steps"><span>1. Seç</span><span>2. Hesap</span><span>3. Öde</span><span>4. Para üstü</span></div>
 <div class="stage" id="stage" aria-live="polite"></div>
 <p class="sub" style="margin-top:14px">Puanlar: <span id="score">0</span> <span class="star">⭐</span> · Yanlış cevapta puan düşmez, istediğin kadar tekrar deneyebilirsin.</p>
-<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
-<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:0 auto;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu araç, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+<p class="kaynak">Paralar gerçek Türk lirasının görselleridir. Banknot görselleri Merkez Bankası’nındır; kural gereği üzerlerinde “ÖRNEKTİR GEÇMEZ” yazar.</p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px HadiEmoji,Nunito,system-ui,sans-serif;opacity:.8;margin:0 auto;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu araç, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
 </main>
 <script>
 {
@@ -130,15 +133,15 @@ const DATA={
   ['🫓','Lahmacun',90],['🥛','Ayran',30],['🍲','Çorba',80],['🍔','Hamburger',190],['🍟','Patates',70],['🥤','Kola',50],['🍕','Pizza',260],['🌯','Dürüm',160],['🥪','Tost',100],['💧','Su',15],['🍮','Sütlaç',90],['🫖','Çay',20],['🍋','Limonata',60],['🥗','Salata',110]]}
 };
 const NOTES=[200,100,50,20,10,5,1];
-const COL={200:'#B05FA6',100:'#3B7DD8',50:'#E8913A',20:'#3E9B5B',10:'#D9534F',5:'#8B6F5C'};
+const MM={200:[160,72],100:[154,72],50:[148,68],20:[142,68],10:[136,64],5:[130,64]};
 let place='market',lv=1,score=0,st={};
 const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const tl=n=>n.toLocaleString('tr-TR')+' TL';
 function moneyEl(v,i,on){
-  const b=document.createElement('button');
-  if(v===1){b.className='coin';b.textContent='1 TL'}
-  else{b.className='note';b.style.setProperty('--c',COL[v]);b.innerHTML=`<b>${v}</b><small>TL</small>`}
+  const b=document.createElement('button');b.className=v===1?'para coin':'para';
+  const [w,h]=v===1?[1,1]:MM[v];if(v>1)b.style.setProperty('--mm',w);
+  b.innerHTML=`<img src="resimler/para/${v}tl.webp" width="${w}" height="${h}" alt="" draggable="false"><span>${v} TL</span>`;
   b.setAttribute('aria-label',v+' lira');b.onclick=()=>on(i);return b;
 }
 function setSteps(n){[...$('steps').children].forEach((s,i)=>{s.className=i<n?'ok':i===n?'on':''})}
@@ -178,7 +181,7 @@ function keypad(onOk,label){
     const k=b.dataset.k;if(k==='del')val=val.slice(0,-1);else if(k==='ok'){onOk(+val||0);return}else if(val.length<5)val=(val+k).replace(/^0+/,'');show()});
   show();
 }
-const PAD=`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="Sil">⌫</button><button data-k="0">0</button><button data-k="ok" style="background:#1F7A72;color:#fff;border-color:#1F7A72" aria-label="Tamam">✓</button></div>`;
+const PAD=`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="Sil" style="font-size:18px">Sil</button><button data-k="0">0</button><button data-k="ok" style="background:#1F7A72;color:#fff;border-color:#1F7A72" aria-label="Tamam">✓</button></div>`;
 function receipt(){const D=DATA[place];return `<div class="receipt">${Object.entries(st.cart).map(([i,c])=>`<div class="r"><span>${c>1?c+'×':''}${D.items[i][1]}</span><span>${tl(D.items[i][2]*c)}</span></div>`).join('')}<div class="r t"><span>TOPLAM</span><span>${$('showtot').checked||st.step>1?tl(cartTotal()):'? TL'}</span></div></div>`}
 function drawTotal(){
   st.step=1;setSteps(1);const T=cartTotal();

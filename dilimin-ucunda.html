@@ -21,10 +21,10 @@
 <style>
 :root{color-scheme:dark;--bg:#571437;--panel:#74204b;--line:#a34a78;--ink:#fff5ee;--soft:#f1c6d8;--acc:#ffcf33;--a:#ffcf33;--b:#6fdcec;--card:#fff7ee;--cardink:#33101f;--mute:#76525f;--ok:#2fbf7f;--bad:#e6344a}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,button,.d{font-family:"Baloo 2",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.d{font-family:HadiEmoji,"Baloo 2",system-ui,sans-serif}
 main{max-width:980px;margin:0 auto;padding:12px 16px 28px}
-nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none;padding:4px 0}nav.topbar a:first-child{color:var(--acc);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px HadiEmoji,Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none;padding:4px 0}nav.topbar a:first-child{color:var(--acc);font-size:22px}nav.topbar a:hover{color:var(--ink)}
 h1{margin:0;font-size:clamp(34px,6vw,58px);line-height:1;color:var(--acc);text-wrap:balance}
 h2{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;text-wrap:balance}
 p{margin:0}.lead{color:var(--soft);font-size:18px;max-width:60ch;margin-top:8px}
@@ -40,7 +40,7 @@ fieldset{border:0;padding:0;margin:0}legend,.lb{font-weight:800;padding:0;margin
 .seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
 .seg span{display:block;padding:9px 15px;border-radius:12px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}
 .seg input:checked+span{background:var(--ink);color:var(--cardink);box-shadow:none}.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
-input[type=text]{width:100%;font:800 18px Nunito,sans-serif;padding:11px 14px;border-radius:12px;border:0;background:var(--card);color:var(--cardink)}
+input[type=text]{width:100%;font:800 18px HadiEmoji,Nunito,sans-serif;padding:11px 14px;border-radius:12px;border:0;background:var(--card);color:var(--cardink)}
 .nm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 ol.how{margin:0;padding-left:22px;display:grid;gap:6px}
 .score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -72,13 +72,15 @@ ol.how{margin:0;padding-left:22px;display:grid;gap:6px}
 .err{color:#ffd9d9;font-weight:800}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi/emoji.css">
 </head>
 <body>
 <main>
 <nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
 <div id="app"></div>
-<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
-<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px HadiEmoji,Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
 </main>
 <script>
 {

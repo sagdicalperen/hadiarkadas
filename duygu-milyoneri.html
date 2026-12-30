@@ -21,14 +21,16 @@
 <style>
 :root{color-scheme:dark;--bg:#0b2423;--stage:#0f3331;--ink:#f2f7f5;--soft:#a9c3be;--opt:#16413e;--line:#2f6b64;--sun:#ffd23f;--coral:#ff6b4a;--ok:#2ec27e;--bad:#e5322d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d5a55 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d5a55 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:HadiEmoji,"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--opt);padding:8px 16px;font-weight:800}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 button:disabled{opacity:.35;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi/emoji.css">
 </head>
 <body>
 
@@ -42,7 +44,7 @@ header h1 span{color:var(--sun)}
 .jok button.used{text-decoration:line-through}
 </style>
 <style>
-nav.topbar{max-width:1180px;margin:auto;display:flex;justify-content:space-between;padding:0 0 10px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--sun);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+nav.topbar{max-width:1180px;margin:auto;display:flex;justify-content:space-between;padding:0 0 10px;font:800 17px HadiEmoji,Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--sun);font-size:22px}nav.topbar a:hover{color:var(--ink)}
 </style>
 <header><nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav><div class="in">
   <h1>Duygu <span>Milyoneri</span></h1>
@@ -62,7 +64,7 @@ main{max-width:1180px;margin:auto;padding:18px 16px 40px;display:grid;grid-templ
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
 .o{display:flex;gap:12px;align-items:center;text-align:start;min-height:76px;padding:12px 18px;border-radius:40px;font-size:18px;line-height:1.25;transition:background .25s,border-color .25s}
-.o b{color:var(--sun);font-family:"Baloo 2",sans-serif;font-size:22px;flex:none}
+.o b{color:var(--sun);font-family:HadiEmoji,"Baloo 2",sans-serif;font-size:22px;flex:none}
 .o:hover:not(:disabled){border-color:var(--sun)}
 .o.lock{background:var(--coral);border-color:var(--coral);color:#1a0d08;animation:pulse .5s infinite alternate}
 .o.lock b{color:#1a0d08}
@@ -74,8 +76,8 @@ main{max-width:1180px;margin:auto;padding:18px 16px 40px;display:grid;grid-templ
 @keyframes pulse{to{filter:brightness(1.15)}}
 .info{margin-top:16px;border-radius:20px;padding:16px 20px;background:var(--stage);border:2px solid var(--line);font-size:18px}
 .info.ok{border-color:var(--ok)}.info.bad{border-color:var(--bad)}.info.hint{border-color:var(--sun)}
-.info strong{font-family:"Baloo 2",sans-serif;font-size:24px;display:block;line-height:1.1;margin-bottom:4px}
-.timer{font-family:"Baloo 2",sans-serif;font-size:48px;color:var(--sun);line-height:1}
+.info strong{font-family:HadiEmoji,"Baloo 2",sans-serif;font-size:24px;display:block;line-height:1.1;margin-bottom:4px}
+.timer{font-family:HadiEmoji,"Baloo 2",sans-serif;font-size:48px;color:var(--sun);line-height:1}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .go{background:var(--sun);border-color:var(--sun);color:#1b1a08}
 .ghost{background:transparent}
@@ -98,7 +100,7 @@ main{max-width:1180px;margin:auto;padding:18px 16px 40px;display:grid;grid-templ
 </style>
 <aside class="ladder" id="ladder" aria-label="Ödül merdiveni"></aside>
 </main>
-<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:0 auto;padding-bottom:24px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;margin:0 auto;padding-bottom:24px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(5,18,17,.88);display:grid;place-items:center;padding:20px;z-index:5}

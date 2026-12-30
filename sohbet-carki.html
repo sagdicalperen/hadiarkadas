@@ -21,9 +21,9 @@
 <style>
 :root{color-scheme:light;--bg:#0f5c73;--ink:#fffaf0;--card:#fffaf0;--cardink:#173042;--acc:#ffcc29;--soft:#cfe8ee}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 30% 20%,#1b7f9a,var(--bg) 65%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,button,.topic{font-family:"Baloo 2",system-ui,sans-serif}
-button{font:800 20px "Baloo 2",system-ui,sans-serif;border:0;border-radius:16px;padding:12px 26px;min-height:52px;cursor:pointer;color:var(--cardink);background:var(--acc);box-shadow:0 5px 0 #b88a00}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 30% 20%,#1b7f9a,var(--bg) 65%);color:var(--ink);font:17px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.topic{font-family:HadiEmoji,"Baloo 2",system-ui,sans-serif}
+button{font:800 20px HadiEmoji,"Baloo 2",system-ui,sans-serif;border:0;border-radius:16px;padding:12px 26px;min-height:52px;cursor:pointer;color:var(--cardink);background:var(--acc);box-shadow:0 5px 0 #b88a00}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
 button:disabled{opacity:.6;cursor:default}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -31,11 +31,13 @@ button.ghost{background:#0b4556;color:var(--ink);box-shadow:0 5px 0 #062f3b}
 main{max-width:1150px;margin:0 auto;padding:16px 18px 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi/emoji.css">
 </head>
 <body>
 <main>
 <style>
-nav.topbar{display:flex;justify-content:space-between;padding:0 0 14px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--acc);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+nav.topbar{display:flex;justify-content:space-between;padding:0 0 14px;font:800 17px HadiEmoji,Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--acc);font-size:22px}nav.topbar a:hover{color:var(--ink)}
 </style>
 <nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
 <style>
@@ -75,7 +77,7 @@ label.opt input{width:20px;height:20px}
 .qs li{margin:4px 0;font-weight:700}
 .rule{background:#e9f4f6;border-radius:14px;padding:10px 14px;font-size:15px;margin-bottom:14px}
 .timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-#time{font:800 34px "Baloo 2",sans-serif;min-width:3.2em}
+#time{font:800 34px HadiEmoji,"Baloo 2",sans-serif;min-width:3.2em}
 #time.end{color:#e0352b}
 .timer button{font-size:17px;padding:8px 18px;min-height:44px}
 .new{animation:deal .4s ease-out}
@@ -98,8 +100,8 @@ label.opt input{width:20px;height:20px}
     <p id="left"></p>
   </div>
 </div>
-<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
-<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px HadiEmoji,Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
 </main>
 
 <script>
@@ -165,7 +167,7 @@ function drawWheel(){
     const fill=dim?'#5d7c86':C[i%C.length];
     const ink=(C[i%C.length]==='#ffcc29'&&!dim)?'#173042':'#fff';
     const name=t[0];
-    return `<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A190 190 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}" stroke="#173042" stroke-width="1.5"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="${ink}" font-family="Nunito,sans-serif" font-weight="800" font-size="10" text-anchor="end" dominant-baseline="middle" transform="rotate(${(mid-90).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})">${name}</text>`
+    return `<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A190 190 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}" stroke="#173042" stroke-width="1.5"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="${ink}" font-family="HadiEmoji,Nunito,sans-serif" font-weight="800" font-size="10" text-anchor="end" dominant-baseline="middle" transform="rotate(${(mid-90).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})">${name}</text>`
   }).join('')+'<circle cx="200" cy="200" r="190" fill="none" stroke="#fffaf0" stroke-width="8"/>';
   $('rot').setAttribute('transform',`rotate(${rot} 200 200)`);
   const left=N-used.size;$('left').textContent=$('noRepeat').checked&&used.size?`${left} konu kaldı`:'';

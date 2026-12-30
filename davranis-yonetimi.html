@@ -24,7 +24,7 @@
 --ust:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--alt:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--sol:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sag:var(--safe-area-inset-right,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--krem)}
-body{margin:0;background:var(--krem);color:var(--gece);font:500 17px/1.5 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:var(--krem);color:var(--gece);font:500 17px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 h1,h2,p,ul,ol{margin:0;padding:0}h1:focus{outline:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--gece);outline-offset:2px}
@@ -116,6 +116,8 @@ nav.topbar{display:flex;justify-content:space-between;align-items:center;padding
 .bilgi{font-size:16px;color:var(--yumusak);max-width:68ch;margin-top:22px}
 button:not(:disabled):hover{filter:brightness(.97)}
 </style>
+<link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi/emoji.css">
 </head>
 <body>
 <main class="sayfa" id="liste">
@@ -124,8 +126,8 @@ button:not(:disabled):hover{filter:brightness(.97)}
 <p class="lead">Öğretmenler, uzmanlar ve aileler için dört araç. Ayarı yetişkin yapar, ekranı öğrenciyle birlikte kullanırsınız.</p>
 <ul class="araclar" id="araclar"></ul>
 <p class="bilgi">Ayarlarınız, puanlar ve eklediğiniz davranışlar yalnızca bu tarayıcıda saklanır.</p>
-<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
-<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu araçlar, öğretmenler, uzmanlar ve aileler için hazırlanmıştır.</p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px HadiEmoji,Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu araçlar, öğretmenler, uzmanlar ve aileler için hazırlanmıştır.</p>
 </main>
 <div id="arac" hidden></div>
 <dialog id="sor" aria-labelledby="sor-b"><h2 id="sor-b">Araçtan çıkılsın mı?</h2><p></p><div class="iki"><button type="button" class="acik" id="kal">Devam et</button><button type="button" class="ana" id="cik">Çık</button></div></dialog>
@@ -151,7 +153,7 @@ function bas(x, y, r, { ten = 0, sac = 0, uzun = false, goz = 'acik', agiz = 'gu
 const govde = (x, y, w, h, r) => `<path d="M${x - w / 2} ${y + h}V${y + 14}Q${x - w / 2} ${y} ${x - w / 2 + 14} ${y}H${x + w / 2 - 14}Q${x + w / 2} ${y} ${x + w / 2} ${y + 14}V${y + h}Z" fill="${UST[r]}"/>`;
 const tamam = (x, y, r = 12) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2ea86b"/>${cizgi(`M${x - r * .45} ${y}l${r * .33} ${r * .38} ${r * .6} ${-r * .72}`, '#fff', r * .27)}`;
 const balon = (x, y, w, h, yon = 'sol') => `<path d="M${x + 8} ${y}H${x + w - 8}q8 0 8 8V${y + h - 8}q0 8-8 8H${yon === 'sol' ? `${x + 24}l-10 10V${y + h}H${x + 8}` : `${x + w - 14}v10l-10-10H${x + 8}`}q-8 0-8-8V${y + 8}q0-8 8-8Z" fill="#fff" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/>`;
-const yazi = (x, y, b, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${b}" fill="${K}">${t}</text>`;
+const yazi = (x, y, b, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="HadiEmoji,Nunito,sans-serif" font-weight="900" font-size="${b}" fill="${K}">${t}</text>`;
 const masa = y => kutu(4, y, 112, 11, 5, '#c98a4b') + kutu(14, y + 11, 9, 30, 2, '#a86f38') + kutu(97, y + 11, 9, 30, 2, '#a86f38');
 const zemin = '<path d="M6 112H114" stroke="#cdbfa8" stroke-width="4" stroke-linecap="round"/>';
 const ayakta = (x, y, s, o, u, pant = '#3d5a80') => `<g transform="translate(${x} ${y}) scale(${s})">${kol('M-7 62V88M7 62V88', pant, 11)}${kol('M-7 91h-4M7 91h4', K, 8)}${govde(0, 24, 32, 42, u)}${bas(0, 6, 17, o)}</g>`;
@@ -217,7 +219,7 @@ const ARACLAR = [
     ikon: '<rect x="4" y="10" width="24" height="44" rx="5" fill="#fff"/><rect x="34" y="10" width="26" height="44" rx="5" fill="#fff" stroke="#1F7A72" stroke-width="3"/><g fill="#F2B84B" stroke="#b77f12" stroke-width="1.500"><circle cx="16" cy="22" r="6"/><circle cx="47" cy="22" r="6"/><circle cx="47" cy="42" r="6"/></g><circle cx="16" cy="42" r="6" fill="none" stroke="#c9bfae" stroke-width="2" stroke-dasharray="3 3"/>' },
   { id: 'puan', ad: 'Puan sayacı', renk: '#D5E9E4', ozet: 'Her davranışa ayrı artı ve eksi puan verilir.',
     not: 'Her davranışın puanı ayrı sayılır. Puanlar siz sıfırlayana kadar bu cihazda durur.',
-    ikon: '<rect x="4" y="8" width="26" height="48" rx="6" fill="#fff"/><rect x="34" y="8" width="26" height="48" rx="6" fill="#fff"/><g font-family="Nunito,sans-serif" font-weight="900" font-size="19" text-anchor="middle" fill="#1F2D46"><text x="17" y="30">7</text><text x="47" y="30">4</text></g><circle cx="17" cy="44" r="7.500" fill="#1F7A72"/><circle cx="47" cy="44" r="7.500" fill="#1F7A72"/><path d="M17 40v8M13 44h8M47 40v8M43 44h8" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>' },
+    ikon: '<rect x="4" y="8" width="26" height="48" rx="6" fill="#fff"/><rect x="34" y="8" width="26" height="48" rx="6" fill="#fff"/><g font-family="HadiEmoji,Nunito,sans-serif" font-weight="900" font-size="19" text-anchor="middle" fill="#1F2D46"><text x="17" y="30">7</text><text x="47" y="30">4</text></g><circle cx="17" cy="44" r="7.500" fill="#1F7A72"/><circle cx="47" cy="44" r="7.500" fill="#1F7A72"/><path d="M17 40v8M13 44h8M47 40v8M43 44h8" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>' },
   { id: 'kontrat', ad: 'Davranış kontratı', renk: '#DDE3F3', ozet: 'Süre doldukça sembol kazanılır, semboller tamamlanınca ödül gelir.',
     not: 'Başlamadan önce kontratı öğrenciyle birlikte okuyun. Süre içinde davranış bozulursa “Süreyi baştan al” düğmesini kullanın; kazanılmış semboller kalır.',
     ikon: '<rect x="8" y="5" width="48" height="54" rx="6" fill="#fff"/><circle cx="32" cy="25" r="13" fill="#fff" stroke="#1F2D46" stroke-width="3"/><path d="M32 25V14.500A10.500 10.500 0 0 1 32 35.500z" fill="#E0352B"/><g fill="#F2B84B" stroke="#b77f12" stroke-width="1.500"><circle cx="18" cy="49" r="4.500"/><circle cx="32" cy="49" r="4.500"/></g><circle cx="46" cy="49" r="4.500" fill="none" stroke="#c9bfae" stroke-width="2"/>' },

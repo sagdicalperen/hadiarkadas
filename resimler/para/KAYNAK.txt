@@ -1,0 +1,5 @@
+Banknotlar (5, 10, 20, 50, 100, 200 TL): Türkiye Cumhuriyet Merkez Bankası, E9 Emisyon Grubu 5. Tertip ön yüz örnek görselleri.
+https://www.tcmb.gov.tr (Banknotlar > Dolaşımdaki Banknotlar)
+TCMB "Banknotların Çoğaltılması" duyurusu gereği: elektronik ortamda "ÖRNEKTİR GEÇMEZ" ibaresi görselden silinmez,
+çözünürlük gerçek boyutta 72 dpi'yi geçmez. Bu görselleri büyütmeyin, ibareyi kaldırmayın.
+1 TL madeni para: Wikimedia Commons, "Lira coin.png" (Sa-se), kamu malı (Türkiye).

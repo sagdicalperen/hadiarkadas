@@ -22,12 +22,14 @@
 :root{color-scheme:light dark;--bg:light-dark(#eaf6e3,#0e1a10);--ink:light-dark(#16261a,#eef6ea);--field:light-dark(#4f9e3f,#2f6b27);--tile:light-dark(#9fd88a,#4d8f3f);--tileh:light-dark(#b6e6a3,#5ea24f);--soil:#3b2a1e;--boom:#e5322d;--sun:#ffc93c;--safe:#1f9e5a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:HadiEmoji,"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:8px 18px;font-weight:800}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi/emoji.css">
 </head>
 <body>
 
@@ -40,7 +42,7 @@ header h1 span{color:var(--sun)}
 .hearts svg{width:28px;height:28px;vertical-align:-6px}
 </style>
 <style>
-nav.topbar{display:flex;justify-content:space-between;padding:0 0 10px;font:800 17px Nunito,system-ui,sans-serif;max-width:1000px;margin:auto}nav.topbar a{color:#e9dccd;text-decoration:none}nav.topbar a:first-child{color:var(--sun);font-size:22px}nav.topbar a:hover{color:#fff}
+nav.topbar{display:flex;justify-content:space-between;padding:0 0 10px;font:800 17px HadiEmoji,Nunito,system-ui,sans-serif;max-width:1000px;margin:auto}nav.topbar a{color:#e9dccd;text-decoration:none}nav.topbar a:first-child{color:var(--sun);font-size:22px}nav.topbar a:hover{color:#fff}
 </style>
 <header><nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav><div class="in">
   <h1>Tepki <span>Mayın Tarlası</span></h1>
@@ -89,7 +91,7 @@ body.quake main{animation:shake .4s}
     <button class="alt" id="reset">Bu turu yeniden başlat</button>
     <span class="prog" id="prog"></span>
   </div>
-<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 20px;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;margin:32px auto 20px;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
 </main>
 
 <script>

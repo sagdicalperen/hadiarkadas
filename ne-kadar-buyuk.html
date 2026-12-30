@@ -21,9 +21,9 @@
 <style>
 :root{color-scheme:dark;--bg:#1b1430;--panel:#2a2047;--ink:#fff6ea;--soft:#c8bfe0;--lava:#ff6a2b;--hot:#ffcc29;--calm:#3fcf8e;--card:#fff6ea;--cardink:#22193a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:linear-gradient(#251a45,var(--bg) 60%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,button,.sit,.big{font-family:"Baloo 2",system-ui,sans-serif}
-button{font:800 18px "Baloo 2",system-ui,sans-serif;border:0;border-radius:14px;padding:10px 22px;min-height:48px;cursor:pointer;color:var(--cardink);background:var(--hot);box-shadow:0 4px 0 #b88a00}
+body{margin:0;min-height:100vh;background:linear-gradient(#251a45,var(--bg) 60%);color:var(--ink);font:17px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.sit,.big{font-family:HadiEmoji,"Baloo 2",system-ui,sans-serif}
+button{font:800 18px HadiEmoji,"Baloo 2",system-ui,sans-serif;border:0;border-radius:14px;padding:10px 22px;min-height:48px;cursor:pointer;color:var(--cardink);background:var(--hot);box-shadow:0 4px 0 #b88a00}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a00}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button.ghost{background:#3d3166;color:var(--ink);box-shadow:0 4px 0 #261d45}
@@ -31,11 +31,13 @@ button[hidden],[hidden]{display:none!important}
 main{max-width:1100px;margin:0 auto;padding:16px 18px 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi/emoji.css">
 </head>
 <body>
 <main>
 <style>
-nav.topbar{display:flex;justify-content:space-between;padding:0 0 14px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--hot);font-size:22px}nav.topbar a:hover{color:var(--ink)}
+nav.topbar{display:flex;justify-content:space-between;padding:0 0 14px;font:800 17px HadiEmoji,Nunito,system-ui,sans-serif}nav.topbar a{color:var(--soft);text-decoration:none}nav.topbar a:first-child{color:var(--hot);font-size:22px}nav.topbar a:hover{color:var(--ink)}
 </style>
 <nav class="topbar"><a href="./">hadi</a><a href="./#araclar">← Tüm araçlar</a></nav>
 <style>
@@ -156,8 +158,8 @@ h1{margin:0;font-size:clamp(32px,5.5vw,48px);line-height:1.05;color:var(--hot)}
   <button id="next">Yeni durum</button>
   <button id="reset" class="ghost" hidden>Bu durumu baştan oyna</button>
 </div>
-<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
-<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px HadiEmoji,Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
 </main>
 
 <script>

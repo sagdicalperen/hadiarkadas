@@ -22,10 +22,10 @@
 <style>
 :root{color-scheme:light;--bg:#a9d4f5;--ink:#10294a;--btn:#1b56a8;--line:#bcd3ea;--soft:#e5f1fc}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,button,.d{font-family:"Baloo 2",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.d{font-family:HadiEmoji,"Baloo 2",system-ui,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:12px 16px 28px}
-nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px Nunito,system-ui,sans-serif}nav.topbar a{color:var(--ink);text-decoration:none;padding:4px 0}nav.topbar a:first-child{font-size:22px}nav.topbar a:hover{text-decoration:underline}
+nav.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;font:800 17px HadiEmoji,Nunito,system-ui,sans-serif}nav.topbar a{color:var(--ink);text-decoration:none;padding:4px 0}nav.topbar a:first-child{font-size:22px}nav.topbar a:hover{text-decoration:underline}
 h1{margin:0;font-size:clamp(36px,6vw,58px);line-height:1}h2{margin:0;font-size:clamp(25px,3.6vw,36px);line-height:1.15;text-wrap:balance}h3{margin:0 0 4px;font-size:22px;line-height:1.2}
 p{margin:0}.lead{font-size:19px;font-weight:700;max-width:62ch;margin-top:8px}
 button{font-weight:800;font-size:19px;line-height:1.2;border:0;border-radius:14px;padding:12px 20px;min-height:50px;cursor:pointer;color:#fff;background:var(--btn);touch-action:manipulation}
@@ -38,7 +38,7 @@ button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid 
 .seg span{display:block;padding:10px 15px;border-radius:12px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}.seg input:checked+span{background:var(--btn);color:#fff;box-shadow:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 .ust{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:800;margin-top:4px}
-.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.say div{background:var(--soft);border-radius:16px;padding:12px;text-align:center;font-weight:700;line-height:1.3}.say b{display:block;font:800 42px/1.1 "Baloo 2",sans-serif}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.say div{background:var(--soft);border-radius:16px;padding:12px;text-align:center;font-weight:700;line-height:1.3}.say b{display:block;font:800 42px/1.1 HadiEmoji,"Baloo 2",sans-serif}
 .not{font-size:16px;font-weight:700}.not b{font-weight:800}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid 
 .kat button .g{display:block;margin-bottom:10px}.kat .dort{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:10px}
 .mod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:18px}
 .mod button{background:#fff;color:var(--ink);text-align:left;border-radius:18px;padding:16px 20px;box-shadow:inset 0 0 0 2px var(--line)}
-.mod b{display:block;font-size:24px}.mod small{font:700 16px/1.4 Nunito,sans-serif}.mod button[aria-pressed=true]{background:var(--btn);color:#fff;box-shadow:none}
+.mod b{display:block;font-size:24px}.mod small{font:700 16px/1.4 HadiEmoji,Nunito,sans-serif}.mod button[aria-pressed=true]{background:var(--btn);color:#fff;box-shadow:none}
 .g{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 img.g{object-fit:cover}
 .soru{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0 18px;text-align:center}.soru h2{font-size:clamp(28px,4.6vw,46px)}
@@ -60,7 +60,7 @@ button.kt:hover{filter:none}button.kt:active{transform:none}button.kt:disabled{o
 .kt.ok::after{content:"";position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:#1d9a5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/30px no-repeat}
 .tas{display:flex;justify-content:center;margin-top:clamp(18px,4vh,40px)}.par{touch-action:none;cursor:grab;z-index:5;box-shadow:0 8px 22px #10294a40;transition:none}
 button.par:active{cursor:grabbing}.par.don{transition:transform .3s}.par.sec{border-color:var(--btn);box-shadow:0 0 0 6px #fff}
-.ovgu{min-height:44px;margin:14px 0 0;text-align:center;font:800 30px/1.4 "Baloo 2",sans-serif}
+.ovgu{min-height:44px;margin:14px 0 0;text-align:center;font:800 30px/1.4 HadiEmoji,"Baloo 2",sans-serif}
 .lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}.lst div{text-align:center;font-weight:800;background:var(--soft);border-radius:16px;overflow:hidden;padding-bottom:8px}.lst .g{margin-bottom:6px}
 @media(max-width:560px) and (orientation:portrait){.uc.dik{grid-template-columns:minmax(0,1fr);justify-items:center}.uc.dik .kt{width:min(100%,calc((100svh - 330px)/3*1.333))}.kt{border-width:4px;border-radius:16px}}
 @media(max-height:520px){.uc{max-width:120vh}}
@@ -68,18 +68,20 @@ button.par:active{cursor:grabbing}.par.don{transition:transform .3s}.par.sec{bor
 .cift,.dortlu{display:grid;grid-template-columns:1fr 1fr;align-items:center}.cift .g,.dortlu .g{background:none}.cift{place-items:center}
 .dortlu .g{height:100%;aspect-ratio:auto}.dortlu{grid-template-rows:minmax(0,1fr) minmax(0,1fr);padding:4%}
 .zum{position:relative;overflow:hidden}.zum img{position:absolute;width:280%;height:280%;max-width:none}
-.et{display:block;padding:4px 6px 10px;font:800 clamp(15px,2.2vw,22px)/1.15 "Baloo 2",sans-serif;color:var(--ink)}
+.et{display:block;padding:4px 6px 10px;font:800 clamp(15px,2.2vw,22px)/1.15 HadiEmoji,"Baloo 2",sans-serif;color:var(--ink)}
 .soru.olay h2{font-size:clamp(22px,3.2vw,32px);text-align:left;max-width:26ch}.soru.olay .g{width:clamp(96px,20vw,190px);flex:none;border-radius:20px}
 .dort .g{min-width:0}.mod{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
 @media(max-width:560px){.mod{grid-template-columns:1fr 1fr;gap:8px}.mod button{padding:12px}.mod b{font-size:20px;line-height:1.1}.mod small{font-size:14px}.kat{grid-template-columns:1fr 1fr}.kat button{font-size:18px}.soru.olay{flex-wrap:wrap}.soru.olay h2{flex:1 1 100%;text-align:center;max-width:none}}
 </style>
-</head>
+</<link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi/emoji.css">
+head>
 <body>
 <main>
 <nav class="topbar" aria-label="Site"><a href="./">hadi</a><a href="./#temel">← Tüm araçlar</a></nav>
 <div id="app"></div>
-<p class="basvur" style="text-align:center;font:700 15px/1.5 Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
-<p style="text-align:center;font:600 14px Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
+<p class="basvur" style="text-align:center;font:700 15px/1.5 HadiEmoji,Nunito,system-ui,sans-serif;margin:32px auto 0;padding:0 16px;max-width:70ch">Daha fazlası ve sosyal beceri gruplarımız için <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5NZxNH_GGqCKv9VUF-ezFhc9CTJlymT_DumLVYCoAjlHAng/viewform" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-underline-offset:4px;display:inline-block;padding:6px 0">başvurmayı unutmayın →</a></p>
+<p style="text-align:center;font:600 14px HadiEmoji,Nunito,system-ui,sans-serif;opacity:.8;margin:28px auto 0;max-width:70ch">hadiarkadas.com bir <a href="alperen-sagdic.html" style="color:inherit;font-weight:800">Alperen Sağdıç</a> markasıdır. Bu oyun, Alperen Sağdıç'ın sosyal beceri gruplarına katılan çocuklar için geliştirilmiştir.</p>
 </main>
 <script src="ses/v/m.js"></script><script src="ses/hses.js"></script>
 <script>
@@ -112,7 +114,7 @@ arac:['Araç gereçler',F('kasik:Kaşık:Kaşığı|catal:Çatal:Çatalı|bardak
 eylem:['Eylemler',F('uyumak:Uyumak:Uyuyan çocuğu|yemek:Yemek yemek:Yemek yiyen çocuğu|icmek:Su içmek:Su içen çocuğu|kosmak:Koşmak:Koşan çocuğu|ziplamak:Zıplamak:Zıplayan çocuğu|okumak:Kitap okumak:Kitap okuyan çocuğu|yazmak:Yazı yazmak:Yazı yazan çocuğu|yikamak:El yıkamak:Ellerini yıkayan çocuğu|fircalamak:Diş fırçalamak:Dişlerini fırçalayan çocuğu')],
 sekil:['Şekiller',C('daire:Daire:Daireyi|kare:Kare:Kareyi|ucgen:Üçgen:Üçgeni|dikdortgen:Dikdörtgen:Dikdörtgeni|yildiz:Yıldız:Yıldızı|kalp:Kalp:Kalbi|oval:Oval:Ovali|besgen:Beşgen:Beşgeni',v=>`<g fill="#1b56a8">${SK[v]}</g>`)],
 renk:['Renkler',C('kirmizi:Kırmızı:Kırmızıyı:#e02424|sari:Sarı:Sarıyı:#ffd60a|mavi:Mavi:Maviyi:#1f6fe0|yesil:Yeşil:Yeşili:#1fa347|turuncu:Turuncu:Turuncuyu:#ff8a00|mor:Mor:Moru:#7b2fbe|pembe:Pembe:Pembeyi:#ff7ab8|kahverengi:Kahverengi:Kahverengiyi:#7a4a21|siyah:Siyah:Siyahı:#111111|beyaz:Beyaz:Beyazı:#ffffff',v=>`<path fill="#d5dde6" d="M0 0h200v150H0z"/><rect x="30" y="20" width="140" height="110" rx="18" fill="${v}"/>`)],
-rakam:['Rakamlar',C('r0:0:Sıfırı:0|r1:1:Biri:1|r2:2:İkiyi:2|r3:3:Üçü:3|r4:4:Dördü:4|r5:5:Beşi:5|r6:6:Altıyı:6|r7:7:Yediyi:7|r8:8:Sekizi:8|r9:9:Dokuzu:9',v=>`<text x="100" y="119" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="128" fill="#10294a">${v}</text>`)]};
+rakam:['Rakamlar',C('r0:0:Sıfırı:0|r1:1:Biri:1|r2:2:İkiyi:2|r3:3:Üçü:3|r4:4:Dördü:4|r5:5:Beşi:5|r6:6:Altıyı:6|r7:7:Yediyi:7|r8:8:Sekizi:8|r9:9:Dokuzu:9',v=>`<text x="100" y="119" text-anchor="middle" font-family="HadiEmoji,Nunito,Arial,sans-serif" font-weight="800" font-size="128" fill="#10294a">${v}</text>`)]};
 /* Çizim konuları: resimler/cizim (Microsoft Fluent Emoji, MIT) */
 const cz=(k,c='')=>`<img class="g cz ${c}" src="resimler/cizim/${k}.webp" alt="" width="400" height="300" draggable="false">`;
 const Z=t=>t.split('|').map(x=>{const[k,ad,yo]=x.split(':');return{k,ad,yo:yo+' göster',r:cz(k),c:1}});
