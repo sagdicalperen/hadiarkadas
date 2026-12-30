@@ -106,7 +106,8 @@ button:disabled{opacity:.4;cursor:default}
 .zaman{flex-direction:row;justify-content:center;gap:40px}.zaman .daire{width:auto;height:100%;max-height:none}.zaman .yan{width:260px}
 .kontratli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:safe center;gap:4px 24px}.ust-k{grid-column:1/-1;grid-auto-flow:column;align-items:center}.kontratli .hedef svg{width:30px}.metin{font-size:15px}.orta-k .daire{width:auto;height:48vh}.sira.n1{grid-template-columns:50px}.sira.n3{grid-template-columns:repeat(3,50px)}.sira.n8{grid-template-columns:repeat(8,1fr)}.sira.n10{grid-template-columns:repeat(10,1fr);gap:2px;width:100%}.kontratli .yan{gap:5px}.kontratli .dugmeler{gap:6px}.puanlar{grid-template-columns:repeat(4,minmax(0,1fr))}.puanlar.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.puanlar.n1{grid-template-columns:minmax(0,300px)}.kim svg{width:56px}.puan h2{font-size:15px}.sayi{font-size:40px}.arti-eksi button{min-height:48px}.hedefe{margin:0 0 4px}.sifirla{min-height:44px}
 .tahtali{gap:6px;flex-wrap:nowrap}.tahta{min-height:150px}.tahta .taraf{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}.hedef svg{width:38px}.odul-satiri svg{width:34px}.kazandi>svg,.odulu svg{width:28vh}.kazandi{gap:4px}.kazandi h2{font-size:38px}}
-@media(prefers-reduced-motion:reduce){.kutlama{display:none}.oturdu{animation:none}.cizgi i{transition:none}}
+.alkisli h2{animation:aferin .7s ease-out both}@keyframes aferin{from{transform:scale(.3);opacity:0}55%{transform:scale(1.180);opacity:1}75%{transform:scale(.95)}}
+@media(prefers-reduced-motion:reduce){.alkisli h2{animation:none}.kutlama{display:none}.oturdu{animation:none}.cizgi i{transition:none}}
 
 /* Site sayfası */
 [hidden]{display:none!important}
@@ -251,6 +252,17 @@ function cal(notalar) {
     o.connect(g).connect(ac.destination); o.start(b); o.stop(b + u);
   });
 }
+// Sembol tahtası dolunca: önce coşkulu "Aferin! Bravo sana!", ardından alkış. Dosya yüklenemezse kazanma melodisi çalar.
+let aferinVeri = null, aferinCalan = null, aferinSira = 0;
+const aferinYukle = () => aferinVeri = aferinVeri || fetch('sesler/aferin-alkis.mp3').then(y => { if (!y.ok) throw 0; return y.arrayBuffer(); }).catch(() => (aferinVeri = null));
+const aferinSus = () => { aferinSira++; try { if (aferinCalan) aferinCalan.stop(); } catch (e) {} aferinCalan = null; };
+async function aferinCal() {
+  aferinSus(); if (!ac) return; const n = aferinSira;
+  try {
+    const v = await aferinYukle(), b = await new Promise((ok, no) => ac.decodeAudioData(v.slice(0), ok, no)); if (n !== aferinSira) return;
+    aferinCalan = ac.createBufferSource(); aferinCalan.buffer = b; aferinCalan.connect(ac.destination); aferinCalan.start();
+  } catch (e) { if (n === aferinSira) cal(SES.kazandi); }
+}
 const SES = { sembol: [[660, 0], [880, .12]], bitti: [[523, 0, .9], [659, .25, .9], [784, .5, 1.200]], kazandi: [[523, 0], [659, .15], [784, .3], [1047, .45, 1.100]], arti: [[740, 0, .22]], eksi: [[330, 0, .22]] };
 
 // Daire: f = 0..1 arası kırmızı alan, saat 12'den saat yönünde.
@@ -279,7 +291,7 @@ function aracAc(id, { kok, depo, GERI, cikis }) {
   const seciliDav = () => a.secili.map(dav);
   const $ = s => kok.querySelector(s);
   const sonra = (f, ms) => zamanlar.push(setTimeout(f, ms));
-  const temizle = () => { if (saati) saati.dur(); saati = null; zamanlar.forEach(clearTimeout); zamanlar = []; mesgul = () => false; };
+  const temizle = () => { if (saati) saati.dur(); saati = null; zamanlar.forEach(clearTimeout); zamanlar = []; mesgul = () => false; aferinSus(); };
   const ses = k => a.ses && cal(SES[k]);
 
   // ---------- ayar ekranı ----------
@@ -339,11 +351,11 @@ function aracAc(id, { kok, depo, GERI, cikis }) {
   const odul = () => bul(ODULLER, a.odul);
   const pul = () => ciz(bul(SEMBOLLER, a.sembol).c);
 
-  function kazandi(metin, tekrar) {
-    mesgul = () => false; ses('kazandi');
+  function kazandi(metin, tekrar, alkisli) {
+    mesgul = () => false; if (alkisli) { if (a.ses) aferinCal(); } else ses('kazandi');
     const o = 'odul' in a && odul(), k = document.createElement('div');
-    k.className = 'kazandi'; k.setAttribute('role', 'status');
-    k.innerHTML = `<div class="kutlama" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#E8664F', '#F2B84B', '#1F7A72', '#5b7fc7'][i % 4]};animation-delay:${(i * 7 % 11) / 10}s"></i>`).join('')}</div><h2>Kazandın!</h2><p>${metin}</p>${o ? `<div class="odulu">${ciz(o.c)}<b>${o.ad}</b></div>` : pul()}<button type="button" class="ana buyuk" data-is="${tekrar}">Yeniden başla</button>`;
+    k.className = 'kazandi' + (alkisli ? ' alkisli' : ''); k.setAttribute('role', 'status');
+    k.innerHTML = `<div class="kutlama" aria-hidden="true">${Array.from({ length: alkisli ? 60 : 22 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#E8664F', '#F2B84B', '#1F7A72', '#5b7fc7'][i % 4]};animation-delay:${alkisli ? (i * 7 % 31) / 10 : (i * 7 % 11) / 10}s"></i>`).join('')}</div><h2>${alkisli ? 'Aferin!' : 'Kazandın!'}</h2><p>${metin}</p>${o ? `<div class="odulu">${ciz(o.c)}<b>${o.ad}</b></div>` : pul()}<button type="button" class="ana buyuk" data-is="${tekrar}">Yeniden başla</button>`;
     $('.arac-ekran').append(k); k.querySelector('button').focus({ preventScroll: true });
   }
 
@@ -359,7 +371,7 @@ function aracAc(id, { kok, depo, GERI, cikis }) {
   // Sembol tahtası
   let verilen = 0;
   function tahta() {
-    verilen = 0;
+    verilen = 0; if (a.ses) aferinYukle();
     cerceve(`${hedefSatiri()}<div class="tahta" style="--s:${a.sayi > 5 ? 2 : 1};--r:${a.sayi > 5 ? a.sayi / 2 : a.sayi}"><div class="taraf sol" aria-label="Verilecek semboller">${Array.from({ length: a.sayi }, (_, i) => `<div class="yuva"><button type="button" class="pul" data-pul="${i}" aria-label="Sembolü ver">${pul()}</button></div>`).join('')}</div><div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="taraf sag" aria-label="Kazanılan semboller">${'<div class="yuva"></div>'.repeat(a.sayi)}</div></div>
       <div class="alt-satir"><p id="sayim" role="status"></p><button type="button" class="acik" data-is="gerial" id="gerial">Geri al</button></div>${odulSatiri()}`, 'tahtali');
     mesgul = () => verilen > 0 && verilen < a.sayi;
@@ -371,7 +383,7 @@ function aracAc(id, { kok, depo, GERI, cikis }) {
     if (!p || verilen >= a.sayi) return;
     const y = $('.sag .yuva:empty'); p.style.transform = ''; y.append(p); p.classList.add('oturdu'); p.disabled = true;
     verilen++; ses('sembol'); sayim();
-    if (verilen === a.sayi) sonra(() => kazandi('Bütün semboller tamam.', 'tekrar'), 700);
+    if (verilen === a.sayi) sonra(() => kazandi('Bütün semboller tamam. Kazandın!', 'tekrar', true), 700);
   }
   function geriAl() {
     const l = kok.querySelectorAll('.sag .pul'), p = l[l.length - 1]; if (!p || verilen >= a.sayi) return;
