@@ -2,3 +2,5 @@
    Yazı tipi: Twemoji (OFL 1.1, bkz. LISANS.txt). Harf ve rakamlar etkilenmez (unicode-range). */
 @font-face{font-family:HadiEmoji;src:url(hadi-emoji.woff2) format("woff2");font-display:block;
 unicode-range:U+200D,U+20E3,U+2300-23FF,U+2600-27BF,U+2B00-2BFF,U+FE0F,U+1F000-1FAFF,U+E0020-E007F}
+/* İlk okuma yazma için MEB dik temel harfleri (yazi/harfler.js verisinden üretildi) */
+@font-face{font-family:HadiDik;src:url(hadi-dik.woff2) format("woff2");font-display:block}
