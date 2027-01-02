@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Okuma Yazma: Harf, Hece, Kelime ve Çizgi Çalışmaları · Hadi</title>
-<meta name="description" content="Çocuklar için ücretsiz ilk okuma yazma çalışmaları. ANETİL ses sırasıyla harf tanıma, hece birleştirme, kelime kurma, resim kelime eşleştirme, cümle okuma; çizgi çalışmaları ve harf yazma.">
+<title>Okuma Yazma: Harf, Hece, Kelime, Okuma Metinleri ve Çizgi Çalışmaları · Hadi</title>
+<meta name="description" content="Çocuklar için ücretsiz ilk okuma yazma çalışmaları. ANETİL ses sırasıyla harf tanıma, hece birleştirme, kelime kurma, resim kelime eşleştirme, cümle okuma; ses radarlı okuma metinleri; çizgi çalışmaları ve harf yazma.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hadi">
 <meta property="og:title" content="Okuma Yazma: Harf, Hece, Kelime ve Çizgi Çalışmaları · Hadi">
-<meta property="og:description" content="Çocuklar için ücretsiz ilk okuma yazma çalışmaları. ANETİL ses sırasıyla harf tanıma, hece birleştirme, kelime kurma, resim kelime eşleştirme, cümle okuma; çizgi çalışmaları ve harf yazma.">
+<meta property="og:description" content="Çocuklar için ücretsiz ilk okuma yazma çalışmaları. ANETİL ses sırasıyla harf tanıma, hece birleştirme, kelime kurma, resim kelime eşleştirme, cümle okuma; ses radarlı okuma metinleri; çizgi çalışmaları ve harf yazma.">
 <meta property="og:image" content="https://hadiarkadas.com/hadi-paylasim.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,6 +74,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .say{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.say div{background:var(--soft);border-radius:16px;padding:12px;font-weight:700;line-height:1.3}.say b{display:block;font:800 40px/1.1 HadiEmoji,"Baloo 2",sans-serif}
 @media(max-width:640px){.grp{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.grp>b{grid-column:1/-1;margin-top:8px}.hf{border-radius:14px;font-size:24px}.et{grid-template-columns:1fr 1fr}.avi{grid-template-columns:1fr}.arn{grid-template-columns:1fr 1fr}.arn .d{font-size:24px}.arn div{padding:4px 8px;gap:6px}.arn .rs{width:44px;height:44px}.arn .rs span{font-size:32px}.kocaman{padding:4px 26px}.sahne{max-height:56svh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Okuma metinleri ve ses radarı */
+.sek.uclu{grid-template-columns:repeat(3,minmax(0,1fr))}.sek.uclu button{padding:16px 6px}
+.mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.mt button{position:relative;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;color:var(--ink);padding:10px 46px 10px 12px;border-radius:18px;box-shadow:0 3px 0 var(--line);font-size:20px}
+.mt .rs{width:58px;height:58px;flex:none}.mt .rs span{font-size:42px}
+.mt .tm::after{content:"";position:absolute;right:10px;top:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:#1d9a5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+.metin{background:#fff;border-radius:24px;padding:clamp(14px,3vw,28px);margin-top:12px;font-size:clamp(27px,4.3vw,42px);line-height:1.5}
+.metin h2{display:flex;align-items:center;gap:14px;margin-bottom:10px}.metin h2 .rs{width:72px;height:72px;flex:none}.metin h2 .rs span{font-size:54px}
+.metin p{padding:2px 12px;border-radius:14px;border-left:8px solid transparent;scroll-margin:90px}.metin p.su{background:#fff0c2;border-color:#ffb400}.metin p.tmm{border-color:#1d9a5b}
+.metin p button{all:unset;cursor:pointer;border-radius:8px}.metin p button:focus-visible{outline:3px solid var(--ink)}.metin .ak{background:#ffd76a}
+.alt{position:sticky;bottom:0;z-index:3;margin:12px -8px 0;padding:0 0 8px}
+.rad{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:8px 18px;align-items:center;background:#10294a;color:#fff;border-radius:22px;padding:12px 16px;box-shadow:0 -4px 18px #10294a33}
+.rad svg{display:block;width:100%}.rad .msj{font:800 clamp(20px,3.4vw,30px)/1.2 HadiEmoji,"Baloo 2",sans-serif;min-height:2.4em;display:flex;align-items:center}
+.lmb path{stroke:#3b5478;stroke-width:8;stroke-linecap:round}.lmb .y{stroke:#ffb23e}.lmb .h{stroke:#4fe08f}.rad.cok .lmb path.h{stroke:#ff8a65}
+.rad.iyi .msj,.rad.tamam .msj{color:#7df0ae}.rad.az .msj,.rad.kisik .msj,.rad.cok .msj,.rad.bagir .msj{color:#ffcf7a}
+.dolum{height:16px;border-radius:9px;background:#3b5478;overflow:hidden}.dolum i{display:block;height:100%;width:0;border-radius:9px;background:#4fe08f}
+.rad button{width:100%;margin-top:10px}.rad button:disabled{background:#3b5478;color:#cfdbea}.rad button:not(:disabled){background:#4fe08f;color:#10294a}
+.ayr{margin-top:14px}.ayr summary{cursor:pointer;font-weight:800;padding:6px 0}.ayr input{display:block;width:100%;min-height:44px;accent-color:var(--btn)}.ayr p{margin:8px 0}
+.krl{display:grid;gap:8px;text-align:left;font-size:20px;font-weight:700;max-width:60ch;margin:16px auto 0;padding-left:26px}
+@media(max-width:640px){.rad{grid-template-columns:118px minmax(0,1fr);gap:6px 12px;padding:10px 12px;border-radius:18px}.rad .msj{font-size:19px}.rad button{font-size:17px;padding:8px 10px;min-height:46px;margin-top:8px}.sek.uclu button{font-size:20px}}
 </style>
 <link rel="preload" href="yazi/hadi-emoji.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="yazi/hadi-dik.woff2" as="font" type="font/woff2" crossorigin>
@@ -88,9 +108,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </main>
 <script src="ses/v/m.js"></script><script src="ses/hses.js"></script>
 <script src="yazi/harfler.js"></script>
+<script src="yazi/metinler.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),app=$('app'),show=h=>{app.innerHTML=h;scrollTo(0,0)};
+let RA=null,mikSor=0;
+const $=i=>document.getElementById(i),app=$('app'),show=h=>{radarKapat();app.innerHTML=h;scrollTo(0,0)};
 const depo={al(k){try{return JSON.parse(localStorage.getItem('hadi-'+k))}catch(e){return null}},koy(k,v){try{localStorage.setItem('hadi-'+k,JSON.stringify(v))}catch(e){}}};
 const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},bek=ms=>new Promise(r=>setTimeout(r,ms));
 const B=h=>h.toLocaleUpperCase('tr');
@@ -143,17 +165,19 @@ const ET={
 const ilkKel=h=>KEL.find(x=>x.w[0]===h&&x.w.length<7)||KEL.find(x=>x.w.includes(h));
 const varEt=h=>Object.keys(ET).filter(k=>ET[k][2](h));
 const NOT={tani:'Harfin adını (“ne”) değil sesini (“nnn”) söyleyin. Çocuk resmin adını söylerken sesi biraz uzatın.',bul:'Yanlış harfe dokunursa harf soluklaşır. Bulduğu her harfte sesi birlikte çıkarın.',buyuk:'Aynı sesin iki yazılışı var: cümle başında ve adlarda büyüğü kullanılır.',var:'Harfe değil sese bakıyoruz. Resimlerin adını yavaşça tekrar söyleyin.',hece:'Çocuk harfi sürüklerken ilk sesi uzatın, ikinci sese kaydırın: “aaa-n, an”.',dinle:'Önce hoparlöre basıp dinletin, sonra kendisi söylesin.',eksik:'Kelimeyi birlikte söyleyin, eksik yerdeki sesi uzatın.',kur:'Kelimeyi söylerken her hecede bir kez el çırpın.',resim:'Önce kelimeyi okutun, sonra resme baktırın. Resimden tahmin etmesin.',av:'Kelimenin ilk harfinden son harfine doğru parmağını sürükler.',cumle:'Takıldığı kelimeye dokununca kelime okunur. Cümle bitince “Kim? Ne yaptı?” diye sorun.'};
-function ana(sek){tur++;sus();sek=sek||(location.hash==='#yazma'?'yazma':'okuma');
+const sekme=s=>`<div class="sek uclu" role="group" aria-label="Bölüm">${[['okuma','Okuma'],['metinler','Metinler'],['yazma','Yazma']].map(([k,a])=>`<button data-s="${k}" aria-pressed="${s===k}">${a}</button>`).join('')}</div>`;
+const sekBag=()=>app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.s);ana(b.dataset.s)});
+function ana(sek){tur++;sus();sek=sek||({'#yazma':'yazma','#metinler':'metinler'}[location.hash]||'okuma');if(sek==='metinler')return metinler();
   const yuz=h=>sek==='okuma'?varEt(h).filter(k=>TM[h+':'+k]).length/varEt(h).length:(TM['y:'+h]?1:0),sim=SIRA.find(h=>yuz(h)<1);
   const gr=GRUP.map((g,i)=>`<div class="grp"><b>${i+1}. grup</b>${[...g].map(h=>`<button class="hf d ${h===sim?'sim':''}" data-h="${h}" aria-label="${h} harfi${h===sim?', sıradaki':''}" style="--y:${Math.round(yuz(h)*100)}%">${B(h)}${h}<i></i></button>`).join('')}</div>`).join('');
   show(`<h1>Okuma Yazma</h1><p class="lead">Harfler okuldaki sırayla: a, n, e, t, i, l… Baştan başlayın, bildiği harfleri atlayabilirsiniz.</p>
-  <div class="sek" role="group" aria-label="Bölüm"><button data-s="okuma" aria-pressed="${sek==='okuma'}">Okuma</button><button data-s="yazma" aria-pressed="${sek==='yazma'}">Yazma</button></div>
+  ${sekme(sek)}
   ${sek==='yazma'?`<h2 style="margin-top:26px">Çizgi çalışmaları</h2><div class="et">${CIZ.map(c=>`<button data-c="${c.id}" class="${TM['c:'+c.id]?'tm':''}"><span class="on">${kucuk(c)}</span>${c.ad}</button>`).join('')}</div><h2 style="margin-top:30px">Harf yazma</h2>`:''}
   ${gr}
   ${sek==='yazma'?`<h2 style="margin-top:30px">Rakam yazma</h2><div class="et" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">${[...'1234567890'].map(r=>`<button class="hf d" data-r="${r}" style="--y:${TM['y:'+r]?100:0}%" aria-label="${r} rakamı">${r}<i></i></button>`).join('')}</div>`:''}
   <div class="row"><button class="l" id="ses">${O.ses?'🔊 Ses açık':'🔇 Ses kapalı'}</button></div>
   <div class="box not"><p><b>Yetişkine not:</b> ${sek==='okuma'?'Her harfte aynı yol izlenir: harfi tanı, ayırt et, hece birleştir, kelime kur, resimle eşle, cümle oku. Kelimelerde yalnızca o ana kadar öğrenilen harfler vardır.':'Parmakla ya da tablet kalemiyle çizilir. Çocuk elini kaldırırsa kaldığı yerden devam eder. Önce çizgi çalışmalarını, sonra harfleri yapın.'}</p><p>Harfleri okurken “ne, te, le” demeyin; sesini çıkarın: “nnn, t, lll”. Yanlışta ceza ya da olumsuz ses yoktur. Günde 10 dakika yeterli.</p></div>`);
-  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.s);ana(b.dataset.s)});
+  sekBag();
   app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>sek==='okuma'?harf(b.dataset.h):yazHarf(b.dataset.h));
   app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>yazHarf(b.dataset.r));
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cizgi(CIZ.find(c=>c.id===b.dataset.c)));
@@ -303,6 +327,79 @@ function yazAdim(){const id=++tur,{h,ad,i,rk}=Y0,ser=i>=ad.length;sus();const t=
     $('gc').onclick=()=>{biter('y:'+h);const id=++tur;show(`<div class="box c"><h2>“<span class="d">${h}</span>” yazma tamam, eline sağlık!</h2><div class="row">${sn?`<button class="big" id="dv">Sıradaki: <span class="d">${sn}</span></button>`:''}${rk?'':`<button class="l" id="ok">Bu harfi oku</button>`}<button class="l" id="yn">Tekrar yaz</button><button class="l" id="gr">Yazma</button></div></div>`);soyle('Aferin!');if($('dv'))$('dv').onclick=()=>yazHarf(sn);if($('ok'))$('ok').onclick=()=>harf(h);$('yn').onclick=()=>yazHarf(h);$('gr').onclick=()=>ana('yazma')};return}
   const u=uzeri($('sv'),Y.y.map(r=>r.map(p=>[p[0]+x,p[1]])),{en:14,tol:17,bitti:async()=>{const m=ov();$('ov').textContent=m;await Promise.all([soyle(m),bek(900)]);if(id===tur)ileri()}});
   $('iz').onclick=u.izle;$('bs2').onclick=u.bas;$('gc').onclick=ileri;if(!i)sp();else if(t.length>1&&!rk)soyle(t)}
+/* ---------- Okuma metinleri: ses radarı ----------
+   Ses düzeyi (-65..-15 dBFS) 0-100 sayısına çevrilir. Hedef O.hdf. Cümle, hedefin üstünde yeterince uzun okununca açılır;
+   kısık okunan cümle kabul edilmez, baştan okunur. Radar sesi kaydetmez, göndermez; kelimelerin doğruluğunu değil yalnızca yüksekliği ölçer. */
+const MGR=[['g2','İlk metinler · 2. gruptan sonra'],['g3','İlk metinler · 3. gruptan sonra'],['g4','İlk metinler · 4. gruptan sonra'],['g5','İlk metinler · bütün harfler'],['orta','Orta uzunlukta metinler'],['uzun','Uzun metinler']];
+const MET=MGR.flatMap(([g])=>METIN[g].split('\n').map(l=>{const[id,ad,r,c,q]=l.split('|');return{g,id,ad,r,C:c.split(' / '),Q:q.split(' / ')}}));
+const COK=28,LN=24,don=u=>`rotate(${u*1.8-90} 100 100)`,HDF=()=>O.hdf||50;
+const MSJ={bekle:'Sarı cümleyi yüksek sesle oku',az:'Biraz daha yüksek sesle oku',iyi:'Harika, sesin duyuluyor!',cok:'Bu kadar yeter, bağırmadan oku',kisik:'Sesin kısık kaldı. Cümleyi baştan, yüksek sesle oku',bagir:'Çok yüksek oldu. Baştan, bağırmadan oku',tamam:'Kabul edildi! Cümlen bittiyse devam et',dinle:'Önce dinle, sonra sen oku'};
+const gerek=c=>Math.max(.7,.13*[...c.toLocaleLowerCase('tr')].filter(x=>SESLI.includes(x)).length);
+function metinler(){tur++;sus();
+  show(`<h1>Okuma Yazma</h1><p class="lead">Metni yüksek sesle oku. Alttaki ses radarı sesini ölçer; kısık sesle okunan cümle kabul edilmez.</p>${sekme('metinler')}
+  ${MGR.map(([g,a])=>`<h2 style="margin-top:28px;font-size:26px">${a}</h2><div class="mt">${MET.filter(m=>m.g===g).map(m=>`<button data-m="${m.id}" class="${TM['m:'+m.id]?'tm':''}" ${TM['m:'+m.id]?`aria-label="${m.ad}, okundu"`:''}>${rs(m)}<span>${m.ad}</span></button>`).join('')}</div>`).join('')}
+  <div class="box not"><p><b>Yetişkine not:</b> İlk metinlerde yalnızca o gruba kadar öğrenilen harfler vardır. Radar mikrofonu kullanır; ses kaydedilmez ve hiçbir yere gönderilmez.</p><p>Radar sesin yüksekliğini ölçer, kelimelerin doğru okunup okunmadığını anlamaz. Doğru okumayı yanındaki yetişkin takip eder.</p></div>`);
+  sekBag();app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>metin(MET.find(m=>m.id===b.dataset.m)))}
+function metin(m){tur++;sus();let i=0,basladi=0,cal=null,topT=0,topI=0;const id=tur;
+  show(`<div class="ust"><button class="l" id="gr">← Metinler</button><span id="kac"></span></div>
+  <div class="metin d"><h2>${rs(m)}${m.ad}</h2>${m.C.map((c,k)=>`<p data-c="${k}">${c.split(' ').map(w=>`<button>${w}</button>`).join(' ')}</p>`).join('')}</div>
+  <div class="alt"><div class="rad" id="rad"><svg viewBox="0 0 200 128" aria-hidden="true"><g class="lmb" id="lmb">${Array.from({length:LN},(_,k)=>`<path d="M100 30V14" transform="${don((k+.5)*100/LN)}"/>`).join('')}</g><path id="hd" fill="#4fe08f" d="M91 0h18l-9 11z"/><path id="ib" d="M100 92V44" stroke="#fff" stroke-width="6" stroke-linecap="round" transform="${don(0)}"/><circle cx="100" cy="100" r="25" fill="#10294a"/><text id="say" x="100" y="112" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="36" font-weight="800" fill="#fff">0</text></svg>
+  <div><p class="msj" id="msj" role="status">Ses radarını aç, sonra okumaya başla</p><div class="dolum" aria-hidden="true"><i id="dol"></i></div><button id="dg">🎤 Radarı aç</button></div></div></div>
+  <div class="row"><button class="l" id="dn">🔊 Bu cümleyi dinle</button></div>
+  <div class="box not"><p>Takıldığı kelimeye dokununca kelime okunur. Dinlerken radar bekler.</p><details class="ayr"><summary>Radar ayarı (yetişkin için)</summary><label for="hdf">Hedef yükseklik: <b id="hdy"></b></label><input id="hdf" type="range" min="20" max="75"><p>Ses kısık kabul ediliyorsa hedefi yükseltin; çocuk yeterince yüksek okuduğu hâlde kabul edilmiyorsa düşürün. Her cihazın mikrofonu farklıdır, cihaz değişince yeniden ayarlayın.</p><button class="l" id="kal">Hedefi sesimle ayarla</button><p id="kaln" role="status">Düğmeye basın ve çocuktan duymak istediğiniz yükseklikte altı saniye okuyun. Cihaz, çocuk okurken duracağı yerde olsun.</p></details></div>`);
+  const P=[...app.querySelectorAll('[data-c]')],RD=$('rad'),LB=[...$('lmb').children],DG=$('dg');let q=null;
+  const durum=s=>{if(RD.dataset.s!==s){RD.dataset.s=s;RD.className='rad '+s;$('msj').textContent=MSJ[s]}};
+  const hedef=()=>{$('hdf').value=HDF();$('hdy').textContent=HDF();$('hd').setAttribute('transform',don(HDF()))};hedef();
+  const kur=()=>{q={t:0,iy:0,c:0,ok:0,kilit:0,ger:gerek(m.C[i])};$('dol').style.width=0};
+  const yer=k=>{i=k;kur();P.forEach((p,j)=>{p.classList.toggle('su',j===i);p.classList.toggle('tmm',j<i)});$('kac').textContent=`${i+1} / ${m.C.length}. cümle`;
+    /* Cümle, alttaki radarın arkasında kalmasın */
+    const r=P[i].getBoundingClientRect(),al=innerHeight-document.querySelector('.alt').offsetHeight;if(r.bottom>al-20||r.top<10)scrollBy({top:r.top-Math.max(20,(al-r.height)/2.5),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const dugme=()=>{DG.disabled=basladi&&!q.ok;DG.textContent=!basladi?'🎤 Radarı aç':q.ok?(i+1<m.C.length?'Sıradaki cümle →':'Bitir →'):'🔒 Yüksek sesle okuyunca açılır'};
+  const dinlet=async t=>{const r=RA;if(r){r.sus=Infinity;r.no=(r.no||0)+1}const n=r&&r.no;if(r&&basladi&&!q.ok)durum('dinle');const s=++dinN;await soyle(t);if(s!==dinN)return;if(r&&r===RA&&n===r.no){r.sus=performance.now()+500;if(basladi&&!q.ok){kur();durum('bekle')}}};let dinN=0;
+  const kapandi=n=>{if(id!==tur)return;basladi=0;RD.dataset.s='';RD.className='rad';$('ib').setAttribute('transform',don(0));$('say').textContent=0;LB.forEach(l=>l.removeAttribute('class'));$('msj').textContent=n||'Radar kapandı. Açıp devam et';if(cal){cal=null;$('kal').textContent='Hedefi sesimle ayarla'}$('kal').disabled=false;kur();dugme()};
+  /* r.m: konuşurken ortalama düzey, r.nz: ortam gürültüsü */
+  const olc=(r,now,dt,v,konus)=>{const sessiz=now-r.son;
+    LB.forEach((l,k)=>{const u=(k+.5)*100/LN;l.setAttribute('class',u<=v?u>=HDF()?'h':'y':'')});$('ib').setAttribute('transform',don(v));if(now-(r.nt||0)>200){r.nt=now;$('say').textContent=Math.round(v)}
+    if(cal)return ayarla(r,now,konus,v);
+    if(sessiz>12e4)return radarKapat('Uzun süre ses gelmedi, radar kapandı');
+    if(konus){const s=r.m>HDF()+COK?'cok':r.m>=HDF()-(r.iyi?4:0)?'iyi':'az';r.iyi=s==='iyi';const yeni=now-r.bas<400;
+      if(!q.kilit){if(s==='cok')q.c+=dt;else if(s==='iyi'||!yeni){q.t+=dt;topT+=dt;if(s==='iyi'){q.iy+=dt;topI+=dt}}}
+      q.ok=q.kilit||(q.iy>=q.ger&&q.iy/q.t>=.6&&q.c<q.iy);if(!yeni||s==='iyi')durum(q.ok&&s!=='cok'?'tamam':s)}
+    else if(q.ok&&sessiz>900){q.kilit=1;durum('tamam')}
+    else if(!q.ok&&sessiz>1500&&(q.t||q.c)){if(q.c>.5&&q.c>=q.iy){kur();durum('bagir')}else if(q.t>.5&&q.iy/q.t<.6){kur();durum('kisik')}else if(!/kisik|bagir/.test(RD.dataset.s)&&sessiz>2500)durum('bekle')}
+    $('dol').style.width=100*(q.ok?1:Math.min(1,q.iy/q.ger,q.t?q.iy/q.t/.6:0))+'%';if(DG.disabled===!!q.ok)dugme()};
+  const ayarla=(r,now,konus,v)=>{const c=cal;if(konus){c.t=c.t||now;c.s+=v;c.n++}const kal=c.t?6-(now-c.t)/1000:6;$('kal').textContent=c.t?'Okumaya devam edin: '+Math.max(1,Math.ceil(kal)):'Şimdi okuyun';
+    if(kal>0&&(c.t||now-c.b<12e3))return;const ok=c.n>60;if(ok){O.hdf=Math.max(20,Math.min(75,Math.round(c.s/c.n-4)));depo.koy('okuma-ayar',O)}cal=null;hedef();radarKapat('Radarı aç, sonra okumaya başla');$('kal').textContent='Hedefi sesimle ayarla';$('kaln').textContent=ok?`Hedef ${O.hdf} oldu.`:'Yeterince ses duyulmadı. Biraz daha yakından deneyin.'};
+  const ac=async()=>{DG.disabled=true;$('kal').disabled=true;const h=await radarAc(olc,kapandi,()=>id===tur);if(id!==tur)return 0;if(h){kapandi(h);return 0}return 1};
+  kur();dugme();
+  DG.onclick=async()=>{if(!basladi){sus();cal=null;if(await ac()){basladi=1;yer(i);durum('bekle');dugme()}return}
+    if(!q.ok)return;if(i+1<m.C.length){yer(i+1);durum('bekle');dugme()}else bitti()};
+  $('kal').onclick=async()=>{sus();radarKapat();if(await ac()){cal={t:0,b:performance.now(),s:0,n:0};$('msj').textContent='Hedef ayarlanıyor…'}};
+  $('hdf').oninput=e=>{O.hdf=+e.target.value;depo.koy('okuma-ayar',O);hedef()};
+  $('dn').hidden=!O.ses;$('dn').onclick=()=>dinlet(m.C[i]);$('gr').onclick=()=>ana('metinler');
+  P.forEach(p=>p.querySelectorAll('button').forEach(b=>b.onclick=()=>{app.querySelectorAll('.ak').forEach(x=>x.classList.remove('ak'));b.classList.add('ak');dinlet(b.textContent.replace(/[.,!?:“”]/g,'').toLocaleLowerCase('tr'))}));
+  const bitti=()=>{tur++;biter('m:'+m.id);const s=MET[MET.indexOf(m)+1];
+    show(`<div class="box c"><h2>“${m.ad}” bitti, eline sağlık!</h2><div class="say" style="max-width:420px;margin-inline:auto"><div><b>%${Math.round(100*topI/Math.max(topT,.01))}</b>okurken sesin hedefteydi</div></div><h3 style="margin-top:24px">Şimdi konuşalım</h3><ul class="krl">${m.Q.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row">${s?`<button class="big" id="sm">Sıradaki metin →</button>`:''}<button class="l" id="yn">Yeniden oku</button><button class="l" id="gr">Metinler</button></div></div>`);
+    soyle('Aferin!');if(s)$('sm').onclick=()=>metin(s);$('yn').onclick=()=>metin(m);$('gr').onclick=()=>ana('metinler')}}
+/* iPhone ve iPad'de mikrofon, sayfanın ses kipi "playback" iken açılmaz */
+const kip=k=>{try{if(navigator.audioSession)navigator.audioSession.type=k}catch(e){}};
+function radarKapat(n){const r=RA;if(!r)return;RA=null;cancelAnimationFrame(r.f);r.st.getTracks().forEach(t=>{t.onended=null;t.stop()});r.ac.close().catch(()=>{});kip('playback');r.kapandi(n)}
+/* Açılırsa boş, açılmazsa nedenini döndürür */
+async function radarAc(olc,kapandi,gecerli){if(mikSor)return'Mikrofon izni bekleniyor';mikSor=1;let st,ac;
+  try{kip('play-and-record');ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});
+    /* Kendiliğinden ses yükseltme kapalı olmalı, yoksa kısık ses de yüksek görünür */
+    st=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}});
+    if(!gecerli()||document.hidden)throw{name:'iptal'};
+    const src=ac.createMediaStreamSource(st),hp=ac.createBiquadFilter(),an=ac.createAnalyser();hp.type='highpass';hp.frequency.value=100;an.fftSize=2048;src.connect(hp).connect(an);
+    const t0=performance.now(),r=RA={st,ac,src,an,kapandi,b:new Float32Array(2048),v:-1,m:0,nz:100,t:t0,son:t0,sus:0,iyi:false};st.getTracks()[0].onended=()=>radarKapat('Mikrofon kapandı');
+    const vur=now=>{if(RA!==r)return;r.f=requestAnimationFrame(vur);const dt=Math.min(.1,Math.max(0,(now-r.t)/1000));r.t=now;if(now<r.sus){r.v=-1;r.son=now;return}
+      an.getFloatTimeDomainData(r.b);let p=0;for(const x of r.b)p+=x*x;
+      if(p&&now-t0>300){const u=Math.max(0,Math.min(100,(10*Math.log10(p/r.b.length)+65)*2));r.v=r.v<0?u:r.v+(u-r.v)*(1-Math.exp(-dt/(u>r.v?.08:.4)));r.nz=Math.min(r.v,r.nz+dt)}
+      const v=Math.max(0,r.v),konus=v>Math.max(r.nz+10,12),ara=now-r.son;if(konus){if(ara>600){r.bas=now;r.m=v}else r.m=now-r.bas<400?Math.max(r.m,v):r.m+(v-r.m)*(1-Math.exp(-dt/.7));r.son=now}
+      olc(r,now,dt,v,konus)};r.f=requestAnimationFrame(vur);mikSor=0;return''}
+  catch(e){mikSor=0;kip('playback');st&&st.getTracks().forEach(t=>t.stop());ac&&ac.close().catch(()=>{});
+    return e.name==='NotFoundError'?'Mikrofon bulunamadı':e.name==='NotAllowedError'?'Mikrofona izin verilmedi. Tarayıcının site ayarlarından açın':e.name==='iptal'?'Radarı aç, sonra okumaya başla':'Bu cihazda mikrofon açılamadı'}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)radarKapat()});
 window.OKUMA={KEL,SIRA,CUM,cum,hece,bol,oku,varEt,Q};
 addEventListener('hashchange',()=>ana());
 ana();
